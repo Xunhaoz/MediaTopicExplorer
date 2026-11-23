@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅遊話題洞察 2026-11-23</title>
+<meta name="description" content="今天最重要的三題：12 月東京限定行事曆（皇居乾通 11/28 開放、teamLab 濱離宮 11/25 開展、台場跨年抽選 12/10 截止、光之樹 12/18 才亮）、日本退稅滿月的兩層手續費與 CVV 實拿比較，以及大阪特區民泊「停止受理」誤傳更正（新申請 5/29 已截止，稽查 46% 要改善）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1ea;--paper:#fffdf9;--ink:#1e1b17;--muted:#6b645a;--line:#e3dccf;--accent:#b4441c;--accent-soft:#f6e3d8;
+--wk:#1f6f5c;--wk-soft:#dcefe8;--mo:#3b4f9a;--mo-soft:#e1e6f6;--ph1:#e8d9c4;--ph2:#d9c6ad;--lvh:#b4441c;--lvmh:#c27a12;--lvm:#6b645a;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--paper:#1e1b17;--ink:#efe9df;--muted:#a59d90;--line:#35302a;
+--accent:#f08a5d;--accent-soft:#3a2419;--wk:#7fd1b9;--wk-soft:#1d332c;--mo:#a9b8f0;--mo-soft:#232a44;--ph1:#3a3128;--ph2:#2b241d;--lvh:#f08a5d;--lvmh:#e8b04f;--lvm:#a59d90;}}
+:root[data-theme="dark"]{--bg:#15130f;--paper:#1e1b17;--ink:#efe9df;--muted:#a59d90;--line:#35302a;--accent:#f08a5d;--accent-soft:#3a2419;
+--wk:#7fd1b9;--wk-soft:#1d332c;--mo:#a9b8f0;--mo-soft:#232a44;--ph1:#3a3128;--ph2:#2b241d;--lvh:#f08a5d;--lvmh:#e8b04f;--lvm:#a59d90;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;font-size:15px;overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.mast{padding:48px 0 24px;border-bottom:3px double var(--ink)}
+.kicker{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,6vw,56px);line-height:1.15;margin:8px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px}
+.meta b{color:var(--ink);font-weight:700}
+.srclist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.srclist span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 10px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;padding-bottom:10px;font-size:13px;font-weight:700}
+nav.toc a{text-decoration:none;color:var(--muted)}nav.toc a:hover{color:var(--accent)}
+section{padding:40px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:20px;flex-wrap:wrap}
+.sec-h h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.4vw,30px);margin:0}
+.sec-h .no{font-family:"Noto Serif TC",serif;color:var(--accent);font-weight:900;font-size:14px}
+.sec-h p{margin:0;color:var(--muted);font-size:13px}
+ol.top{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:t}
+ol.top li{counter-increment:t;display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);padding:12px 16px;border-radius:4px}
+ol.top li::before{content:counter(t,decimal-leading-zero);font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:var(--accent);grid-row:span 2}
+ol.top a{text-decoration:none;font-size:16px}ol.top a:hover{text-decoration:underline}
+ol.top .why{grid-column:2;color:var(--muted);font-size:14px}
+ol.top .due{grid-column:3;grid-row:1;font-size:12px;font-weight:700;color:var(--wk);background:var(--wk-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cal h3{font-size:15px;margin:0 0 8px;color:var(--accent)}
+.cal ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.cal li{position:relative;padding:6px 0 6px 16px;display:grid;grid-template-columns:96px 1fr;gap:2px 10px;font-size:14px}
+.cal li::before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.cal time{font-weight:700;font-variant-numeric:tabular-nums}
+.cal .kind{grid-column:2;font-size:11px;color:var(--muted)}
+.cal .later{margin-top:16px;font-size:13px;color:var(--muted)}
+.cal .later ul{border:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.cal .later li{display:block;padding:0}.cal .later li::before{display:none}
+.cal .later time{margin-right:4px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.grid.cands{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--ph1),var(--ph2));overflow:hidden}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--muted);opacity:.7}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:"Noto Serif TC",serif;font-size:18px;line-height:1.35;margin:0}
+.cand h3{font-size:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.num{font-size:11px;letter-spacing:.15em;color:var(--muted);font-weight:700}
+.lv{font-size:12px;font-weight:700;color:#fff;padding:3px 10px;border-radius:999px}
+.lv-h{background:var(--lvh)}.lv-mh{background:var(--lvmh)}.lv-m{background:var(--lvm)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lv{color:#15130f}}
+:root[data-theme="dark"] .lv{color:#15130f}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:3px}
+.tag.dest{background:var(--accent-soft);color:var(--accent)}
+.tag.wk{background:var(--wk-soft);color:var(--wk)}.tag.mo{background:var(--mo-soft);color:var(--mo)}
+.insight{margin:0;font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;border-top:1px dashed var(--line);padding-top:8px}
+dt{font-weight:700;color:var(--accent);white-space:nowrap}dd{margin:0}
+.stats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.stats li{font-size:12px;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+.src{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.src span{color:var(--muted);font-weight:700}
+.src a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}.src a:hover{border-color:var(--accent)}
+.watch{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.watch h3{margin:0 0 6px;font-size:15px}
+.watch ul{margin:0;padding-left:18px;font-size:14px}
+.watch a{text-decoration:none}.watch a:hover{color:var(--accent)}
+footer{margin-top:48px;border-top:3px double var(--ink);padding:24px 0 56px;font-size:13.5px;color:var(--muted)}
+footer h2{font-family:"Noto Serif TC",serif;color:var(--ink);font-size:20px;margin:0 0 10px}
+footer ul{margin:0;padding-left:18px}
+footer li{margin:3px 0}
+@media (max-width:720px){
+ .cal{grid-template-columns:1fr}
+ ol.top li{grid-template-columns:34px 1fr}
+ ol.top .due{grid-column:2;grid-row:auto;justify-self:start}
+ .cal li{grid-template-columns:84px 1fr}
+ header.mast{padding-top:32px}
+}
+.tag.new{background:var(--accent);color:var(--paper)}
+footer code{font-size:12px}
+.tag.up{background:var(--paper);color:var(--accent);border:1px solid var(--accent)}
+.tag.cont{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.newp{font-size:13px;margin:0;padding:6px 10px;background:var(--accent-soft);border-radius:4px}
+.newp b{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<div class="kicker">@CHICTRIP.TW　選題週報</div>
+<h1>旅遊話題洞察｜2026/11/23–12/31</h1>
+<div class="meta"><span>資料截止 <b>2026-11-23（一）</b></span><span>下週 <b>11/30（一）–12/6（日）</b></span><span>下月 <b>2026 年 12 月</b></span><span>收錄 <b>候選 25・熱門 18・趨勢 11・週期 15</b></span></div>
+<div class="srclist"><span>PTT</span><span>YouTube</span><span>步步日本</span><span>MATCHA</span><span>Funliday</span><span>PR TIMES</span><span>Brave 搜尋</span><span>網路新聞與官方頁</span></div>
+</div></header>
+<nav class="toc" aria-label="頁內導覽"><div class="wrap">
+<a href="#now">這週先做</a><a href="#calendar">檔期</a><a href="#candidates">⭐候選熱門</a><a href="#hot">熱門</a><a href="#trend">趨勢</a><a href="#cycle">週期</a><a href="#method">方法與限制</a>
+</div></nav>
+<main class="wrap">
+<section id="now"><div class="sec-h"><span class="no">00</span><h2>這週先做</h2><p>點標題跳到對應卡片；排序＝硬期限 × 需求證據 × 台灣繁中供給缺口 × 受眾規模（日韓優先）× 是不是新題，排序本身是編輯【推測】。發文窗口 11/24–11/30</p></div>
+<ol class="top"><li><a href="#c-1"><strong>12 月東京限定行事曆：乾通 11/28 開放、teamLab 11/25 開展、跨年抽選 12/10 截止、光之樹 12/18 才亮</strong></a> <span class="tag new">NEW</span><span class="why">候選 C01＋C02＋C07＋C08 合成一篇，各自也可以單發。① 4 個硬期限都落在 11/25–12/18，其中乾通只有 9 天，跨年報名 12/10 截止；② 繁中供給接近 0（Light Wish、NYE 0 篇，teamLab 2 篇，乾通只有一篇舊文更新）；③ 第一波自己就把 Light Wish 的日期寫錯，代表市面上很容易出現錯誤資訊，「更正＋行事曆」有存檔價值；④ 日本是主力市場，三個活動免費、一個 ¥2,500。</span><span class="due">懶人包 11/24（二）–11/26（四）20:00–22:00；乾通避人潮 11/26–27</span></li><li><a href="#h-2"><strong>日本退稅滿月：同一包 ¥20,000 藥妝，4 家退稅公司實拿多少＋不想給 CVV 怎麼辦</strong></a> <span class="tag up">↑ 升溫</span><span class="why">需求證據最強（YY TV 11/15 單支 38.4 萬、3 支片 392 則留言、Zoff 優惠券近兩週 +58%）；新聞量已經過峰，缺的是比較表和數據；12 月是年末購物和出國潮。新角度是兩層手續費和 CVV 決策，和上週的「綠燈紅燈」不重複。限制：外洩只能寫「業者通知信指出」。</span><span class="due">11/26（四）–11/27（五）20:00–22:00；入帳 UGC 統計 12/4（五）</span></li><li><a href="#c-3"><strong>大阪民泊「真的不能住了？」破解誤傳＋稽查 46% 違規</strong></a> <span class="tag new">NEW</span><span class="why">11/23 蕃新聞的轉載正在流傳，誤傳更正型內容的時效就在這幾天；大阪住宿避雷話題本月正熱（三立、CTWANT、LINE TODAY 11/15–16 轉載〈大阪住宿注意！〉）；有官方數字（46%、27%）可以撐場；年末訂房季。</span><span class="due">11/24（二）–11/25（三）</span></li><li><a href="#c-4"><strong>釜山太宗臺「最美階梯咖啡」改名 Age 重開＋滑索降到 2 萬韓圜</strong></a> <span class="tag new">NEW</span><span class="why">韓國影片 25.6 萬觀看，留言說「那裡都是台灣人」，台灣卻只有 ETtoday 一篇，攻略還寫「已停運」，資訊落差最大；舊名在 Naver 地圖找不到，實用性高；韓國是第二主力市場，11/26 起釜山聖誕村是搜尋高峰。</span><span class="due">11/27（五）–11/30（一）19:00–21:00</span></li><li><a href="#c-6"><strong>清邁 99 銖一日券：電車（其實是仿古電動公車）繞古城 15 站＋曼谷 MRT 1/1 停收代幣</strong></a> <span class="tag new">NEW</span><span class="why">候選 C06＋C13。通車才 5 天，繁中實測 0 支，誰先拍誰就占住搜尋；MRT 是跨年、春節去曼谷一定會碰到的新制；泰國涼季；兩題合起來可以補上「泰國實用交通」這個缺口。更正點：不是軌道電車，營運時間以 10:00 開始比較保險。</span><span class="due">清邁 11/25（三）–11/27（五）20:00；MRT 圖卡 12/1（二）12:00、12/26 再推</span></li></ol>
+<div class="watch"><h3>次選（同週可排）</h3><ul><li><a href="#h-3">機場行李 3 不原則</a>｜11/24–25 21:00</li><li><a href="#c-5">虎航高雄—羽田凌晨 3 點怎麼過</a>｜本週二到四 12:00–13:00 或 21:00</li><li><a href="#c-15">鄭王廟 12/3 音樂會</a>｜11/28 前要發</li><li><a href="#c-14">澳門 12/5–6 雙節週末</a>｜11/25–28</li><li><a href="#c-10">濟州 30 萬數據卡</a>｜11/25–28，易斯達 11/29 截止前</li><li><a href="#c-11">K-ETA 決策卡</a>｜11/26–12/2</li><li><a href="#c-16">AAA 散場時刻表</a>｜12/1–12/3</li></ul></div>
+<div class="watch"><h3>相對 11/16（一）報告：完整卡 69 張，NEW 44、↑ 14、延續 11</h3><ul><li>NEW（11/16 報告與 researched.json 都沒有成卡；上週只在行事曆或備選一行帶過的也算）：皇居乾通、東京跨年抽選、大阪民泊、釜山階梯咖啡、清邁電車、台場光之樹、teamLab 濱離宮、OSAKA WHEEL、曼谷 MRT、鄭王廟音樂會、AAA 高雄、新皇岗口岸、Tomorrowland、長門湯本、UNIQLO 京都、秩父夜祭、淺草相撲座、韓國出國納付金；BTS 高雄、羽田行李、寒波撞三連休、台北下週末、東京下班後、旅行社怎麼賺、東京聖誕新點、橫濱一晚、12 月新伴手禮、東南亞避坑、國立中央博物館；關西替代城市、山形東北、草莓下午茶、元旦日出搶票、冬季富士山、泰越對比；12 月曼谷、雪屋祭、雪具優惠券、日本過聖誕、年末限定兩檔、寒假 21 天、北越冬天、曼谷跨年、日韓渡輪。</li><li>↑（之前收錄過、本輪有明顯新進展，卡內標「新進展：…」）：高雄—羽田包機（已開賣）、濟州 30 萬、H Village、澳門光影節（日期首次確認）、近鐵漲價；日本退稅、國旅最後一個月、日本自駕出事、韓國滑雪、韓元升值、小樽 MIFFY；越南奧黛、沖繩冬季；峴港會安（11/20 再淹）。</li><li>延續（重複、只有小幅新資料）：K-ETA、越南簽證、香港冬日巡禮、北海道請益、日本暖冬開滑、歐洲罷工、晚楓銀杏、年末台灣交通、旅展延長、香港除夕煙火、歐洲 12/25 後市集。</li><li>降一行或剔除：訪日 10 月 391 萬、Suica 兔子、首里城、虎航感恩節與雙 12、Korea Grand Sale、EES／ETIAS、泰國入境費、星悅北九州包機、觀光署 100 億、峴港榜單；香港美酒佳餚與格蘭披治（已結束）、鐵道聯名 500 系、帶爸媽自由行、台中 D-ONE 剔除。</li></ul></div>
+<div class="watch"><h3>「有結果就要更新」（上週追蹤項目狀態）</h3><ul><li>Suica 新角色 → 已揭曉（紫色兔子）；高雄—羽田包機 → 已開賣（C05）；虎航感恩節 → 到 11/23 仍未公告；幻彩最後一場煙火位置 → 本週沒有新資料；首爾地鐵 11/25 協商、KORAIL 12/10 罷工 → 本週沒有研究員更新，結果不明；Skyliner、港迪售票恢復 → 本週沒有研究員更新。本週新增追蹤：K-ETA 延長公告（推算 12/10–12/24）、韓國國會 11/30 預算表決（出國納付金）、香港除夕煙火細節、阿里山元旦觀日列車公告、虎航黑五與雙 12、蕃新聞大阪民泊原文。</li></ul></div>
+</section>
+<section id="calendar"><div class="sec-h"><span class="no">01</span><h2>檔期行事曆</h2><p>JST 換台灣時間減 1 小時；標「待確認」「單點」者不可當定論；「已收錄」＝researched.json 已有、本輪不另開卡</p></div>
+<div class="cal"><div><h3>11/24–11/29（本週尾聲）</h3><ul><li><time>11/24（二）</time><span class="ev">台鐵行憲連假加開 111 列次 00:00 開訂；High1 開幕，2,000 韓圜纜車券到 11/27；日本氣象廳 3 個月預報 14:00；泰國水燈節；煙波阿里山北門館開幕；西日本到北日本風雨轉強，24 夜到 25 日北陸以北再轉雪</span><span class="kind">交通・天氣</span></li><li><time>11/25（三）</time><span class="ev">teamLab 濱離宮開展（到 12/24）；LE SSERAFIM×京都站大樓（到 12/25）；銅鑼灣冬日小鎮（待確認）</span><span class="kind">展覽・聯名</span></li><li><time>11/26（四）</time><span class="ev">美國感恩節；H Village 休館；宏福苑火災週年（香港題注意語氣）；釜山聖誕村（已收錄）</span><span class="kind">節慶</span></li><li><time>11/27（五）</time><span class="ev">黑色星期五；吉伊卡哇診所系列開賣；ノースマン品川（到 2027/4/5）；高雄冬季旅展（到 11/30）；茂朱雪場</span><span class="kind">促銷・購物</span></li><li><time>11/28（六）</time><span class="ev">皇居乾通開始（到 12/6）；富良野、ルスツ、かぐら開滑；Alpensia；布拉格舊城廣場市集；台灣地方選舉投票日（已收錄）</span><span class="kind">文化・滑雪</span></li><li><time>11/29（日）</time><span class="ev">易斯達釜山、清州、濟州優惠截止 23:00；AirAsia 促銷截止；松阪牛肉節（已收錄）</span><span class="kind">促銷</span></li></ul></div><div><h3>11/30–12/6（下週）</h3><ul><li><time>11/30（一）</time><span class="ev">華航、長榮線上旅展截止；馬德里 Barajas 最低服務令到期；セブン聖誕蛋糕早割截止；KKday 粉絲機票滿 7,000 折 300 截止；韓國國會預定表決預算（出國納付金是否附隨，待確認）</span><span class="kind">促銷・制度</span></li><li><time>12/1（二）</time><span class="ev">國旅「入住合法旅宿月月抽」上路；台鐵元旦加開班次開訂；SHIBUYA SKY 元旦日出票 12:00 JST 開賣（330 張）；白い恋人 50 週年復刻罐；晴空塔三麗鷗×北齋（到 3/2）；仙台海之杜企鵝遊行（到 2/28）；9h 名古屋榮開業；長榮桃園—德里開航；圓山跨年派對早鳥截止；ENHYPEN 東京巨蛋（12/1–2）；去年星宇雙 12 在這天開打（今年未公告）；曼谷寶可夢中心、APA 簡訊認證、企鵝最後主題房開訂（已收錄）</span><span class="kind">搶票日</span></li><li><time>12/2（三）</time><span class="ev">KitKat 東京ばな奈（東京おかしランド先行）；秩父夜祭宵宮</span><span class="kind">購物・祭典</span></li><li><time>12/3（四）</time><span class="ev">秩父夜祭大祭，武甲溫泉通宵營業到 12/4 08:00；鄭王廟《Planet Earth III》19:30；台北歐洲冬季嘉年華；Sunshine 60「Orange Garden」（到 2/14）；會安國際燈籠節（到 12/6）；BTS 曼谷 12/3、5、6（已收錄）</span><span class="kind">祭典・文化</span></li><li><time>12/4（五）</time><span class="ev">Snoopy Town Shop 東京站店；ナンジャタウン 30 週年第二弾；橫濱ヨルノヨ（到 12/30）；台北德國聖誕市集（3 地 203 攤）；龍平夜滑；Elysian 江村開幕；會安燈籠夜遊行；名古屋聖誕市集、新北耶誕城德國市集（已收錄）</span><span class="kind">聖誕・開幕</span></li><li><time>12/5（六）</time><span class="ev">AAA 高雄 Day1（15:00 紅毯、17:00 典禮）；日本東北遊樂日（華山，到 12/6）；澳門國際光影節開幕（到 1/10）；泰國父親節，12/5–7 三天連假（12/7 補假）；Winter Wonder Park Yokohama（到 2/28）；台場彩虹花火 19:00；川場、竜王開滑</span><span class="kind">演唱會・節慶</span></li><li><time>12/6（日）</time><span class="ev">AAA 高雄 Day2；皇居乾通最後一天；澳門美食節最後一天；捷星日本高雄—沖繩首航（每週三、五、日）</span><span class="kind">交通・節慶</span></li></ul></div></div>
+<div class="cal"><div class="later" style="grid-column:1/-1"><b>12/7 以後預告：</b><ul><li><time>12/9（三）</time>ANA 元旦日出航班空位先搶先贏</li><li><time>12/10（四）</time>TOKYO NEW YEAR'S EVE 報名截止；TokyoBay Light Wish 先行開放（只開噴水池區，光之樹還沒亮）；JAL 台日線促銷截止（待確認）</li><li><time>12/10–12/24</time>K-ETA 2027 是否延長的推算公告窗口（去年 12/23、前年 12/11）</li><li><time>12/5 前後、12/10、12/18 前後</time>阿里山元旦觀日列車公告與開搶（照去年節奏推算，今年未公告）</li><li><time>12/11（五）</time>首爾冬季慶典、光化門市集（結束日 1/3 或 1/10 待確認）、清溪川燈節（到 1/31）；市廳天空展望台夜間開放（到 2/9）</li><li><time>12/11–13</time>Tomorrowland Thailand（芭達雅 Wisdom Valley）</li><li><time>12/12（六）</time>雙 12（各平台未公告）；宮崎—高千穗直達巴士暫時復駛（週末，到 3/28）；台場花火</li><li><time>12/13（日）</time>KTO Go Local 到期；歐洲阿爾卑斯新直達車（ICE 漢諾威—因斯布魯克等）</li><li><time>12/15（二）</time>OSAKA WHEEL 重新開幕</li><li><time>12/16（三）</time>京都塔元旦抽選報名截止（12/18 公布）</li><li><time>12/17 前後</time>Korea Grand Sale 優惠細節可能公布（去年新聞稿 12/17）；香港除夕煙火細節可能公布（去年 12/17 宣布取消，推測）</li><li><time>12/18（五）</time>TokyoBay Light Wish 全區開放，40m 光之樹點燈；日銀利率會議（升息機率約 84%）；台中冬季旅展（到 12/21）；H Village 休館；靜岡駿府城ランタンナイト（到 12/20）</li><li><time>12/19（六）</time>光之樹＋台場花火同一晚；Immersive Journey 大阪開幕；嵯峨野聖誕浪漫列車（12/19–20）；LE SSERAFIM 京瓷巨蛋（12/19–20）；Eurostar Snow</li><li><time>12/21（一）</time>東京鐵塔「エベレスト」體驗</li><li><time>12/23（三）</time>Korea Grand Sale 2027 開始（到 2/13）</li><li><time>12/24（四）</time>teamLab 濱離宮最後一天；TOKYO BEACH REFLECTIONS 12/24–26（免預約）</li><li><time>12/24–28</time>台鐵行憲連假加開；12/25–27 台灣三天連假（已收錄）；台北國際冬季旅展 12/25–28（待確認）</li><li><time>12/26–12/31</time>豪斯登堡年末 6 夜音樂花火；12/26 台場最後一場花火</li><li><time>12/27–12/31</time>曼谷 ICONSIAM「Amazing Thailand Countdown 2027」</li><li><time>12/29（二）</time>嵯峨野舊車廂最後運行</li><li><time>12/31（四）</time>香港除夕煙火（地點、秒數未公布）；東京 NYE 台場；華航 CI837 高空跨年；K-ETA 豁免到期；國旅平日住宿獎助截止；Taiwan PASS 台鐵版購買、開通截止；舊 MRT 卡換 Mangmoom 截止；曼谷 MRT 代幣最後一天</li><li><time>2027/1/1</time>曼谷 MRT 閘門停收代幣；星宇高雄—那霸開航</li><li><time>1/9–1/31</time>華川山川魚慶典</li><li><time>1/21–2/10</time>寒假</li><li><time>1/21–2/14</time>星悅北九州—高雄包機</li><li><time>2/1</time>沖繩住宿稅</li><li><time>2/1–2/15</time>虎航高雄—羽田包機</li><li><time>2/4–2/10</time>春節</li><li><time>3/13</time>近鐵特色車廂漲價（3/12 前購票不受影響）</li><li><time>3/23（或 3/24）</time>星宇台北—雪梨—奧克蘭</li><li><time>4/1</time>東京住宿稅改 3%、Suica 兔子接棒</li></ul><p>首爾地鐵 11/25 罷工、KORAIL 12/10 無限期罷工（上週報告的行事曆）本週沒有研究員更新，結果不明，不列為定論。</p></div></div>
+</section>
+<section id="candidates"><div class="sec-h"><span class="no">02</span><h2>⭐ 候選熱門話題</h2><p>依爆紅可能性排序（高 5、中高 11、中 9）；NEW＝新題，↑＝之前收錄過、本輪有明顯新進展；爆紅可能性、標【推測】的為何會紅與最佳發文時間為編輯判斷</p></div>
+<div class="grid cands"><article class="card cand" id="c-1">
+<div class="media"><span class="ph" aria-hidden="true">皇居乾通</span><img src="https://resources.matcha-jp.com/resize/720x2000/2024/10/17-203101.webp" alt="MATCHA：皇居乾通" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 01</span><span class="lv lv-h">爆紅可能性 高</span></div>
+<h3>皇居乾通 9 天限定（11/28–12/6）：週三人最少、只能從坂下門進</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化・免費體驗｜日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>免費、不用預約、每年只開 9 天，就在東京車站旁。繁中實用規則（安檢、大手門只出不進、禁止自拍棒）幾乎沒人寫。11/28–12/6，9:00–15:00。</strong></p>
+<dl><dt>為何會紅</dt><dd>硬期限＋免費＋「避人潮」有數據可以畫長條圖；可以接東京晚楓（11/29 見頃）【推測】。</dd><dt>建議切角</dt><dd>①去年每日人數長條圖＋平日週三最少；②坂下門進、乾門出、大手門只出不進、要過手荷物檢查、禁止自拍棒和三腳架；③接東御苑和丸之內。</dd><dt>最佳發文</dt><dd>11/26（四）–11/27（五）（w2jpdec）。也可和 C02、C07、C08 合成「12 月東京限定行事曆」一篇。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>去年 9 天 219,450 人；週日 11/30 最多 41,780 人，週三 12/3 最少 15,230 人</li><li>MATCHA 首頁熱門第 6（舊文 11/20 更新）；步步日本、Funliday 0 篇；PTT 最新資訊文是 2024 年</li><li>待確認：宮內廳原頁沒有直接抓到，去年人數是 trip-jp 整理的</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://trip-jp.com/ja/articles/kokyo-inui-dori-ippan-kokai/" target="_blank" rel="noopener">trip-jp</a><a href="https://visit-chiyoda.tokyo/app/event/detail/967" target="_blank" rel="noopener">千代田區觀光</a><a href="https://matcha-jp.com/tw/22156" target="_blank" rel="noopener">MATCHA</a></div>
+</div></article><article class="card cand" id="c-2">
+<div class="media"><span class="ph" aria-hidden="true">東京跨年抽選</span><img src="https://prcdn.freetls.fastly.net/release_image/194325/1/194325-1-872870ecd1d9c7fb14232fa6f965070a-3840x2160.jpg" alt="PR TIMES：TOKYO NEW YEAR&#x27;S EVE" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 02</span><span class="lv lv-h">爆紅可能性 高</span></div>
+<h3>只有 6,000 個名額的東京跨年：TOKYO NEW YEAR'S EVE 台場免費抽選，12/10 截止</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶（跨年）｜日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>今年從都廳前換到台場，規模變大；倒數場和前導場要分開報名；沒有當日票。報名 11/20–12/10，活動 12/31。</strong></p>
+<dl><dt>為何會紅</dt><dd>「免費＋抽選＋截止日」是典型的收藏轉發型內容；跨年人在東京的台灣客，現在都在找跨年要做什麼【推測】。</dd><dt>建議切角</dt><dd>①報名一步一步教，提醒兩場要分開報名；②抽不到的備案：BEACH REFLECTIONS 有空位可以進場，或 12/24–26 免預約場。</dd><dt>最佳發文</dt><dd>12/1–12/8，截止前一週再發一次限動（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>倒數場 22:15–24:10，限 6,000 人；前導場 TOKYO BEACH REFLECTIONS 限 4,500 人</li><li>1,000 台無人機秀；新しい学校のリーダーズ現場演出</li><li>繁中 0 篇；PR TIMES「年越し」近兩週 54 則、前兩週 44 則（+23%）</li><li>已更正：報名截止 12/10（第一波 prtimes 寫「截止日待確認」）</li><li>待確認：外國人能不能報名、需要什麼資料、結果何時通知</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000001.000194325.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://www.metro.tokyo.lg.jp/information/press/2026/11/2026112009" target="_blank" rel="noopener">東京都</a><a href="https://tokyo-nighttime-project.jp/entry.html" target="_blank" rel="noopener">報名頁</a></div>
+</div></article><article class="card cand" id="c-3">
+<div class="media"><span class="ph" aria-hidden="true">大阪民泊</span></div>
+<div class="body">
+<div class="row"><span class="num">候選 03</span><span class="lv lv-h">爆紅可能性 高</span></div>
+<h3>大阪民泊真的不能住了？新申請 5/29 就截止，真正的新聞是稽查 46% 要改善</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">住宿・制度｜日本大阪</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>台灣 11/23 的「停止受理」是舊聞新發：特區民泊新申請 2026/5/29 就截止了（5/30 起不能申請）。已經認定的民泊照常營業，但不會再有新物件，有 865 間被要求廢止，可訂的房源會變少【推測】。</strong></p>
+<dl><dt>為何會紅</dt><dd>誤傳正在擴散，「破解」型內容分享率高；大阪是台灣人前幾名的城市；大阪住宿避雷話題本月正熱（三立、CTWANT、LINE TODAY 11/15–16 轉載〈大阪住宿注意！〉）；年末訂房季【推測】。</dd><dt>建議切角</dt><dd>①時間軸（2025/9 決定 → 2026/5/29 截止 → 10/29 稽查）；②3 招查合法民泊（看有沒有認定號碼、留意被取消的風險）。</dd><dt>最佳發文</dt><dd>11/24（二）–11/25（三）（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>10/29 期中報告：預定稽查 4,887 間、已查 3,157 間</li><li>1,441 間（46%）被要求改善；865 間（27%）確認沒有營業、要提出廢止申報</li><li>PTT〈不推薦下榻《大阪魔力民泊》〉60 推（2025-11-02）</li><li>已更正：蕃新聞 11/23「停止受理」→ 新申請 5/29 已截止</li><li>待確認：蕃新聞原文沒抓到；「特區民泊約占市內客房兩成」只是行政書士專欄推估，不要寫成事實</li><li>圖片：待確認（大阪市公告頁沒有 og:image）</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.city.osaka.lg.jp/hodoshiryo/keizaisenryaku/0000666129.html" target="_blank" rel="noopener">大阪市</a><a href="https://www.city.osaka.lg.jp/hodoshiryo/kenko/0000688804.html" target="_blank" rel="noopener">大阪市 2</a><a href="https://www.shigyo.co.jp/post_topics/hotel20261006/" target="_blank" rel="noopener">shigyo</a></div>
+</div></article><article class="card cand" id="c-4">
+<div class="media"><span class="ph" aria-hidden="true">釜山階梯咖啡</span><img src="https://cdn2.ettoday.net/images/7596/d7596434.jpg" alt="ETtoday：釜山太宗臺" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 04</span><span class="lv lv-h">爆紅可能性 高</span></div>
+<h3>釜山太宗臺「最美階梯咖啡」回來了，但改名 Age；滑索從 3 萬降到 2 萬韓圜</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">美食（咖啡廳）・體驗｜韓國釜山</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>原店名 Thrill on the Mug，6/6 停業後改名「Age（아게）」重開；舊名在 Naver 地圖找不到。台灣部落格大多還寫「已停運」，韓國留言卻說「那裡幾乎都是台灣人」。10/6 海上滑索重開，票價從 3 萬降到 2 萬韓圜。</strong></p>
+<dl><dt>為何會紅</dt><dd>「它回來了」加上資訊落差，還有台灣人自帶的認知度；11/26 起釜山聖誕村是搜尋高峰【推測】。</dd><dt>建議切角</dt><dd>①舊名 → 新名、上部站位置、導航關鍵字；②滑索 2 萬＋咖啡＋白淺灘、影島海女村半日線；③「網路照片 vs 實景」（韓國留言說比想像小、停車難，影片是 AI 重現）。</dd><dt>最佳發文</dt><dd>11/27（五）–11/30（一）19:00–21:00（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>韓國頻道（訂閱 4,470）92 秒影片 255,815 觀看、2,959 讚、87 則留言</li><li>Brave 近一年 50 筆裡只有 ETtoday 9/23 一篇講重開；Hi!Busan 等攻略還寫「已停運」</li><li>待確認：確切重開日（韓媒 9/20 左右 vs ETtoday 9/23 報導）、營業時間（10:00–22:00 來自二手轉引的 IG）、菜單價格</li><li>韓媒報導滑索是在「安全性爭議中」重開</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://travel.ettoday.net/article/3242753.htm" target="_blank" rel="noopener">ETtoday</a><a href="https://m.inews24.com/v/2011096" target="_blank" rel="noopener">inews24</a><a href="https://www.youtube.com/watch?v=Cnsddmf7GX0" target="_blank" rel="noopener">YouTube</a></div>
+</div></article><article class="card cand" id="c-5">
+<div class="media"><span class="ph" aria-hidden="true">高雄—羽田包機</span><img src="https://media.nownews.com/nn_media/thumbnail/2026/11/1794968502947-f8e2115e737a4847a512f9556938a783-880x440.webp?unShow=false" alt="NOWnews：虎航高雄—羽田包機" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 05</span><span class="lv lv-h">爆紅可能性 高</span></div>
+<h3>高雄直飛羽田春節深夜包機：凌晨 3 點落地，接下來 5 小時怎麼過</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">交通（新航線）｜台灣南部→日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">出發 2/1–2/15</span></div>
+<p class="insight"><strong>IT8266 高雄 22:25→羽田 03:00(+1)（2/1–2/14）；IT8267 羽田 04:00→高雄 07:30（2/2–2/15）；只能買套裝。爭議不在價格，在時間；PTT 有人說這是「網紅班機」，需求很明確。</strong></p>
+<p class="newp"><b>新進展：</b>上週行事曆寫「可能公告，待確認」，現在已經開賣：套裝 13,499 元起（東京景點暢遊）、14,499（平和島溫泉）、15,299（富士山曙光）、17,199（lyf 銀座機加酒）。</p>
+<dl><dt>為何會紅</dt><dd>南部人第一次能直飛羽田＋凌晨落地的生存題【推測】。</dd><dt>建議切角</dt><dd>①凌晨 3 點到早上的時間軸（平和島溫泉、羽田機場花園泉天空之湯、T3 24 小時店）；②13,499 拆價卡，和「高雄到桃園再飛」比較；③回程 04:00 起飛、7:30 到高雄，要不要請假。另可併一行：星悅北九州—高雄包機 1/21–2/14 共 7 往返 14 班（實際載客 12 班），只在台灣由旅行社販售，以取得許可為前提，販售旅行社和價格都查不到。</dd><dt>最佳發文</dt><dd>本週二到四 12:00–13:00 或 21:00（w2tw）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>PTT 主文＋回文合計約 200 則推文（行數口徑；淨值口徑是 31 推＋Re 7 推）</li><li>網友試算單程未稅約 5,100 元</li><li>2026/5〈紅眼班機羽田機場行程〉346 則推文；YouTube 沒有高雄包機專題</li><li>待確認：剩餘量、哪些日期完售；溫泉設施凌晨能不能入館</li><li>相對 11/16 報告：↑（上週只在行事曆）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794967369.A.D2A.html" target="_blank" rel="noopener">PTT</a><a href="https://www.nownews.com/news/6893319" target="_blank" rel="noopener">NOWnews</a><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1779177822.A.B0A.html" target="_blank" rel="noopener">PTT 2</a></div>
+</div></article><article class="card cand" id="c-6">
+<div class="media"><span class="ph" aria-hidden="true">清邁電車</span><img src="https://media.nationthailand.com/uploads/images/md/2026/11/MY4bhIwr1VW6RjeC3Gpx.webp" alt="Nation Thailand：清邁電車" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 06</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>清邁電車 99 銖一日券：其實是仿古電動公車，繞古城 15 站</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">交通｜泰國清邁</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/2 涼季</span></div>
+<p class="insight"><strong>這是膠輪的仿古電動公車，不是軌道電車（已更正）。每車 12 座，繞古城一圈 15 站約 40 分鐘，班距 15 分鐘；60 歲以上和 90cm 以下免費；週日因步行街改道；沒有經過寧曼路和機場。繁中實測是 0。</strong></p>
+<dl><dt>為何會紅</dt><dd>先行者優勢＋親子帶長輩免費；通車才 5 天，誰先拍誰就占住搜尋【推測】。</dd><dt>建議切角</dt><dd>①按站排寺廟和市集（契迪龍寺→帕辛寺→瓦洛洛→塔佩門）；②電車 vs 雙條車 vs Grab。可和 C13 曼谷 MRT 合成「泰國實用交通」一篇。</dd><dt>最佳發文</dt><dd>11/25（三）–11/27（五）20:00（w2th）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>單程 20 銖、一日券 99 銖</li><li>PTT Thailand 搜「電車」0 篇；繁中實測片 0 支；外語實測片 4 支，都在 4,200 觀看以下</li><li>待確認：營運時間（Nation 引官網 10:00–21:00；Thaiger 等寫 09:00–21:00，寫 10:00 較保險）、全長 13.8 或 15.8 km、付款方式</li><li>相對 11/16 報告：NEW（上週卡內寫「不要寫：單一摘要」，本週已交叉驗證）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.nationthailand.com/news/40073660" target="_blank" rel="noopener">Nation Thailand</a><a href="https://thethaiger.com/news/chiang-mai/chiang-mai-electric-tram-20-baht-fares" target="_blank" rel="noopener">Thaiger</a><a href="https://www.youtube.com/watch?v=QvEHY68L3ZQ" target="_blank" rel="noopener">YouTube</a></div>
+</div></article><article class="card cand" id="c-7">
+<div class="media"><span class="ph" aria-hidden="true">台場光之樹</span><img src="https://prcdn.freetls.fastly.net/release_image/194318/1/194318-1-e3778d00836ebbdb7d4abf87562d5bd1-1920x1080.jpg" alt="PR TIMES：TokyoBay Light Wish" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 07</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>台場光之樹先別在 12/10 去：40m DREAM WISH TREE 12/18 才亮</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶（燈飾）｜日本東京</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>12/10 只先開放噴水池前區和 West Park Bridge，40m 光之樹「DREAM WISH TREE」12/18 全區開放才有；WISH MARKET 12/18 19:00 才開。連第一波研究都寫錯，代表 12/10 前後很可能出現錯誤資訊。推薦 12/19（六）光之樹＋19:00 彩虹花火同一晚。</strong></p>
+<dl><dt>為何會紅</dt><dd>更正型＋免費燈飾【推測】。</dd><dt>建議切角</dt><dd>①更正短片（12/10 開什麼、12/18 開什麼）；②12/19 一晚路線：可串台場彩虹花火（12/5、12/12、12/19、12/26，19:00）、TOKYO BEACH REFLECTIONS（12/24–26）。</dd><dt>最佳發文</dt><dd>12/8–12/10（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>40m、免費、17:00–22:00；光之樹每 15 分鐘一場約 3 分鐘的聲光秀</li><li>繁中 0 篇</li><li>已更正：第一波 search、prtimes 寫「12/10 起有 40m 光之樹」</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000001.000194318.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://tokyobay-light-wish.metro.tokyo.lg.jp/" target="_blank" rel="noopener">東京都</a></div>
+</div></article><article class="card cand" id="c-8">
+<div class="media"><span class="ph" aria-hidden="true">teamLab 濱離宮</span><img src="https://resources.matcha-jp.com/original/2026/11/11-274580.webp" alt="MATCHA：teamLab 濱離宮" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 08</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>teamLab 濱離宮：大名庭園裡的夜間戶外展（11/25–12/24，只辦 30 天）</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">體驗（藝術）｜日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>比 Planets 便宜，還能把「江戶庭園＋汐留夜景」拍在同一個畫面。18:00–21:15；事前指定日期時段，現場不賣票。</strong></p>
+<dl><dt>為何會紅</dt><dd>teamLab 品牌＋短期限定＋好拍【推測】。</dd><dt>建議切角</dt><dd>①開展後第一個週末實拍；②「2,500 日圓、現場不賣票」資訊卡。</dd><dt>最佳發文</dt><dd>11/28–11/29（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>大人 ¥2,500，現場不賣票</li><li>YouTube 只有 12 筆，官方片 5,294 觀看</li><li>繁中 2 篇（MATCHA、RAW JAPAN）</li><li>相對 11/16 報告：NEW（上週只在行事曆一行）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000003.000185873.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://www.teamlab.art/zh-hant/e/hamarikyu/" target="_blank" rel="noopener">teamLab</a><a href="https://matcha-jp.com/tw/27828" target="_blank" rel="noopener">MATCHA</a></div>
+</div></article><article class="card cand" id="c-9">
+<div class="media"><span class="ph" aria-hidden="true">OSAKA WHEEL</span><img src="https://prcdn.freetls.fastly.net/release_image/30897/75/30897-75-b086688647115899324a2f0783a0c75e-2396x1568.jpg" alt="PR TIMES：OSAKA WHEEL" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 09</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>OSAKA WHEEL 12/15 重開：日本最高摩天輪停了一年，官方觀光頁還沒更新</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">體驗（設施）｜日本大阪（萬博紀念公園）</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>繁中只有 1 篇，osaka-info.jp 到現在還寫「營業再開時期未定」，誰先寫誰卡位。高 123m、72 個車廂、一圈約 18 分鐘。</strong></p>
+<dl><dt>為何會紅</dt><dd>「日本最高」＋停運一年的話題性＋透明地板車廂（カンテレ圖說）【推測】。</dd><dt>建議切角</dt><dd>①兩種票怎麼選＋從梅田怎麼去；②串大阪城 Illuminage 做大阪北部夜景。</dd><dt>最佳發文</dt><dd>12/10–12/14 預告，12/15 發實拍（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>日文報導 8 則以上，集中在 11/18–20；繁中只有 1 篇</li><li>一般票 ¥1,000、Fast 票 ¥1,500</li><li>待確認：改裝內容要等媒體日公布</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000075.000030897.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://news.yahoo.co.jp/articles/0d9caff927a65887d02069762d2b3b233d4e7061" target="_blank" rel="noopener">Yahoo!ニュース</a><a href="https://www.contentplatform.info/articles/580496/" target="_blank" rel="noopener">contentplatform</a></div>
+</div></article><article class="card cand" id="c-10">
+<div class="media"><span class="ph" aria-hidden="true">濟州 30 萬</span><img src="https://image.fnnews.com/resource/media/image/2026/11/04/202611040927039724_l.jpg" alt="fnnews：濟州" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 10</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>濟州為什麼突然變成台灣人的島：今年首破 30 萬（+49.4%）</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">市場數據・交通｜韓國濟州</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027 春</span></div>
+<p class="insight"><strong>韓國熱、台灣冷：1/1–11/19 台灣客 300,304 人，已經超過 2025 全年 233,590 人，但台灣媒體近一個月 38 筆裡沒有一篇提到 30 萬。南部（台中、高雄）受眾很少有人照顧。</strong></p>
+<p class="newp"><b>新進展：</b>10-14 收錄「台灣客赴韓、釜山最大客源」；本週是濟州首破 30 萬的新數據。</p>
+<dl><dt>為何會紅</dt><dd>反差數據＋韓劇＋南部直飛【推測】。</dd><dt>建議切角</dt><dd>①數據圖卡（航線＋韓劇＋台中直飛）；②台中、高雄人去濟州（冬季班表待確認）；③冬季柑橘採摘、山茶花、不開車玩法。</dd><dt>最佳發文</dt><dd>數據卡 11/25–11/28（易斯達 11/29 截止前）；冬季玩法 12/5 前後（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>台灣飛濟州 4 家航空、每週 38 班</li><li>《苦盡柑來遇見你》播出後 3–5 月台灣客比播出前多 63%</li><li>待確認：外國客 222.8 萬（+14%）的統計期間是 1/1–11/19 還是 1–10 月</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.news1.kr/local/jeju/6360523" target="_blank" rel="noopener">News1</a><a href="https://en.fnnews.com/news/202611040913318617" target="_blank" rel="noopener">fnnews</a><a href="https://the-frequent-traveler.com.tw/taiwan-to-jeju-direct-flights-winter-2026" target="_blank" rel="noopener">TFT</a></div>
+</div></article><article class="card cand" id="c-11">
+<div class="media"><span class="ph" aria-hidden="true">K-ETA</span><img src="https://img.famtimes.co.kr/famtimes/2026/11/df7d6aad-a395-4217-9cc3-6490a5e2d856.webp" alt="famtimes：K-ETA" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 11</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>K-ETA 豁免 12/31 到期：公告倒數＋兩種劇本</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">制度｜韓國</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span><span class="tag mo">2027/1/1 後入境</span></div>
+<p class="insight"><strong>去年 12/23 才公告，寒假、春節的機票已經在賣，中間有大約一個月的空窗。famtimes 11/21 寫「延長與否未確認」。</strong></p>
+<p class="newp"><b>新進展：</b>10-12 已收錄 K-ETA；本週新增：前兩次公告日 2024/12/11、2025/12/23，推算今年合理窗口是 12/10–12/24。</p>
+<dl><dt>為何會紅</dt><dd>所有寒假、春節去韓國的人都受影響；公告當天的快訊有速度優勢【推測】。</dd><dt>建議切角</dt><dd>①延長→不用做事；沒延長→出發前 72 小時上官網，避開代辦假網站；②自願申請 1 萬韓圜划不划算；③公告當天 2 小時內發快訊。</dd><dt>最佳發文</dt><dd>決策卡 11/26（四）–12/2（三）20:00–22:00；快訊預留 12/10–12/24（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>自願申請手續費 1 萬韓圜</li><li>台灣端只看到 TFT 一篇完整文；去年 PTT 整理文在公告後第 4 天才出現</li><li>待確認：K-ETA 效期是 2 年還是 3 年（以 k-eta.go.kr FAQ 為準）</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.traveltimes.co.kr/news/articleView.html?idxno=410400" target="_blank" rel="noopener">旅行新聞</a><a href="https://www.famtimes.co.kr/news/articleView.html?idxno=705294" target="_blank" rel="noopener">famtimes</a><a href="https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=299707" target="_blank" rel="noopener">K-ETA 官網</a></div>
+</div></article><article class="card cand" id="c-12">
+<div class="media"><span class="ph" aria-hidden="true">H Village</span></div>
+<div class="body">
+<div class="row"><span class="num">候選 12</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>沒韓國手機也能進 H Village＋12/11 首爾冬天開關打開</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">節慶｜韓國首爾</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～1/31</span></div>
+<p class="insight"><strong>H Village 第 2 波已經在 11/19 開放（看 11/27–12/9 的場次），12 月中旬去的人要搶第 3 波；外國人可以憑護照到 6F 服務台登記，這個細節台灣端很少人寫。</strong></p>
+<p class="newp"><b>新進展：</b>10-27 收錄首爾光化門、首爾燈節；已更正：search 線索寫「H Village 第 2 波日期未公布」，w2korea 查到 11/19 已開放，12/10 以後的場次未公告。</p>
+<dl><dt>為何會紅</dt><dd>免費＋預約制＋外國人門檻【推測】。</dd><dt>建議切角</dt><dd>①護照登記＋QR 候補＋避開休館日；②12/11 免費夜間散步線（市廳展望台、光化門市集、清溪川燈節、溜冰場）。</dd><dt>最佳發文</dt><dd>H Village 11/25–11/28；首爾冬季夜遊 12/8–12/11（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】／【單點】</li><li>H Village 11/10–12/31，11/26、12/18 休館；去年第 3 波 11/28 公布</li><li>市廳天空展望台 12/11–2/9 延長到夜間，平安夜、跨年夜開到午夜；開放以來累計 196,494 人次</li><li>首爾冬季慶典商品在台灣旅展 4 天招到 448 人、18 團</li><li>待確認：H Village 資訊大多來自部落格；光化門市集結束日 1/3 或 1/10</li><li>圖片：待確認</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.make2t.kr/2026/11/2026-thehyundai-christmas-reservation.html" target="_blank" rel="noopener">make2t</a><a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=324389" target="_blank" rel="noopener">포인트데일리</a><a href="https://www.koreatimes.co.kr/southkorea/others/20261119/seoul-city-hall-observatory-extends-evening-hours-opens-sundays" target="_blank" rel="noopener">Korea Times</a></div>
+</div></article><article class="card cand" id="c-13">
+<div class="media"><span class="ph" aria-hidden="true">曼谷 MRT</span><img src="https://thethaiger.com/wp-content/uploads/2026/11/สำเนาของ-23-34-2026-11-20T093846.826.jpg" alt="Thaiger：曼谷 MRT" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 13</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>1/1 起曼谷 MRT 沒有代幣了：台灣卡怎麼刷、QR 票怎麼買、哪條線不能刷</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">交通・制度｜泰國曼谷</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span><span class="tag mo">～春節</span></div>
+<p class="insight"><strong>藍線、紫線 12 月試行 QR 單程票，2027/1/1 閘門停收代幣。台灣旅客早就能刷卡，真正的改變是「不想刷卡就只能用 QR 單程票」，而且 17–45 銖的票價方案只適用 EMV 卡；BTS 綠線仍然不能刷信用卡。</strong></p>
+<dl><dt>為何會紅</dt><dd>跨年、春節去曼谷一定會遇到【推測】。</dd><dt>建議切角</dt><dd>圖卡懶人包，附 BTS 綠線不能刷、舊 MRT 卡 12/31 前可以免費換 Mangmoom、海外刷卡安全提醒（PTT 2024 年有卡號疑似外洩文）。</dd><dt>最佳發文</dt><dd>12/1（二）12:00，12/26 再推（w2th）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>兩線約 40% 乘客現在用代幣；藍線日運量 50–60 萬</li><li>11/20 之後繁中 0 跟進；YouTube 相關 0 支</li><li>台灣信用卡多方二手來源說可以感應，BEM 官方外卡清單待確認</li><li>待確認：BEM 原始公告；JCB、銀聯能不能用；Thairath 引部長說「2026 年底前」，和 1/1 有一點落差</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://thethaiger.com/news/bangkok/bangkok-mrt-qr-code-tickets-replace-tokens-january" target="_blank" rel="noopener">Thaiger</a><a href="https://ezone.hk/article/20069277/" target="_blank" rel="noopener">e-zone</a></div>
+</div></article><article class="card cand" id="c-14">
+<div class="media"><span class="ph" aria-hidden="true">澳門雙節</span><img src="https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2026/11/p26kqwxatj-1024x618.jpeg" alt="澳門政府入口網站：光影節" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 14</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>12/5–6 澳門雙節週末：美食節最後兩天＋光影節開幕，票根換 10 澳門元</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">節慶・美食｜澳門</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span><span class="tag mo">光影節到 1/10</span></div>
+<p class="insight"><strong>光影節 12/5–2027/1/10（gov.mo 11/17）、美食節 11/20–12/6（西灣湖廣場），一年只有這一個週末兩節重疊；光影節在 12/20、聖誕、跨年都會再被提起，壽命有 5 週以上。</strong></p>
+<p class="newp"><b>新進展：</b>光影節官方日期首次確認：第一波 nonjp「2026 光影節 0 筆」、上週報告「光影節日期查不到」都已補上。</p>
+<dl><dt>為何會紅</dt><dd>「票根換現金券」的實用小技巧＋週末短天數【推測】。</dd><dt>建議切角</dt><dd>①白天美食節、晚上光影節四區路線；②港澳跨年 3 晚；③麥麥光雕時刻表短片。</dd><dt>最佳發文</dt><dd>11/25–11/28；開幕實拍 12/5–12/7（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>光影節 37 天、4 區 30 組裝置（去年 3 區 28 組），每晚 18:00–22:00 免費</li><li>「麥麥」光雕每 15 分鐘一場，末場 21:45</li><li>憑船票、大橋巴士票或機票票根可以換 10 澳門元現金券</li><li>应小文〈澳門 72 小時吃爆〉97,199 觀看</li><li>待確認：美食節營業時段與攤位數（約 150 攤是推算值）</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.gov.mo/zh-hant/news/1282867/" target="_blank" rel="noopener">澳門政府</a><a href="https://www.wenweipo.com/a/202611/17/AP6afc3f51e4b028ec019455ba.html" target="_blank" rel="noopener">文匯報</a><a href="https://www.plataformamedia.com/zh-hant/2026/11/05/品味澳門：十一月餐飲新體驗與優惠/" target="_blank" rel="noopener">澳門平台</a></div>
+</div></article><article class="card cand" id="c-15">
+<div class="media"><span class="ph" aria-hidden="true">鄭王廟音樂會</span><img src="https://media.timeout.com/images/106469492/image.jpg" alt="Time Out Bangkok：鄭王廟" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 15</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>800 銖在鄭王廟聽 Hans Zimmer 配樂：BBC《Planet Earth III》音樂會 12/3</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化｜泰國曼谷</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>12/3 19:30–22:00；收入全數捐給鄭王廟；繁中 0 篇；可以串 MRT 藍線 Sanam Chai 站＋渡船。</strong></p>
+<dl><dt>為何會紅</dt><dd>小眾、有質感的夜間限定，加上「12/3–13 曼谷活動密集週」的話題性【推測】。</dd><dt>建議切角</dt><dd>①Threads／IG 短文介紹＋交通；②「12 月曼谷行事曆」（12/3 音樂會、12/5–7 泰國連假、12/11–13 Tomorrowland）。</dd><dt>最佳發文</dt><dd>11/24–27，最晚 11/28 前（w2th）。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>B 區 800 銖、A 區 1,500 銖，不劃位</li><li>至少 2 家英文媒體報導（Khaosod English 11/20、Time Out）</li><li>待確認：售票狀態；露天場地要注意下雨</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.timeout.com/bangkok/news/planet-earth-iii-live-concert-wat-arun-111726" target="_blank" rel="noopener">Time Out</a><a href="https://khaosodenglish.com/life/2026/11/20/bbcs-planet-earth-iii-live-concert-coming-to-bangkoks-wat-arun-on-3-december" target="_blank" rel="noopener">Khaosod English</a></div>
+</div></article><article class="card cand" id="c-16">
+<div class="media"><span class="ph" aria-hidden="true">AAA 高雄</span><img src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/11/35507330.jpg&amp;M=1&amp;s=Y&amp;x=0&amp;y=0&amp;sw=1279&amp;sh=852&amp;exp=3600" alt="聯合新聞網：AAA 高雄" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 16</span><span class="lv lv-mh">爆紅可能性 中高</span></div>
+<h3>AAA 高雄 12/5–6：散場回台南、嘉義的 7 班加開時刻表</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">交通（演唱會）｜台灣高雄</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>BTS 剛證明高雄接得住 30 萬人次，但媒體的注意力在 BTS 結束後就散了，AAA 的實用資訊幾乎沒人寫。兩天都是 15:00 紅毯、17:00 典禮，Disney+ 獨家直播。</strong></p>
+<dl><dt>為何會紅</dt><dd>散場交通是每個去現場的人都要面對的問題【推測】。</dd><dt>建議切角</dt><dd>①散場時刻表圖卡：台鐵每天加開 5 列新左營北上（22:15 往嘉義、22:40 往臺南、23:00 往嘉義、23:25 往嘉義、23:40 往臺南）＋2 列延駛；②沒搶到票的 AAA 週末（Disney+ 直播＋BTS 朝聖點）；③BTS 之後高雄房價回落了嗎（要自己查）。</dd><dt>最佳發文</dt><dd>12/1（二）–12/3（四）20:00 前後；12/5 中午再發一次（w2tw）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>AAA 報導 6 則、BTS 28 則（w2tw 近 31 天樣本；search n28 樣本數到 AAA 2 則，樣本不同、結論一致）</li><li>AAA 2025 也在高雄辦，今年是連續第 2 年</li><li>待確認：專屬接駁、交通管制、高捷加班；APPI 說官方購票規則還沒能核實</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://appi.news/articles/asia-artist-awards-kaohsiung-guide" target="_blank" rel="noopener">APPI</a><a href="https://news.ltn.com.tw/news/Kaohsiung/breakingnews/5644850" target="_blank" rel="noopener">自由時報</a><a href="https://udn.com/news/story/7270/9871978" target="_blank" rel="noopener">聯合新聞網</a></div>
+</div></article><article class="card cand" id="c-17">
+<div class="media"><span class="ph" aria-hidden="true">新皇岗口岸</span><img src="https://cdn.hk01.com/di/media/images/dw/20261012/1186244017390751744576840.jpeg/5STLZDR5-c2P4RBl_kitXs34vcFKznWI0A3E5dANxOU?v=w1280r16_9" alt="香港01：新皇岗口岸" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 17</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>新皇岗口岸：香港 4 天其中 1 天去深圳，台胞證能不能走自助通道？</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">交通｜香港・深圳</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>10/12 開通、24 小時通關、晚歸方便；開通 6 週，台灣創作者 0 支。台胞證能不能走「合作查驗」自助通道，待確認。</strong></p>
+<dl><dt>為何會紅</dt><dd>港澳行加一天深圳的需求＋24 小時通關的新便利【推測】。</dd><dt>建議切角</dt><dd>①台胞證實測；②四個口岸比較表。</dd><dt>最佳發文</dt><dd>12/1–12/10 週二或週三晚上（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>截至 11/15 累計近 370 萬人次；平日日均約 8.8 萬，比以前的落馬洲多 1 倍以上</li><li>11/15 單日 15.6 萬創新高（保安局答覆立法會；另有報導說 10/18 單日約 16 萬，口徑待確認）</li><li>134 條自助通道；PTT Hong_Kong「深圳」20 筆都是舊文</li><li>風險：台胞證適用性一定要實測或查邊檢公告；要提醒手機和證件的隱私風險</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://global.hk01.com/%E7%A4%BE%E4%BC%9A%E6%96%B0%E9%97%BB/60412276/" target="_blank" rel="noopener">香港01</a><a href="https://cj.sina.com.cn/articles/view/1784473157/6a5ce64502003wet6" target="_blank" rel="noopener">新浪財經</a><a href="https://www.stheadline.com/zh-hans/society/3599621/" target="_blank" rel="noopener">星島頭條</a></div>
+</div></article><article class="card cand" id="c-18">
+<div class="media"><span class="ph" aria-hidden="true">Tomorrowland</span><img src="https://media.nationthailand.com/uploads/images/md/2026/11/DlETMohCqWbdEA3rAEsu.webp" alt="Nation Thailand：Tomorrowland Thailand" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 18</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>沒搶到 Tomorrowland 也能去芭達雅？（12/11–13）</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">體驗（音樂祭）・住宿｜泰國芭達雅</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>12/11–13 在芭達雅 Wisdom Valley。票已售罄，繁中 9 月後斷更。接下來的需求是「沒票的人看現場」和「有票的人怎麼去」，另外要提醒 12 月中芭達雅、曼谷住宿會變貴。</strong></p>
+<dl><dt>為何會紅</dt><dd>大型音樂祭的外溢需求＋住宿漲價提醒【推測】。</dd><dt>建議切角</dt><dd>①沒票的人看現場；②有票的人怎麼去；③12 月中芭達雅、曼谷住宿變貴提醒。</dd><dt>最佳發文</dt><dd>行前版 12/5，現場版 12/12–14（w2th）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>約 15 萬張票 3 月售罄（Yahoo 3/10）</li><li>房價是平常的 2–3 倍；活動日飛泰國的機票訂位增加超過 40%（Nation 11/23）</li><li>相關報導 21 則、19 站（10/2–11/23）；繁中報導 9 月以後 0 篇；泰國頻道介紹片 181,342 觀看</li><li>風險：轉售和詐騙；官方接駁方案還沒查到</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://nationthailand.com/news/general/40073805" target="_blank" rel="noopener">Nation Thailand</a><a href="https://www.nationthailand.com/news/tourism/40060874" target="_blank" rel="noopener">Nation Thailand 2</a><a href="https://www.youtube.com/watch?v=Xq4PnYj-7Ew" target="_blank" rel="noopener">YouTube</a></div>
+</div></article><article class="card cand" id="c-19">
+<div class="media"><span class="ph" aria-hidden="true">長門湯本</span><img src="https://prcdn.freetls.fastly.net/release_image/82368/63/82368-63-088e5b289089286c16c11263ce0529b6-3900x2600.jpg" alt="PR TIMES：長門湯本" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 19</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>長門湯本：BBC 2027 必訪 20 地裡第一個日本溫泉</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">溫泉住宿｜日本山口</span><span class="tag mo">下月 12 月</span><span class="tag mo">2027</span></div>
+<p class="insight"><strong>BBC Travel「2027 年該去的世界 20 處」，長門湯本是第一個入選的日本溫泉地，日本另一處是伊勢志摩；2027 年是開湯 600 年。繁中樣本和步步日本都是 0 篇。</strong></p>
+<dl><dt>為何會紅</dt><dd>國際榜單背書＋開湯 600 年＋繁中 0 篇的先行者空間【推測】。</dd><dt>建議切角</dt><dd>「搶先看」＋可以接福岡、山口線；和伊勢志摩一起寫。可附 Agoda 訪日客冬季溫泉 TOP5（由布・別府、高山、箱根、湯沢）。</dd><dt>最佳發文</dt><dd>12 月上旬【推測】。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>全球 20 地日本占 2 地</li><li>繁中 0 篇</li><li>相對 11/16 報告：NEW（九州冬季溫泉 11-16 已收錄，長門是新的）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000063.000082368.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://news.yahoo.co.jp/articles/2acb4981b6adf6dcc3b4eec9c98b79ed750ae761" target="_blank" rel="noopener">Yahoo!ニュース</a></div>
+</div></article><article class="card cand" id="c-20">
+<div class="media"><span class="ph" aria-hidden="true">UNIQLO 京都</span><img src="https://prcdn.freetls.fastly.net/release_image/68741/164/68741-164-3a9f182d34f568aba3ad9627e9cf263e-1484x1080.jpg" alt="PR TIMES：UNIQLO 京都" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 20</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>UNIQLO 京都旗艦店限定清單：LIBERTY HEATTECH 1,990 日圓、嵐電刺繡、西日本第一家咖啡</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">購物｜日本京都</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>約 960 坪，西日本第一家 UNIQLO COFFEE；LIBERTY「Kyoto in Bloom」HEATTECH 1,990 日圓；RE.UNIQLO 有 5 家在地店的京都限定刺繡。繁中只有 MATCHA 一篇。</strong></p>
+<dl><dt>為何會紅</dt><dd>京都限定商品的收集性＋繁中只有 1 篇的供給缺口【推測】。</dd><dt>建議切角</dt><dd>河原町三條逛街路線。</dd><dt>最佳發文</dt><dd>週四、週五晚上（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>PTT 搜 UNIQLO 20 篇都是舊文</li><li>待確認：「開幕當天約 800 人排隊」只來自 WebSearch 摘要</li><li>衝突：jp_media 寫「300 日圓咖啡、14 個在地品牌聯名 UTme!、390 日圓鮮花區」，官方稿沒有列，以官方稿為準</li><li>相對 11/16 報告：NEW（上週備選一行）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000164.000068741.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000000063.000137064.html" target="_blank" rel="noopener">PR TIMES 2</a><a href="https://matcha-jp.com/tw/27864" target="_blank" rel="noopener">MATCHA</a></div>
+</div></article><article class="card cand" id="c-21">
+<div class="media"><span class="ph" aria-hidden="true">近鐵漲價</span><img src="https://tabiris.com/wp1/images/2026/11/shimakaze.jpg" alt="tabiris：Shimakaze" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 21</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>近鐵漲價前要搭的 3 台：Shimakaze 包廂漲 4.8 倍</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">交通｜日本關西・伊勢志摩</span><span class="tag mo">下月 12 月</span><span class="tag mo">到 2027/3/12</span></div>
+<p class="insight"><strong>2027/3/13 起 Shimakaze 包廂 1,050→5,000 日圓、HINOTORI Premium 難波–名古屋 900→1,500 日圓；普通運賃、一般特急費、HINOTORI 一般座不漲。3/12 前購票不受影響。</strong></p>
+<p class="newp"><b>新進展：</b>10-18 收錄 2027 交通漲價時間軸；本週新增近鐵 11/16 具體價目，以及 Les Saveurs 志摩法式套餐（平日 33,000、假日 36,000 日圓，中京テレビ寫「年內幾乎全滿」）。</p>
+<dl><dt>為何會紅</dt><dd>漲價倒數是確定會發生的時間點，加上觀光列車本身好拍【推測】。</dd><dt>建議切角</dt><dd>漲價前最後窗口＋Les Saveurs 值不值得。</dd><dt>最佳發文</dt><dd>12 月第一週，或 2027/2 發「最後一個月」（w2jpdec）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>瓶顆 97,552 觀看，留言集中在價格痛感</li><li>待確認：近鐵官方 PDF 沒有直接抓到</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://tabiris.com/?p=67783" target="_blank" rel="noopener">tabiris</a><a href="https://trafficnews.jp/post/654035" target="_blank" rel="noopener">乗りものニュース</a><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794825738.A.742.html" target="_blank" rel="noopener">PTT</a></div>
+</div></article><article class="card cand" id="c-22">
+<div class="media"><span class="ph" aria-hidden="true">秩父夜祭</span><img src="https://prcdn.freetls.fastly.net/release_image/34897/1542/34897-1542-65cd7f0e6f23dd20621bdbfa1ce7338c-1200x900.jpg" alt="PR TIMES：秩父" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 22</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>秩父夜祭 12/2–3：看完花火回不了東京？溫泉通宵營業</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化（祭典）｜日本埼玉</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>12/2–3（週三、四）；武甲溫泉 12/3 通宵營業，21:00 後入館 ¥2,200、營業到 12/4 08:00。</strong></p>
+<dl><dt>為何會紅</dt><dd>日本三大曳山祭＋「看完怎麼過夜」的實用切角【推測】。</dd><dt>建議切角</dt><dd>日本三大曳山祭＋「看完怎麼過夜」的實用切角。</dd><dt>最佳發文</dt><dd>11/28–11/30【推測】。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>PR TIMES「秩父夜祭」近兩週 3 則（去年同期 3 則）</li><li>相對 11/16 報告：NEW（上週行事曆一行）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000001542.000034897.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000000115.000133674.html" target="_blank" rel="noopener">PR TIMES 2</a></div>
+</div></article><article class="card cand" id="c-23">
+<div class="media"><span class="ph" aria-hidden="true">淺草相撲座</span><img src="https://prcdn.freetls.fastly.net/release_image/181480/33/181480-33-b3490824d17eed27952a80da041ac138-3900x2600.jpg" alt="PR TIMES：淺草相撲座" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<div class="row"><span class="num">候選 23</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>淺草相撲座：觀光客專屬相撲秀，補上 12 月沒有本場所的空檔</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化｜日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>11/20 起常設；每場約 60 分鐘、最多 120 人，英語 MC。步步日本、MATCHA 都是 0 篇。</strong></p>
+<dl><dt>為何會紅</dt><dd>12 月沒有相撲本場所，觀光客想看相撲只剩這類常設秀【推測】。</dd><dt>建議切角</dt><dd>「12 月在東京看相撲」實用介紹（場次長度、人數、英語 MC）。</dd><dt>最佳發文</dt><dd>12 月任一週末前【推測】。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>待確認：票價</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000033.000181480.html" target="_blank" rel="noopener">PR TIMES</a></div>
+</div></article><article class="card cand" id="c-24">
+<div class="media"><span class="ph" aria-hidden="true">韓國出國納付金</span></div>
+<div class="body">
+<div class="row"><span class="num">候選 24</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>韓國出國納付金擬從 7,000 漲到 2 萬韓圜：國會預定 11/30 表決</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">制度｜韓國</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">若通過 2027 Q2 起</span></div>
+<p class="insight"><strong>現行 7,000 韓圜，擬調到 2 萬（另有 3 萬的修法案）；「修法通過後 2027 年第 2 季起適用」；外國旅客出境也要繳。到 11/23 搜尋不到通過的報導。</strong></p>
+<dl><dt>為何會紅</dt><dd>機票稅費會直接變貴，但要等表決結果，不要先發「確定漲價」【推測】。</dd><dt>建議切角</dt><dd>日韓出國稅對照（日本 ¥3,000）；機票稅費拆解。</dd><dt>最佳發文</dt><dd>等結果出來再發（預計 12/1–12/5），不要先發「確定漲價」（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>每人約 +NT$346（13,000 韓圜 × 0.02662）</li><li>預算案預定 11/30 表決</li><li>圖片：待確認</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://biz.heraldcorp.com/article/10784383" target="_blank" rel="noopener">Herald 經濟</a><a href="https://www.news33.net/news/articleView.html?idxno=118225" target="_blank" rel="noopener">news33</a></div>
+</div></article><article class="card cand" id="c-25">
+<div class="media"><span class="ph" aria-hidden="true">越南簽證</span></div>
+<div class="body">
+<div class="row"><span class="num">候選 25</span><span class="lv lv-m">爆紅可能性 中</span></div>
+<h3>越南 2027 擴大免簽？台灣人別誤會</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">制度（闢謠）｜越南</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>2027 新規還只是草案，沒有決議編號；現行 45 天免簽 24 國，台灣不在名單；e-Visa 單次 US$25、多次 US$50；富國島 30 天免簽不變。</strong></p>
+<p class="newp"><b>新進展：</b>10-13 收錄越南 e-Visa、10-17 收錄富國島免簽；本週新進展是 2027 草案（來源只有 travelandtourworld 等，待確認）。</p>
+<dl><dt>為何會紅</dt><dd>「免簽」關鍵字容易被誤讀，闢謠型內容在 12 月初訂票期有需求【推測】。</dd><dt>建議切角</dt><dd>闢謠圖卡：現行規定 vs 草案。</dd><dt>最佳發文</dt><dd>12 月初（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>風險：如果越南在 12 月通過，1/1 就生效，要追國會閉幕決議</li><li>圖片：無</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://en.baochinhphu.vn/viet-nam-waives-visas-for-citizens-of-24-countries-from-mid-august-111250815144715035.htm" target="_blank" rel="noopener">越南政府報</a><a href="https://www.travelandtourworld.com/news/article/xq3vbsj5q57p/" target="_blank" rel="noopener">TTW</a></div>
+</div></article></div>
+<div class="watch"><h3>備選候選（一行帶過，可以補位）</h3><ul><li>島ライダー島波海道租機車，外國人幾乎唯一選擇（PTT 12 推，50cc 一天 9,300 日圓）｜宮崎—高千穗直達快速巴士 12/12 起週末暫時復駛（單程 3,500 日圓）｜仁川機場隱藏設施（YouTube 389,173 觀看）｜熟齡歐洲慢旅行（37 倍，疑似投放）｜沉浸式三連發：Arte Museum 名古屋、大阪 VR 金字塔 12/19、東京鐵塔聖母峰 12/21｜晴空塔三麗鷗×北齋 12/1–3/2、Sunshine 60 暖桌橘子 12/3–2/14｜K-pop×日本鐵道：ENHYPEN 東京巨蛋 12/1–2＋JR 東數位集章、LE SSERAFIM 京瓷巨蛋 12/19–20＋京都站大樓聯名 11/25–12/25（MAMA 11/20–21 京瓷巨蛋已結束）｜新住宿：Mercure Niseko 11/20、9h 名古屋榮 12/1、Dormy Inn 那霸 2027/2/3｜九州新幹線冬季臨時列車 166 班｜長崎平戶鄭成功出生地｜再見澀谷 HANDS｜SEKAI HOTEL 大阪布施。</li></ul></div>
+</section>
+<section id="hot"><div class="sec-h"><span class="no">03</span><h2>熱門</h2><p>當下廣泛討論；日本 9、韓國 3、台灣國旅 4、港澳 1、泰越共用 1（跨區卡兩區都計入）</p></div>
+<div class="grid"><article class="card" id="h-1">
+<div class="media"><span class="ph" aria-hidden="true">BTS 高雄</span><img src="https://img.ltn.com.tw/Upload/news/600/2026/11/23/5650491_2_1.jpg" alt="自由時報：BTS 高雄" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>BTS 高雄 3 場 30 萬人次之後：跟著 BTS 踩點高雄</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">體驗（演唱會經濟）・國旅｜台灣高雄</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>這週台灣旅遊新聞量最大的單一話題，報導已經從「怎麼進場」轉到「城市怎麼接住人潮」。六合夜市香腸、駁二、老江紅茶都可以做成國旅踩點內容。</strong></p>
+<dl><dt>證據</dt><dd>n28 樣本 50 則裡 45 則、26 站；場內外約 30 萬人次、觀光產值約 10 億；市區住房率超過 9 成（11/21 接近 9 成 5）；高捷 3 天運量破百萬人次（史上第 2 高）；Agoda 海外住宿搜尋是前兩週 3.6 倍（日本旅客 14.3 倍）；國外歌迷約占 15%。</dd><dt>建議切角</dt><dd>跟著 BTS 踩點高雄（六合夜市香腸、駁二、老江紅茶）；接 C16 AAA 12/5–6。</dd><dt>最佳發文</dt><dd>本週內，並接 C16 AAA（12/1–12/3）【推測】。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://news.ltn.com.tw/news/Kaohsiung/breakingnews/5650491" target="_blank" rel="noopener">自由時報</a><a href="https://n.yam.com/Article/20261123912789" target="_blank" rel="noopener">yam 蕃新聞</a><a href="https://news.ltn.com.tw/news/life/breakingnews/5650374" target="_blank" rel="noopener">自由時報 2</a></div>
+</div></article><article class="card" id="h-2">
+<div class="media"><span class="ph" aria-hidden="true">日本退稅滿月</span><img src="https://i.ytimg.com/vi/AiAzC2_2tLE/hqdefault.jpg" alt="YouTube：YY TV 日本退稅新制攻略" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>日本退稅滿月：同一包 ¥20,000，4 家退稅公司實拿多少＋不想給 CVV 的 3 個方案</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">購物・制度｜日本</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>討論已經從「流程怎麼走」轉到「錢多久到、被扣幾層」和「CVV 要不要給」。觀光庁和税関都沒有寫手續費，這正是旅客最困惑的地方。去年此時媒體還在預告新制（udn 2025/11/17），今年已經變成上路後的抱怨。</strong></p>
+<p class="newp"><b>新進展：</b>上週卡是「綠燈、紅燈、零元」；本週新增兩層手續費（店家費率 0%～4%；Cash Japan 10% 最低 ¥100 最高 ¥500、Self Tax Refund 未稅價 1.1%）、觀光庁 5 大不退情境、CVV 決策。已更正：YouTube 退稅片沒有退燒（追蹤頻道近期 0 支，但搜尋查到 11/10 後 8 支）；退燒的是新聞量（PR TIMES「免税」近兩週 26 則 vs 前兩週 49 則，-47%；PTT 近兩週 0 篇）。</p>
+<dl><dt>證據</dt><dd>YY TV 11/15〈『日本退稅』新制攻略〉384,508 觀看／438 則留言（近兩週最大）；392 則留言分類「App／註冊／麻煩」79、「現金」59、CVV／個資 18；Kiki &amp; May 522,020 觀看，讚數最高的留言是嫌 App 太多；店家費率 0%（唐吉訶德、BicCamera 等）到 4%（駿河屋）；實測入帳 5／7／5 天（3 筆）；Zoff 優惠券 24 小時全站第 1（1,320 次），近兩週 15,956 vs 前兩週 10,080（+58%）；8 個機場可退現金（TVBS）；成田 T3 只有 4 台機台（PTT 內文）；TVBS 11/21 報導 J-TaxRefund 聊天機器人客服。</dd><dt>建議切角</dt><dd>①同一包 ¥20,000 試算卡；②UGC 入帳實測徵集；③不想給 CVV 的 3 方案；④機場 5 大不退情境。</dd><dt>最佳發文</dt><dd>11/26（四）–11/27（五）20:00–22:00；入帳天數的 UGC 統計 12/4（五）左右發（w2tax）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】（入帳天數【單點】）</li><li>注意：J-TaxRefund 外洩只能寫「業者寄給用戶的通知信指出……」，不能寫「官方證實外洩」（J&amp;J 官網、日文 WebSearch 4 次、Brave news 37 則都沒有一手公告；官網只有 9/29、10/6 店家端系統障害）</li><li>入帳天數「數週至約兩個月」「15 個工作天」另有說法，不能當通則</li><li>手續費圖卡要標「截至 11/22」</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">觀光庁</a><a href="https://linshibi.com/?p=53059" target="_blank" rel="noopener">林氏璧</a><a href="https://beurlife.com/2026/11/japan_tax_refund_fee.html" target="_blank" rel="noopener">beurlife</a><a href="https://news.tvbs.com.tw/life/4054087" target="_blank" rel="noopener">TVBS</a></div>
+</div></article><article class="card" id="h-3">
+<div class="media"><span class="ph" aria-hidden="true">機場行李 3 不</span><img src="https://www.bubu-jp.com/wp-content/uploads/2026/11/IMG_6292.jpeg" alt="步步日本：羽田行李轉盤" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>機場行李 3 不原則：羽田轉盤「陌生人要把背包掛到你肩上」</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">安全｜日本（羽田）</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">～寒假、春節</span></div>
+<p class="insight"><strong>張維中遇到的是個案，意圖不明，找不到「轉盤掛背包」這個手法的官方案例。但税関一直在警告「不要替不熟的人拿行李」，今年羽田、成田、關西都有運毒逮捕案，其中也有台灣人。台灣創作者還沒有人做過。</strong></p>
+<dl><dt>證據</dt><dd>步步日本 #56640（11/20）7 天 9,648 次，全站 7 天第 1，占前 500 名 7 天總瀏覽 14.5%；9/5 羽田美籍女子約 30kg 大麻案；23 歲台灣女子攜帶依托咪酯（udn 9/19）；税関運び屋警告頁、專線 0120-461-961；「代拿行李」大約每 2–3 個月在台灣社群爆一次（w2tax 歸納）；PTT 搜「行李」近一個月 2 篇，都和這件事無關。</dd><dt>建議切角</dt><dd>寫「遇到時的正確反應」，不要寫成「詐騙或運毒集團新手法」。</dd><dt>最佳發文</dt><dd>11/24–25 21:00（w2tax）。</dd></dl>
+<ul class="stats"><li>資料等級：事件【單點】、案例與流量【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.bubu-jp.com/archives/56640" target="_blank" rel="noopener">步步日本</a><a href="https://www.customs.go.jp/mizugiwa/smuggler/caution.htm" target="_blank" rel="noopener">税関</a><a href="https://udn.com/news/story/6810/9765244" target="_blank" rel="noopener">聯合新聞網</a></div>
+</div></article><article class="card" id="h-4">
+<div class="media"><span class="ph" aria-hidden="true">寒波撞三連休</span><img src="https://news.tv-asahi.co.jp/articles_img/000549926_1200.jpg" alt="テレビ朝日：寒波" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>寒波撞三連休：裏磐梯約 1,500 人孤立 33 小時，12 月東北、北海道出發前清單</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">安全・交通｜日本東北・北海道</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>這次不是大雪封路，是倒木阻斷國道 459 號，連帶停電、斷訊，困住的是溫泉飯店的住客，和台灣人 12 月熱門的「東北溫泉＋自駕」完全重疊。台灣端的討論幾乎是零（PTT「大雪」近一個月 0 篇）。</strong></p>
+<dl><dt>證據</dt><dd>日文標題 29 則、16 站，集中 11/20–21；孤立人數約 1,400–1,500 人（口徑：北塩原村 948 位村民加上約 450–500 位住客；中央社寫約 1,400 人，TBS 寫約 1,500 人、孤立約 33 小時）；北塩原村、猪苗代町適用災害救助法；猪苗代積雪 53cm，11/23 仍有約 2,000 戶停電；道東道 130 台車滯留 16 小時；全國 470 站「冬日」；11/24–25 北陸以北再轉雪；去年 12/13 新千歲欠航 183 班、約 750 人在機場過夜（只有標題可查，另一說 12/14–15 212 班）。</dd><dt>建議切角</dt><dd>12 月東北、北海道出發前清單；天氣：tenki.jp 寫冷到 11/26，氣象廳一個月預報第 1 週偏冷、第 2 週偏暖，12 月初不會一直冷，但還會有短時間的強寒波。可以接 H10 自駕、T05 東北。</dd><dt>最佳發文</dt><dd>11/25（三）12:00 搭上下一波風雪，或 12/1（一）發「12 月出發前必看」（w2tax）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://47news.jp/15273522.html" target="_blank" rel="noopener">47NEWS</a><a href="https://newsdig.tbs.co.jp/articles/-/3104287" target="_blank" rel="noopener">TBS NEWS DIG</a><a href="https://www.minyu-net.com/news/detail/2026112207353157536" target="_blank" rel="noopener">福島民友</a><a href="https://cna.com.tw/news/aopl/202611220141.aspx" target="_blank" rel="noopener">中央社</a></div>
+</div></article><article class="card" id="h-5">
+<div class="media"><span class="ph" aria-hidden="true">國旅最後一個月</span><img src="https://i.ytimg.com/vi/Kzdn-xo5fko/hqdefault.jpg" alt="YouTube：國旅怎麼了" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>國旅最後一個月：平日住宿獎助 12/31 結束、明年不再補助，12/1 起月月抽，Taiwan PASS 台鐵版 12/31 前要開通</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">制度・交通｜台灣</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>憂娘駕駛〈國旅怎麼了〉724 則留言抱怨的都是開車成本（停車、測速、罰單、高乘載），在前 300 則熱門留言裡，「火車」出現 0 次。「不開車國旅＋最後一個月補助」剛好接上。</strong></p>
+<p class="newp"><b>新進展：</b>10-12、11-16 收錄國旅補助；本週新增：平日住宿獎助 2027 確定不續推（交長陳世凱 11/19）；12/1 起「入住合法旅宿月月抽」（Switch 2、鳴日號、住宿券，活動期間 9/1–2027/2/28）；Taiwan PASS 台鐵版購買和開通 12/31 截止。</p>
+<dl><dt>證據</dt><dd>國旅補助標題 20 則、15 站；前 9 月房費平均 3,009 元、住用率 54%；Taiwan PASS 台鐵版＝台鐵 3 日券＋4 大都會捷運任選 1＋景區接駁任選 1，原價 2,500 元、5 折 1,250 元，第 2 波 4.24 萬張，累計賣出超過 6 萬張；憂娘駕駛 495,519 觀看；留言關鍵字：停車 66、罰單 25、高乘載 16、火車 0；Elek休假日記實測片 22,390 觀看，頻道 158 訂閱（約 142 倍）。一行附帶：觀光署 100 億「北回之巔－微笑南灣」（115–118 年 100.14 億、產值估 1,226 億），國旅單一景點旅次 60.7%（2019 年 50.7%），每趟平均 1.79 個景點，業者說交通是最大困難。</dd><dt>建議切角</dt><dd>不開車國旅＋最後一個月補助；Taiwan PASS 台鐵版怎麼用。</dd><dt>最佳發文</dt><dd>週三、週四 20:00–21:30；12/20 前後再發截止提醒（w2tw）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>待確認：第 2 波剩餘量；各捷運的票種</li><li>Taiwan PASS 第 1 波售完時間兩說（9 月底 vs 11 月初），採觀光署說法</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://udn.com/news/story/7266/9888899" target="_blank" rel="noopener">聯合新聞網</a><a href="https://www.nownews.com/news/6892956" target="_blank" rel="noopener">NOWnews</a><a href="https://www.youtube.com/watch?v=Kzdn-xo5fko" target="_blank" rel="noopener">YouTube</a><a href="https://www.bnext.com.tw/article/92072/taiwan-pass-2026" target="_blank" rel="noopener">數位時代</a></div>
+</div></article><article class="card" id="h-6">
+<div class="media"><span class="ph" aria-hidden="true">香港冬日巡禮</span><img src="https://cdn.unwire.hk/wp-content/uploads/2026/11/images-1.jpg" alt="unwire.hk：幻彩詠香江" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>香港冬日巡禮三區一晚走完；維港已經沒有每晚的燈光秀了</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">節慶・夜景｜香港</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/1/5</span></div>
+<p class="insight"><strong>台灣舊攻略還寫「晚上 8 點看幻彩詠香江」。11/19 起維港沒有每晚固定的燈光秀：原本規劃的「光影匯」今冬沒有推出，接班的「光影巡禮」只配合節慶。冬日巡禮期間的替代是中環周邊大廈每晚的八幕沉浸式光影。香港媒體 11/21–22 推出三區攻略，台灣媒體 0 筆。</strong></p>
+<p class="newp"><b>新進展：</b>上週卡是幻彩最後一場（11/18 約 10 分鐘，加了天台煙火）；本週已更正「光影匯接班」的說法，並補上三區攻略。</p>
+<dl><dt>證據</dt><dd>冬日巡禮 11/18–1/5：中環 22 米聖誕樹、12 米蒸汽火車，尖沙咀太空館變成水晶球，銅鑼灣是第三區；Brave「冬日巡禮／三區攻略」至少 8 筆，全部是香港媒體；首 10 月旅客約 4,580 萬（+12%）。</dd><dt>建議切角</dt><dd>更正題（維港沒有每晚燈光秀）＋三區一晚動線。</dd><dt>最佳發文</dt><dd>更正題 11/24–27；三區動線 11/27–12/6（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>待確認：中環光影開演時間（點新聞 19:00 起 vs search 20:00–23:00）；銅鑼灣開放日（11/25 起 vs「下週開」）；季節優惠「超過 100 項」vs「10 萬份」</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://unwire.hk/2026/11/10/symphony-of-lights-farewell-2026/life-tech/travel" target="_blank" rel="noopener">unwire.hk</a><a href="https://singtaousa.com/2026/11/21/news/china/winter-itinerary-2026-highlights-transport-guide" target="_blank" rel="noopener">星島美國</a><a href="https://www.dotdotnews.com/a/202611/19/AP6afebb4de4b091a65a301144.html" target="_blank" rel="noopener">點新聞</a></div>
+</div></article><article class="card" id="h-7">
+<div class="media"><span class="ph" aria-hidden="true">台北下週末</span><img src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/20/35535454.jpg&amp;M=1&amp;s=Y&amp;x=0&amp;y=0&amp;sw=1280&amp;sh=853&amp;exp=3600" alt="聯合新聞網：台北歐洲冬季嘉年華" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>下週末不出國也有：台北歐洲冬季嘉年華 12/3＋德國聖誕市集 12/4 起＋日本東北遊樂日 12/5–6</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶・購物｜台灣台北</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>三個活動都落在下週，正好做成一支「下週末行程」。東北遊樂日也可以接 H04 和 T05 的東北題。新北耶誕城的德國市集 12/4–6 已收錄（11-02），只提一句。</strong></p>
+<dl><dt>證據</dt><dd>信義區 80 攤，首次設熱紅酒花園；德國聖誕市集 3 地 203 攤；東北遊樂日第 12 屆，12/5–6 華山，33 個以上參展單位、6 家航空，免費入場（PTT 內文寫「總攤位數比去年略少」，兩說不矛盾）；n16 樣本 7 則、7 站；PTT「東北」去年同期 15 篇／116 推，今年近四週 1 篇／0 推。</dd><dt>建議切角</dt><dd>「下週末行程」一支片串三個活動。</dd><dt>最佳發文</dt><dd>12/1（二）–12/3（四）晚上【推測】。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://travel.udn.com/travel/story/7160/9890451" target="_blank" rel="noopener">聯合新聞網</a><a href="https://nownews.com/news/6893463" target="_blank" rel="noopener">NOWnews</a><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1795412591.A.D69.html" target="_blank" rel="noopener">PTT</a></div>
+</div></article><article class="card" id="h-8">
+<div class="media"><span class="ph" aria-hidden="true">東京下班後</span><img src="https://i.ytimg.com/vi/uLE7gZBVLP4/hqdefault.jpg" alt="YouTube：日本上班族晚上 8 點才到家" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>日本上班族下班後過什麼生活：膠囊旅館、晚上 8 點才到家</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化（生活觀察）｜日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>近四週東京類觀看最高的不是景點片，是「日本人下班後過什麼生活」。適用年末出差、獨旅季。</strong></p>
+<dl><dt>證據</dt><dd>asuka〈After Work in Tokyo｜膠囊旅館〉1,824,075 觀看、1,001 則留言（9.1 倍）；槡魏〈日本上班族晚上 8 點才到家〉1,162,286（頻道中位數的 9.0 倍）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.youtube.com/watch?v=Zo7CHMkpwIo" target="_blank" rel="noopener">YouTube</a><a href="https://www.youtube.com/watch?v=uLE7gZBVLP4" target="_blank" rel="noopener">YouTube 2</a></div>
+</div></article><article class="card" id="h-9">
+<div class="media"><span class="ph" aria-hidden="true">旅行社怎麼賺</span><img src="https://i.ytimg.com/vi/cs3sY71Fieg/hqdefault.jpg" alt="YouTube：399 元一日遊" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>「旅行社到底怎麼賺」：399 元一日遊、3,750 元郵輪、500 元香客大樓</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">消費議題・國旅｜台灣</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>2.3 萬訂閱的頻道連續 2 支破 50 萬，電視新聞再跟進，代表「便宜團背後的成本」是高共鳴議題。適合選舉週末、年末長輩出遊。</strong></p>
+<dl><dt>證據</dt><dd>〈399 元一日遊…旅行社怎麼賺〉800,651（34 倍）；〈基隆郵輪 3 天 2 夜 3,750 元〉590,118（11/19）；中天新聞跟進 155,457。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.youtube.com/watch?v=cs3sY71Fieg" target="_blank" rel="noopener">YouTube</a><a href="https://www.youtube.com/watch?v=uxJeCusO_ck" target="_blank" rel="noopener">YouTube 2</a><a href="https://www.youtube.com/watch?v=BOJJZGePRj8" target="_blank" rel="noopener">YouTube 3</a></div>
+</div></article><article class="card" id="h-10">
+<div class="media"><span class="ph" aria-hidden="true">日本自駕出事</span><img src="https://i.imgur.com/OqiUp8s.jpeg" alt="PTT 內文附圖：日本租車" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>日本自駕出事怎麼辦：Google Map 帶進窄巷、擦傷被收 5 萬日圓</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">交通・安全｜日本（四國、大阪案例）</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/2</span></div>
+<p class="insight"><strong>上個月大家問的是「租之前」（Toyota 日文版、選錯駕照），這兩週變成「租之後」（事故、賠償）。保了免責補償 Plus，還是被以「作業料」名目收 5 萬日圓。</strong></p>
+<p class="newp"><b>新進展：</b>10-17 收錄 PTT 租車自駕；本週新增 85 推、53 推的事故與賠償案例。</p>
+<dl><dt>證據</dt><dd>〈自撞經驗分享〉85 推；〈修車…5 萬日圓 估價單 20 萬〉53 推；「自撞＋修車」近兩週 3 篇／149 推，前兩週 0 篇。</dd><dt>建議切角</dt><dd>出事當下 SOP、取車要錄影、免責條款怎麼讀；可以接 H04 雪地與 T04 北海道春節自駕。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>圖片為 PTT 內文附圖，授權待確認</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794825074.A.A2E.html" target="_blank" rel="noopener">PTT</a><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794899348.A.C1C.html" target="_blank" rel="noopener">PTT 2</a><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794971682.A.41E.html" target="_blank" rel="noopener">PTT 3</a></div>
+</div></article><article class="card" id="h-11">
+<div class="media"><span class="ph" aria-hidden="true">東京聖誕新點</span><img src="https://resources.matcha-jp.com/original/2026/11/16-274879.webp" alt="MATCHA：東京聖誕市集" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>東京聖誕三個新點：麻布台之丘 19 店、東京中城（六本木＋八重洲）、丸之內哈利波特</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶｜日本東京</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">11/21–12/25</span></div>
+<p class="insight"><strong>東京聖誕市集的大主題已經收錄過，但這三個點不在清單裡。八重洲可以接 TOFROM YAESU（T09 一行）。</strong></p>
+<dl><dt>證據</dt><dd>MATCHA 首頁熱門第 2〈東京聖誕市集＆點燈 12 選〉；步步日本〈東京聖誕燈飾 10 選〉近兩週 +33%。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW（點位）</li></ul>
+<div class="src"><span>來源</span><a href="https://matcha-jp.com/tw/27893" target="_blank" rel="noopener">MATCHA</a><a href="https://matcha-jp.com/tw/27826" target="_blank" rel="noopener">MATCHA 2</a><a href="https://www.funliday.com/posts/kanto-winter-illumination/" target="_blank" rel="noopener">Funliday</a></div>
+</div></article><article class="card" id="h-12">
+<div class="media"><span class="ph" aria-hidden="true">橫濱一晚</span><img src="https://prcdn.freetls.fastly.net/release_image/13670/2052/13670-2052-498beb1be600be30a10c66cd40212ee7-1736x2456.jpg" alt="PR TIMES：橫濱" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>12/5 橫濱一晚：ヨルノヨ 12/4 起＋山下公園音樂滑冰場 12/5 起＋DQ×FF 摩天輪</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶・體驗｜日本橫濱</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>12/4–12/6 是三個活動第一次重疊。步步日本的燈飾總整理只寫到ヨルノヨ，DQ×FF 首度聯名和滑冰場台灣都還沒報導。</strong></p>
+<dl><dt>證據</dt><dd>ヨルノヨ去年延べ約 100 萬人；今年 50 處設施參加，歷年最多；Winter Wonder Park 12/5–2/28；PR TIMES「スケートリンク」近兩週 11 則、前兩週 7 則（樣本小）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW（橫濱 12 月的新活動；赤レンガ×寶可夢 11-16 已收錄）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000004.000190230.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000002052.000013670.html" target="_blank" rel="noopener">PR TIMES 2</a><a href="https://www.bubu-jp.com/archives/32246" target="_blank" rel="noopener">步步日本</a></div>
+</div></article><article class="card" id="h-13">
+<div class="media"><span class="ph" aria-hidden="true">12 月新伴手禮</span><img src="https://prcdn.freetls.fastly.net/release_image/18928/244/18928-244-3d6385dac087ec80f532d352cd3470c6-3900x2611.jpg" alt="PR TIMES：白い恋人 50 週年" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>12 月日本新伴手禮：白い恋人 50 週年復刻罐 12/1＋東京站 Snoopy Town 12/4＋KitKat 東京ばな奈 12/2＋ノースマン品川</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">購物（伴手禮、角色店）｜日本東京・北海道</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>東京站的三項回程趕車也買得到，台灣媒體都還沒寫。白色戀人在台灣認知度高，罐內有 5 款木雕熊公仔，有收集性。</strong></p>
+<dl><dt>證據</dt><dd>Snoopy Town Shop 東京站店 12/4 搬遷擴大重開，約 20.83 坪，全國第 28 店；生ノースマン品川 11/27–2027/4/5，累計 1,000 萬個；KitKat 東京ばな奈 12/2，第 10 年改版；另有ナンジャタウン 30 週年第二弾 12/4、ガンダムベース渋谷 11/20；繁中樣本裡都沒有出現這些名稱。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】（各一則新聞稿）</li><li>相對 11/16 報告：NEW（東京車站 GRANSTA 10-20 已收錄，12 月新店新品是新的）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000413.000001117.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000000244.000018928.html" target="_blank" rel="noopener">PR TIMES 2</a><a href="https://prtimes.jp/main/html/rd/p/000000469.000004158.html" target="_blank" rel="noopener">PR TIMES 3</a></div>
+</div></article><article class="card" id="h-14">
+<div class="media"><span class="ph" aria-hidden="true">韓國滑雪</span><img src="https://image.koreajoongangdaily.com/12971237.webp?imageId=12971237&amp;width=960&amp;height=548&amp;format=jpg" alt="Korea JoongAng Daily：江原道雪場" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>韓國滑雪提早一週開：High1 11/24 開幕，前 4 天全日纜車券 2,000 韓圜</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">體驗（滑雪）｜韓國江原道</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～春節</span></div>
+<p class="insight"><strong>日本預報暖冬，韓國卻因初冬寒流提早開滑，可以做日韓對照。台灣端 TFT 11/12 的日期已經過時。</strong></p>
+<p class="newp"><b>新進展：</b>10-16 收錄韓國冬季滑雪；已更正：nonjp 引 JoongAng 11/14 寫「Phoenix 11/26、龍平 11/27、High1 11/27」已過時，實際是龍平、鳳凰 11/22 開，High1 11/24 開。</p>
+<dl><dt>證據</dt><dd>High1 原訂 11/27，提前到 11/24；11/24–27 有 2,000 韓圜全日纜車券；茂朱 11/27、Alpensia 11/28、Elysian 江村 12/4；12/4 起龍平夜滑。</dd><dt>建議切角</dt><dd>開幕表＋日韓對照（接 T08）。</dd><dt>最佳發文</dt><dd>快訊 11/24 上午；開幕表 11/26–11/30（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>待確認：2,000 韓圜券的限量和外國人資格</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://sports.khan.co.kr/article/202611222347003/" target="_blank" rel="noopener">京鄉新聞</a><a href="https://deeparrival.com/news/high1-opens-november-24-2026-2000-won-lift-tickets-phoenix-park-open/" target="_blank" rel="noopener">deeparrival</a><a href="https://www.koreajoongangdaily.com/lifestyle/winter-is-coming-gangwon-ski-resorts-race-to-open/12970909" target="_blank" rel="noopener">JoongAng Daily</a></div>
+</div></article><article class="card" id="h-15">
+<div class="media"><span class="ph" aria-hidden="true">韓元升值</span><img src="https://cdn2.ettoday.net/images/8567/e8567986.jpg" alt="ETtoday：2027 Q1 團費" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>「韓國比日本便宜」第一次在團費上反過來：韓元一年升 13.5%</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">預算・匯率｜韓國（對照日本）</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～春節</span></div>
+<p class="insight"><strong>2027 Q1 團費，日本降約 1 成，韓國漲 3%–7%（品保協會，ETtoday 11/19）。韓國這半年漲了一成六，大家的印象還停在「韓國便宜」。</strong></p>
+<p class="newp"><b>新進展：</b>10-17 收錄韓國漲價清單；本週新增匯率年增與團費反轉。11/20–23 韓元回貶，美元兌韓元約 1,346。</p>
+<dl><dt>證據</dt><dd>臺銀韓元現金賣出：去年 11/21 0.02346、今年 11/23 0.02662（年增約 13.5%）；5/25 0.02294 起算是 +16%（兩個數字基準不同，都成立）；10 萬韓圜，去年約 NT$2,346、今年約 NT$2,662；首爾紫菜包飯 3,923 韓圜（+5.4%）；日銀 12/18 會議升息機率約 84%。</dd><dt>建議切角</dt><dd>日韓預算對照圖卡；12/18 日銀會議前後可以出日韓版。</dd><dt>最佳發文</dt><dd>11/25（三）–11/29（日）晚上；發文當天要重抓臺銀牌告（w2korea）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>引用時要寫清楚比較基準</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://rate.bot.com.tw/xrt/quote/2025-11-21/KRW" target="_blank" rel="noopener">臺銀牌告</a><a href="https://travel.ettoday.net/article/3275045.htm" target="_blank" rel="noopener">ETtoday</a><a href="https://www.koreatimes.co.kr/lifestyle/travel-food/20261112/once-a-cheap-meal-gimbap-sees-steepest-price-hike-in-seoul" target="_blank" rel="noopener">Korea Times</a></div>
+</div></article><article class="card" id="h-16">
+<div class="media"><span class="ph" aria-hidden="true">小樽 MIFFY</span><img src="https://www.bubu-jp.com/wp-content/uploads/2026/11/951EF56E-06E2-4A1F-9BAA-ED1944088AA2.jpg" alt="步步日本：小樽 MIFFY" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>小樽角色店街多了 MIFFY PORT TOWN：運河一條街逛 4 家</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">購物（角色）｜日本北海道小樽</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2 月</span></div>
+<p class="insight"><strong>小樽已經有吉伊卡哇、Hello Kitty、史努比，現在又多了日本首座米飛兔主題店；適合 12 月～2 月（雪燈之路前後）。</strong></p>
+<p class="newp"><b>新進展：</b>10-11 收錄角色店巡禮小樽；本週新增 MIFFY 新店、Hello Kitty 咖啡廳 +40%。</p>
+<dl><dt>證據</dt><dd>MIFFY 文 5 天 305 次；吉伊卡哇 MOGUMOGU 7 天 1,227 次（全站第 7）；小樽 Hello Kitty 咖啡廳近兩週 +40%。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.bubu-jp.com/archives/56425" target="_blank" rel="noopener">步步日本</a><a href="https://www.bubu-jp.com/archives/54447" target="_blank" rel="noopener">步步日本 2</a></div>
+</div></article><article class="card" id="h-17">
+<div class="media"><span class="ph" aria-hidden="true">東南亞避坑</span><img src="https://thethaiger.com/wp-content/uploads/2026/11/Thaiger-News-Cover-Picture-with-Template-2026-11-19T174228.191.jpg" alt="Thaiger：清邁酒吧臨檢" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>東南亞夜間避坑兩例：清邁 RED BAR 坑殺外國客老闆被捕、河內還劍湖扇子 10 萬越盾</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">安全｜泰國清邁・越南河內</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>地點很明確，而且有具體價差，可以做成「合理價格表」。</strong></p>
+<dl><dt>證據</dt><dd>RED BAR（Si Don Chai 路）11/19 凌晨被臨檢，老闆以超收費用、無照營業被起訴，這家店之前被勒令停業後改名重開；河內扇子小販開價每把 10 萬越盾，導遊建議 2 把不超過 5 萬，小販被罰 120 萬越盾。</dd><dt>建議切角</dt><dd>「合理價格表」。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】（各一來源）</li><li>待確認：RED BAR 的超收金額</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://thethaiger.com/news/chiang-mai/chiang-mai-bar-raided-for-overcharging-foreign-tourists" target="_blank" rel="noopener">Thaiger</a><a href="https://e.vnexpress.net/news/travel/hanoi-street-vendor-fined-for-harassing-guide-who-challenged-4-fans-sold-to-foreign-tourists-5144297.html" target="_blank" rel="noopener">VnExpress</a></div>
+</div></article><article class="card" id="h-18">
+<div class="media"><span class="ph" aria-hidden="true">國立中央博物館</span><img src="https://image.koreajoongangdaily.com/12981684.webp?imageId=12981684&amp;width=960&amp;height=548&amp;format=jpg" alt="Korea JoongAng Daily：國立中央博物館" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>首爾國立中央博物館今年 650 萬人次、破紀錄：避人潮時段＋文創商品</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化｜韓國首爾</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>博物館已經是首爾必去景點。人潮原因文章沒寫，和商品熱賣有關只是推測。</strong></p>
+<dl><dt>證據</dt><dd>1/1–11/18 有 650.8 萬人次，超過 2025 全年 6,507,483；年底預估約 700 萬。</dd><dt>建議切角</dt><dd>避人潮時段＋文創商品。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>待確認：文內另引 2025 年 904 萬，數字矛盾</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.koreajoongangdaily.com/lifestyle/national-museum-of-korea-breaks-visitor-record-on-track-to-become-second-only-to-louvre/12981520" target="_blank" rel="noopener">JoongAng Daily</a></div>
+</div></article></div>
+<div class="watch"><h3>熱門・一行帶過（重複題，沒有明顯新進展）</h3><ul><li>訪日 10 月 391 萬（3,912,500，+0.4%），台灣 634,600（+6.5%）、韓國 1,035,800（+19.4%）、中國 379,500（-47.0%），20 個市場創 10 月新高；台灣 1–10 月 663.2 萬（+17.7%）｜Suica 新角色是紫色兔子，86 萬票當選，2027/4/1 接棒，PTT 58 推（暱稱募集期間待確認）｜首里城正殿 11/23 開放，30 分鐘一梯事前預約、大人 ¥1,000｜白川鄉跟團只停 1.5 小時怎麼排，42 推｜吉伊卡哇診所系列 11/27 開賣，8 處快閃｜代代木光之森 1.8km 到 1/11｜曼谷水燈 Song Wat 11/23–24、天燈節影響 189 班航班（已結束；無人機 300 架 vs 150 架待確認）｜義大利 11/20–22 罷工週（已結束）｜澳門格蘭披治 11/19–22（已結束，4 天近 12 萬人次）。</li></ul></div>
+</section>
+<section id="trend"><div class="sec-h"><span class="no">04</span><h2>趨勢</h2><p>近兩週相對前兩週的升溫訊號；PTT 小看板、步步日本單期快照與 PR TIMES 業者供給量的倍數只代表方向</p></div>
+<div class="grid"><article class="card" id="t-1">
+<div class="media"><span class="ph" aria-hidden="true">關西替代城市</span><img src="https://i.ytimg.com/vi/F8NdN1KMyvE/hqdefault.jpg" alt="YouTube：一隻阿圓 關西" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>關西「替代城市」：神戶、嵐山宇治「贏過大阪東京」</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">景點｜日本關西</span><span class="tag mo">下月 12 月</span><span class="tag mo">～春節</span></div>
+<p class="insight"><strong>一隻阿圓連 2 支用「贏過、不輸大阪東京」當標題都超過 24 萬，大阪、京都、神戶的供給和觀看同步上升。</strong></p>
+<dl><dt>證據</dt><dd>追蹤頻道「大阪」4→7 支，觀看 681,993→1,261,700；「神戶」0→2 支、334,895；〈嵐山、宇治市〉日均 51,075。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.youtube.com/watch?v=P8gEK6jbBfI" target="_blank" rel="noopener">YouTube</a><a href="https://www.youtube.com/watch?v=F8NdN1KMyvE" target="_blank" rel="noopener">YouTube 2</a></div>
+</div></article><article class="card" id="t-2">
+<div class="media"><span class="ph" aria-hidden="true">越南奧黛</span><img src="https://i.ytimg.com/vi/shYyPJzixQA/hqdefault.jpg" alt="YouTube：越南奧黛" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>越南中文片供給 ×3.4：真正可用的新主題是「奧黛體驗」和「冬天的北越」</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">文化・體驗｜越南</span><span class="tag mo">下月 12 月</span><span class="tag mo">～春節</span></div>
+<p class="insight"><strong>觀看增加的部分主要來自奧黛 41 萬、成人夜生活 30 萬（不適合本帳號受眾）和移居 24 萬。北越 10 支幾乎都是港、中頻道，台灣角度是 0。短片效率比長片好。</strong></p>
+<p class="newp"><b>新進展：</b>上週收錄峴港回溫；本週新主題是奧黛。一行附帶：峴港入選 Lonely Planet《Best in Travel 2027》（9/23 公布）；T+L《50 Best Places to Travel in 2027》（11/17）原文有沒有峴港待確認，確認前只寫 Lonely Planet。</p>
+<dl><dt>證據</dt><dd>中文越南片 11/01–09 有 11 支，11/10–23 有 37 支（w2 含追蹤頻道重算是 12→38）；觀看 54.6 萬→139.4 萬；奧黛 4 支、414,393 觀看；丘涵短片 2 天 109,479，按讚率 2.6%，長片 1.0%。</dd><dt>建議切角</dt><dd>峴港、會安、胡志明的奧黛租借價格與店家，接會安燈籠節 12/3–6；留言需求「美溪海灘的飯店都要過馬路」可以做「峴港住哪一排」。</dd><dt>最佳發文</dt><dd>奧黛短片週五、週六 12:00；長片週日 20:00（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】（主題分類是標題關鍵字粗分【推測】）</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://www.youtube.com/watch?v=TPHikQkljPk" target="_blank" rel="noopener">YouTube</a><a href="https://www.youtube.com/watch?v=shYyPJzixQA" target="_blank" rel="noopener">YouTube 2</a><a href="https://www.youtube.com/watch?v=p8QyBEBjW5E" target="_blank" rel="noopener">YouTube 3</a><a href="https://english.vov.vn/en/travel/lonely-planet-ranks-da-nang-among-worlds-50-best-places-to-visit-in-2027-post1335272.vov" target="_blank" rel="noopener">VOV</a></div>
+</div></article><article class="card" id="t-3">
+<div class="media"><span class="ph" aria-hidden="true">沖繩冬季</span><img src="https://static.honichi.com/uploads/entry/image/14691/main_jetstar-naha-takao_img.jpg" alt="訪日ラボ：捷星那霸—高雄" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>沖繩冬季不自駕：PTT 標題 ×3＋高雄飛沖繩 3 家比一比＋2/1 起住宿稅</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">交通・制度｜日本沖繩（高雄出發）</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/2</span></div>
+<p class="insight"><strong>沖繩的討論從「租車自駕」轉向「冬天一個人不自駕」。高雄出發有捷星（12/6 首航，中午班）、星宇（1/1 起，晚班，每天飛）、虎航，正好是現成的比較題。春節去沖繩，2/1 起每晚要另外繳住宿稅。</strong></p>
+<p class="newp"><b>新進展：</b>10-11、10-12 收錄沖繩快閃、捷星高雄＝那霸；本週新增：PTT 沖繩標題 ×3；捷星 12/6 首航班表已由 honichi、PTT、AeroRoutes 確認（首航新聞稿仍未找到）；星宇 1/1 起；首里城 11/23 開放。</p>
+<dl><dt>證據</dt><dd>PTT 沖繩標題近兩週 9 篇／25 推，前兩週 3 篇／9 推（其中 2 篇是同一系列）；捷星 GK98 高雄 14:35→那霸 17:15、GK97 那霸 12:40→高雄 13:35，週三、五、日，台灣出發單程未稅 TWD 1,980 起；沖繩住宿稅 2027/2/1 起 2%、每人每晚上限 ¥2,000。一行附帶：東京都 2027/4/1 起住宿稅改為房價 3%（素泊 ¥13,000 以下免課）。</dd><dt>建議切角</dt><dd>高雄飛沖繩 3 家比一比＋冬天不自駕路線。</dd><dt>最佳發文</dt><dd>12/3（四）–12/6（日）首航前後（w2tw）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>待確認：沖繩住宿稅市町村（石垣、宮古島、本部、恩納、北谷；縣資料另提到名護市）</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://honichi.com/news/2026/09/16/jetstar-naha-takao/" target="_blank" rel="noopener">訪日ラボ</a><a href="https://www.aeroroutes.com/cht/260820-jxjan27khh" target="_blank" rel="noopener">AeroRoutes</a><a href="https://www.pref.okinawa.jp/kurashikankyo/zeikin/1003660/1036559/1036550.html" target="_blank" rel="noopener">沖繩縣</a></div>
+</div></article><article class="card" id="t-4">
+<div class="media"><span class="ph" aria-hidden="true">北海道請益</span><img src="https://i.ytimg.com/vi/mhfCn3vgak0/hqdefault.jpg" alt="YouTube：北海道冬季" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>北海道請益推文 ×1.9：春節帶嬰兒自駕、12 月獨旅，加上冬季行李穿搭的週期需求</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">交通（自駕）・行前準備｜日本北海道</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/2</span></div>
+<p class="insight"><strong>篇數持平，推文卻接近翻倍，熱度集中在高難度組合（四大一嬰、七人座、春節自駕）。去年 12/6 Irene 的雪國行李片有 103,305 觀看、206 則留言；今年日文同主題短片破百萬，中文還沒有對應的片。</strong></p>
+<p class="newp"><b>新進展：</b>10-11、10-20 收錄北海道冬季預熱、札幌雪祭；本週新進展是推文 ×1.9。</p>
+<dl><dt>證據</dt><dd>PTT 近兩週 6 篇／39 推，前兩週 5 篇／21 推；アトム〈11 月の北海道旅行の服装〉1,417,876 觀看；中文「北海道 冬天」樣本中位數只有 1,343。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】（樣本小）</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794839220.A.26F.html" target="_blank" rel="noopener">PTT</a><a href="https://www.youtube.com/watch?v=mriLVgs3Ob0" target="_blank" rel="noopener">YouTube</a><a href="https://www.youtube.com/watch?v=mhfCn3vgak0" target="_blank" rel="noopener">YouTube 2</a></div>
+</div></article><article class="card" id="t-5">
+<div class="media"><span class="ph" aria-hidden="true">山形東北</span><img src="https://i.ytimg.com/vi/DyyEJhtDeWM/hqdefault.jpg" alt="YouTube：老宋 山形市" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>東北冷門城市升溫：山形市、米澤兩支連續爆，東北從 0 支變成 79 萬觀看</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">景點｜日本東北（山形）</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>「存在感極低的城市」這種標題正在吃流量；去年同期 PTT 東北有 15 篇，今年只有 1 篇，供給是空的。要附上 H04 的寒波提醒。銀山溫泉交通 11-16 已收錄，山形市、米澤是新切角。</strong></p>
+<dl><dt>證據</dt><dd>老宋〈山形市〉329,111 觀看／3.8 天，日均 87,278（本次日本類第 1）；〈山形米澤一日〉298,437；追蹤頻道「東北」前兩週 0 支，近兩週 3 支、791,618 觀看。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.youtube.com/watch?v=DyyEJhtDeWM" target="_blank" rel="noopener">YouTube</a><a href="https://www.youtube.com/watch?v=ksBGapjyUx4" target="_blank" rel="noopener">YouTube 2</a><a href="https://www.youtube.com/watch?v=17QKb4J4Qb8" target="_blank" rel="noopener">YouTube 3</a></div>
+</div></article><article class="card" id="t-6">
+<div class="media"><span class="ph" aria-hidden="true">草莓下午茶</span></div>
+<div class="body">
+<h3>東京飯店草莓下午茶季開跑：新聞稿 +56%，台灣 0 篇</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">美食（甜點）｜日本東京・埼玉</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/2</span></div>
+<p class="insight"><strong>「東京飯店草莓下午茶 2027 比較表」幾乎沒有競爭。</strong></p>
+<dl><dt>證據</dt><dd>PR TIMES「いちごアフタヌーンティー」近兩週 56 則，前兩週 36 則；例如東京萬豪「べにたま」、川越王子「あまりん×べにたま」、Scarpetta 東京 12/1、Capitol 東急 1/15；步步日本搜「草莓」「下午茶」0 篇相關，MATCHA 也沒有。</dd><dt>建議切角</dt><dd>東京飯店草莓下午茶 2027 比較表。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>圖片：待確認（這三則新聞稿沒抓 og:image）</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000001930.000006521.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000004161.000024668.html" target="_blank" rel="noopener">PR TIMES 2</a><a href="https://prtimes.jp/main/html/rd/p/000004368.000005113.html" target="_blank" rel="noopener">PR TIMES 3</a></div>
+</div></article><article class="card" id="t-7">
+<div class="media"><span class="ph" aria-hidden="true">元旦日出搶票</span><img src="https://prcdn.freetls.fastly.net/release_image/83761/742/83761-742-9db0946fe5a835e7049437c01764afb2-1929x1286.jpg" alt="PR TIMES：元旦日出" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>元旦看日出搶票日曆：SHIBUYA SKY 12/1 開賣、京都塔 12/16 截止、ANA 日出航班 12/9 搶空位</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">體驗（跨年、元旦）｜日本東京・京都</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>跨年人在東京或京都的台灣客，有展望台、京都塔、飛機三種付費看日出的選擇，開賣日都在下週到 12 月中旬。</strong></p>
+<dl><dt>證據</dt><dd>PR TIMES「初日の出」近兩週 17 則，前兩週 12 則（+42%）；SHIBUYA SKY 330 張、¥8,200，12/1 12:00 開賣；京都塔抽 150 名、大人 ¥4,000，報名到 12/16（12/18 公布）；ANA 抽選已截止，12/9 起空位先搶先贏。</dd><dt>建議切角</dt><dd>搶票日曆圖卡。</dd><dt>最佳發文</dt><dd>11/28–11/30（SHIBUYA SKY 開賣前）【推測】。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000188.000046405.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000000742.000083761.html" target="_blank" rel="noopener">PR TIMES 2</a><a href="https://www.aviationwire.jp/?p=354410" target="_blank" rel="noopener">Aviation Wire</a></div>
+</div></article><article class="card" id="t-8">
+<div class="media"><span class="ph" aria-hidden="true">日本暖冬開滑</span></div>
+<div class="body">
+<h3>日本暖冬少雪預報，開滑新聞卻 +56%：12 月去日本滑雪選哪裡</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">天氣・滑雪｜日本</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/2</span></div>
+<p class="insight"><strong>多數雪場靠人工造雪撐開業，12 月去的話選北海道、高海拔或有人工雪的雪場比較保險；可以和 H14 做日韓對照。11/24 14:00 新的 3 個月預報是觸發點。</strong></p>
+<p class="newp"><b>新進展：</b>10-14 收錄提早開滑、11-16 收錄城市近郊滑雪；本週新進展是暖冬預報＋11/24 3 個月預報。</p>
+<dl><dt>證據</dt><dd>PR TIMES「スキー場オープン」近兩週 25 則 vs 前兩週 16 則（+56%）；「暖冬」13 則對 11 則；強聖嬰；寒候期預報東、西日本日本海側「降雪量少」機率 50%；開滑日：白馬五竜、手稲 11/21，富良野、ルスツ 11/28，川場、竜王 12/5。</dd><dt>建議切角</dt><dd>12 月去日本滑雪選哪裡；日韓對照。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>圖片：待確認</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://tenki.jp/forecaster/k_shiraishi/2026/10/18/40921.html" target="_blank" rel="noopener">tenki.jp</a><a href="https://www.snownavi.com/topics/news_26112101" target="_blank" rel="noopener">SNOWNAVI</a><a href="https://prtimes.jp/main/html/rd/p/000000232.000031800.html" target="_blank" rel="noopener">PR TIMES</a></div>
+</div></article><article class="card" id="t-9">
+<div class="media"><span class="ph" aria-hidden="true">冬季富士山</span><img src="https://www.bubu-jp.com/wp-content/uploads/2023/11/69c9493600dac7117eed604baeadec2c.jpg" alt="步步日本：富士山" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>冬季富士山日出、夕陽機位：舊文最近兩週突然 +52%</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">景點（攝影）｜日本富士山周邊</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2 月</span></div>
+<p class="insight"><strong>冬天是富士山能見度最好的季節，「怎麼拍」比「怎麼去」更缺內容（清單只有富士回遊的車票題）。</strong></p>
+<dl><dt>證據</dt><dd>#32671 近兩週 613 vs 前兩週 402；7d/30d = 0.33（基準 0.23）。一行附帶：TOFROM YAESU（51 層）舊文近兩週 +93%，7d/30d = 0.42，可以接 H11 八重洲。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.bubu-jp.com/archives/32671" target="_blank" rel="noopener">步步日本</a></div>
+</div></article><article class="card" id="t-10">
+<div class="media"><span class="ph" aria-hidden="true">歐洲罷工</span><img src="https://media.timeout.com/images/106354747/image.jpg" alt="Time Out London：罷工日程" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>歐洲年末罷工多國同週：比利時 11/23 全停、荷蘭 11/23–24、倫敦 Tube 冬季日程；台灣媒體 0 則</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">安全・交通｜歐洲</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>英語和東歐媒體 11/22 爆量，台灣媒體沒有旅客角度的內容。最適合做「罷工日曆怎麼看」教學。</strong></p>
+<p class="newp"><b>新進展：</b>10-12 收錄歐洲罷工日曆、11-09 罷工週；本週新進展是比利時 11/23 布魯塞爾機場全停、倫敦 12 月日程。一行附帶：EES 暫停權已失效（失效日 9/6 或 9/7 兩說），一人查驗約 90 秒；ETIAS 現在不用辦（上路時程兩說：Gulf News、Connexion 說 2026 Q4 目標已撤回；歐盟官網仍寫 Q4 2026、波蘭政府公告寫 2027）。</p>
+<dl><dt>證據</dt><dd>比利時相關標題 27 則、26 站，11/22 單日 21 則；泰航 Brussels–Bangkok 取消；荷蘭 11/23–24；馬德里 Barajas 行李系統罷工最低服務令到 11/30；布拉格 11/18 主車站附近兩列客車相撞 46 人受傷，當天下午恢復；漢莎今年燃油支出約 93 億歐元（+20 億）。</dd><dt>建議切角</dt><dd>「罷工日曆怎麼看」教學。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://aviation24.be/airports/brussels-airport-bru/cancel-all-flights-on-monday-due-to-national-strike" target="_blank" rel="noopener">aviation24</a><a href="https://timeout.com/london/news/tube-and-train-strikes-christmas-winter-2026-2027-full-list-of-dates-and-lines-110626" target="_blank" rel="noopener">Time Out</a><a href="https://www.euronews.com/2026/11/18/prague-train-collision-leaves-46-injured-four-seriously" target="_blank" rel="noopener">Euronews</a></div>
+</div></article><article class="card" id="t-11">
+<div class="media"><span class="ph" aria-hidden="true">泰越對比</span><img src="https://media.nationthailand.com/uploads/images/md/2026/11/vbrWiX4BpZeFPCVgNYQk.webp" alt="Nation Thailand：泰國旅遊" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>泰越對比：越南 1–10 月 +13.8%，泰國 -4.66%，泰國官方把台灣列入 Winter Plus 目標市場</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">市場數據｜泰國・越南</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2027/3</span></div>
+<p class="insight"><strong>泰國人少、官方又在補貼，接下來可能有促銷票【推測】；但 Winter Blast 包機查不到台灣航點，Thai Lion Air 今年夏季還撤了 2 條台泰包機航線。</strong></p>
+<dl><dt>證據</dt><dd>越南 1–10 月 1,950 萬（+13.8%，另一口徑 1,720 萬、+21.5%，待確認）；泰國 1/1–11/14 2,676 萬（-4.66%）；Winter Blast 支援至少 200 班包機，東亞約 106 萬座位；泰航冬季台北每週 21 班、高雄 7 班。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】（趨勢判斷【推測】）</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.nationthailand.com/news/tourism/40073523" target="_blank" rel="noopener">Nation Thailand</a><a href="https://en.vietnamplus.vn/vietnam-serves-195-million-foreign-tourists-in-10-months-post354761.vnp" target="_blank" rel="noopener">VietnamPlus</a><a href="https://www.aeroroutes.com/eng/260514-slns26tw" target="_blank" rel="noopener">AeroRoutes</a></div>
+</div></article></div>
+<div class="watch"><h3>趨勢・一行帶過</h3><ul><li>香港「避坑、罰款」小頻道（612 訂閱、179,082 觀看、留言 0，疑似投放，只參考主題方向）｜聖誕市集新增點在地方城市，PR TIMES +25%（靜岡駿府城 12/18–20 等，重複 11-16）｜城市溜冰場 +57%（樣本小，見 H12）｜Suica 企鵝舊店家文章 +49%（上野 Pensta Cafe）｜包機與增班（併入 C05、T03）｜韓國地方化（併入 C10）。</li></ul></div>
+</section>
+<section id="cycle"><div class="sec-h"><span class="no">05</span><h2>週期</h2><p>年度節奏與去年同期對照；今年日期屬推測者已標【推測】</p></div>
+<div class="grid"><article class="card" id="p-1">
+<div class="media"><span class="ph" aria-hidden="true">晚楓銀杏</span><img src="https://resources.matcha-jp.com/original/2026/11/20-275170.webp" alt="MATCHA：銀杏" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>都市晚楓和銀杏最後一波：東京銀杏約 11/26、紅葉約 11/29，大阪銀杏約 11/24、紅葉約 12/4</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">景點（紅葉）｜日本東京・大阪・京都</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span></div>
+<p class="insight"><strong>今年楓葉偏晚，東京和大阪的最佳期剛好落在下週；可以接乾通（C01）。同一位創作者的東京銀杏片，去年和今年觀看幾乎一樣，是可以預期的流量。</strong></p>
+<p class="newp"><b>新進展：</b>10-11 收錄日本紅葉偏晚；本週新進展是都市見頃落在下週。</p>
+<dl><dt>證據</dt><dd>Funliday kouyou 新文近兩週 13 篇、前兩週 0 篇；瓶顆東京銀杏片去年 93,290、今年 97,983（3 天內）；新點位：智積院「智山紅葉月」到 12/6、3,000 盞竹燈，昭和紀念公園 300 公尺銀杏隧道。</dd><dt>建議切角</dt><dd>去年的題目（夜楓、嵐山現況、晚楓）仍然可以用。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>注意：PTT「京都」去年 15 篇／182 推，今年 3 篇／0 推，是大盤萎縮（約 -73%），不代表京都退燒</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.funliday.com/posts/2026-japan-ginkgo/" target="_blank" rel="noopener">Funliday</a><a href="https://matcha-jp.com/tw/27871" target="_blank" rel="noopener">MATCHA</a><a href="https://www.youtube.com/watch?v=3v2HuC_T0Z8" target="_blank" rel="noopener">YouTube</a></div>
+</div></article><article class="card" id="p-2">
+<div class="media"><span class="ph" aria-hidden="true">12 月曼谷</span><img src="https://i.ytimg.com/vi/9zAPuaOS3jg/hqdefault.jpg" alt="YouTube：一隻阿圓 曼谷" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>「2026 最新版曼谷」12 月初：去年阿圓爆款 38.8 萬，今年同一批頻道供給 0</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">景點・綜合攻略｜泰國曼谷</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>去年 12/3 的曼谷攻略是一隻阿圓同期第 1 名，留言的實用問題集中在換匯和交通。今年「最新」可以放的新東西：MRT 停收代幣（C13）、12/5–7 泰國連假、寶可夢中心 12/1（已收錄）、入境費春節前不用付。</strong></p>
+<dl><dt>證據</dt><dd>一隻阿圓 2025-12-03 曼谷 Day1 387,762 觀看、237 則留言；今年追蹤頻道泰國片前兩週 4 支、近兩週 0 支；泰國 12/5（六）父親節、12/7（一）補假，連假三天（泰國央行和 Kapook 日曆）。一行附帶：450 銖入境費最快 2027 年 6～7 月（Thaiger 11/11；另有 2027/4、2027 Q1 等說法，不要寫死月份，300 銖和 450 銖兩說並存），1,000 銖離境稅 10/23 暫緩，現在只會付到含在機票裡的機場服務費 1,120 銖（2026/6/20 起）。</dd><dt>建議切角</dt><dd>「2026 最新版曼谷」：換匯、交通＋今年新制。</dd><dt>最佳發文</dt><dd>12/1–12/3（w2th）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.youtube.com/watch?v=9zAPuaOS3jg" target="_blank" rel="noopener">YouTube</a><a href="https://www.thebangkokinsight.com/news/stock-finance/finance/1536193/" target="_blank" rel="noopener">Bangkok Insight</a><a href="https://thethaiger.com/hot-news/tourism/thailands-450-baht-tourist-fee-could-be-delayed-until-mid-2027" target="_blank" rel="noopener">Thaiger</a></div>
+</div></article><article class="card" id="p-3">
+<div class="media"><span class="ph" aria-hidden="true">年末台灣交通</span><img src="https://attach.setn.com/newsimages/2026/11/15/5789108-PH.jpg" alt="三立新聞：煙波阿里山北門館" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>年末台灣交通：行憲連假台鐵加開 111 列次 11/24 零時開訂，元旦 12/1 開訂；e訂通開車前 5 分鐘還能訂</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">交通｜台灣</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>去年 11/29–12/1 風傳媒、LINE TODAY 都出了「12 月新制懶人包」，每年 11 月底都有這個需求。</strong></p>
+<p class="newp"><b>新進展：</b>10-13 收錄年末連假與雙鐵訂票；本週新進展是 11/24、12/1 開訂日。一行附帶：阿里山 2027 元旦觀日列車到 11/23 仍未公告（去年 12/5 公告、12/10 團體電話預約、12/18 06:00 起個人網購、每人限 6 張）；煙波阿里山北門館 11/24 開幕（每晚 3,632 元起或每房不到 4,000 元，兩說），已更正：北門站在嘉義市區，觀日列車從阿里山站出發，北門館適合「上山前一晚」或「下山後」，不是看日出前一晚的住宿。</p>
+<dl><dt>證據</dt><dd>行憲紀念日連假（12/24–28）台鐵加開 111 列次；合計加開 250 班（知新聞 11/21）；台鐵 e訂通 11/10 起當日訂票期限從開車前 30 分鐘放寬到 5 分鐘；高鐵 11/10 起提早 1 小時以上進站要先換票；選舉疏運高鐵加開 40 班、共 718 班。</dd><dt>建議切角</dt><dd>「12 月新制懶人包」。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：延續（有新進展）；北門館是 NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://knews.com.tw/news/F9B17424E883ACEE19528B060814D0F6" target="_blank" rel="noopener">知新聞</a><a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/25bebd2e-c0b3-4ff3-a94a-555ea81bc4c4" target="_blank" rel="noopener">行政院</a><a href="https://news.tvbs.com.tw/life/4044131" target="_blank" rel="noopener">TVBS</a><a href="https://www.setn.com/News.aspx?NewsID=1939334" target="_blank" rel="noopener">三立</a></div>
+</div></article><article class="card" id="p-4">
+<div class="media"><span class="ph" aria-hidden="true">旅展延長</span></div>
+<div class="body">
+<h3>線上旅展延長到 11/30（下週一截止）＋冬季旅展接力：高雄 11/27–30、台中 12/18–21</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">促銷｜台灣</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>每年 ITF 結束後，航空公司的線上旅展幾乎都會延長，PTT 也每年都有一篇整理文拿到 30 推以上。</strong></p>
+<p class="newp"><b>新進展：</b>10-11 收錄 ITF 旅展、11-16 收錄回饋金；本週新進展是延長到 11/30、冬季旅展日期。</p>
+<dl><dt>證據</dt><dd>今年 Re 文 31 推（11/20），去年 37 推（2025-11-17）；華航延到 11/30，長榮從 11/15 延到 11/21 再延到 11/30。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】／【單點】</li><li>待確認：台北國際冬季旅展 12/25–28（只出現在搜尋摘要）</li><li>圖片：待確認</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1795166646.A.6B9.html" target="_blank" rel="noopener">PTT</a><a href="https://www.kje.com.tw/exhibition/ins.php?index_id=394" target="_blank" rel="noopener">高雄旅展</a><a href="https://tctravel-fair.top-link.com.tw/" target="_blank" rel="noopener">台中旅展</a></div>
+</div></article><article class="card" id="p-5">
+<div class="media"><span class="ph" aria-hidden="true">雪屋祭</span><img src="https://resources.matcha-jp.com/resize/720x2000/2026/11/22/275225-c1319fa9eaae9b1622eb98a4237033af.webp" alt="MATCHA：南會津" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>雪屋祭（かまくら）：去年 11/7 就有攻略，今年編輯部文還沒出</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">文化（祭典）｜日本東北（橫手、湯西川等）</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">2027 年 1–2 月</span></div>
+<p class="insight"><strong>今年同期只有一篇 Locally 贊助文（南會津），步步日本、Funliday 都沒有專文。現在預告，2027 年 1–2 月成行。</strong></p>
+<dl><dt>證據</dt><dd>MATCHA #25909（2025-11-07）；步步日本搜「雪屋」「橫手」各 5 筆，都不是專文；Funliday `yokote` 0 筆。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】＋【推測】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://matcha-jp.com/tw/25909" target="_blank" rel="noopener">MATCHA</a><a href="https://matcha-jp.com/tw/27926" target="_blank" rel="noopener">MATCHA 2</a></div>
+</div></article><article class="card" id="p-6">
+<div class="media"><span class="ph" aria-hidden="true">雪具優惠券</span><img src="https://www.bubu-jp.com/wp-content/uploads/1990/05/6f3da136fef9f68936666137b17c06b6.jpg" alt="步步日本：Alpen" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>年末滑雪、運動用品優惠券季：去年 12/15 一次 4 篇 Alpen，新宿那篇 2.9 萬次</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">購物｜日本</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>步步日本的優惠券文是全年的流量引擎；今年 Zoff、Y's Road 這類高單價退稅品正熱，滑雪季前「在日本買雪具＋退稅」可能是下一個高峰【推測】。</strong></p>
+<dl><dt>證據</dt><dd>新宿 Alpen TOKYO 365 天 29,026 次；名古屋榮商圈近兩週 -39%（購物流量轉向眼鏡、腳踏車）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】＋【推測】</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.bubu-jp.com/archives/29679" target="_blank" rel="noopener">步步日本</a><a href="https://www.bubu-jp.com/archives/43378" target="_blank" rel="noopener">步步日本 2</a></div>
+</div></article><article class="card" id="p-7">
+<div class="media"><span class="ph" aria-hidden="true">日本過聖誕</span></div>
+<div class="body">
+<h3>在日本過聖誕：超商聖誕蛋糕早割 11/30 截止、藍瓶聖誕杯、新宿迪士尼旗艦店</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">美食・購物｜日本</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>去年是星巴克聖誕杯，今年改成藍瓶咖啡和超商蛋糕；Funliday 的蛋糕比較文只有日文版，繁中有缺口。セブン早割到 11/30。</strong></p>
+<dl><dt>證據</dt><dd>去年 11/11 星巴克聖誕文 365 天 5,149 次；セブン有吉伊卡哇限定 BOX。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】（只有去年數字）＋【推測】</li><li>圖片：待確認</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://matcha-jp.com/tw/27838" target="_blank" rel="noopener">MATCHA</a><a href="https://www.funliday.com/posts/2026-christmas-cake/" target="_blank" rel="noopener">Funliday</a></div>
+</div></article><article class="card" id="p-8">
+<div class="media"><span class="ph" aria-hidden="true">年末限定兩檔</span><img src="https://prcdn.freetls.fastly.net/release_image/23462/743/23462-743-315d1c64bfbc7ebabcb36e94495a026f-2364x1773.jpg" alt="PR TIMES：豪斯登堡" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>年末限定兩檔：豪斯登堡 12/26–31 六夜音樂花火倒數、嵯峨野聖誕浪漫列車 12/19–20（舊車廂最後一次）</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶・鐵道｜日本長崎・京都</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>步步日本的花火總整理只寫到豪斯登堡 11/14 那場；嵯峨野舊車廂 12/29 最後運行，可以接 researched 的漲價、新車題。</strong></p>
+<dl><dt>證據</dt><dd>豪斯登堡連續 6 夜、每晚節目不同（高橋洋子、私立恵比寿中学、水曜日のカンパネラ、CANDY TUNE 12/29）；嵯峨 17:10 發車，保津峽停 30 分鐘，往返制、要預約。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>相對 11/16 報告：NEW（日本冬季花火 11-09、嵯峨野新車 11-09 已收錄，年末場次是新的）</li></ul>
+<div class="src"><span>來源</span><a href="https://prtimes.jp/main/html/rd/p/000000743.000023462.html" target="_blank" rel="noopener">PR TIMES</a><a href="https://prtimes.jp/main/html/rd/p/000002467.000095753.html" target="_blank" rel="noopener">PR TIMES 2</a></div>
+</div></article><article class="card" id="p-9">
+<div class="media"><span class="ph" aria-hidden="true">寒假 21 天</span></div>
+<div class="body">
+<h3>寒假 1/21 起只有 21 天（去年連春節 30 天）：親子出國空檔集中在春節前</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">假期｜台灣出發</span><span class="tag mo">2027/1/21–2/10</span></div>
+<p class="insight"><strong>寒假完全包住春節，但總長變短。1/21–2/3 這段「春節前低價期」可以和南部包機（C05）、K-ETA（C11）、華川山川魚慶典（1/9–1/31）一起寫。</strong></p>
+<dl><dt>證據</dt><dd>1/20 結業，1/21（四）到 2/10（三），2/11 開學；去年寒假 1/24–2/22。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】（各縣市以教育局公告為準）</li><li>圖片：待確認</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://news.tvbs.com.tw/life/4011852" target="_blank" rel="noopener">TVBS</a><a href="https://www.nownews.com/news/6870729" target="_blank" rel="noopener">NOWnews</a></div>
+</div></article><article class="card" id="p-10">
+<div class="media"><span class="ph" aria-hidden="true">峴港會安</span><img src="https://cdn2.tuoitre.vn/thumb_w/640/471584752817336320/2026/11/20/1-17951746369141800526046.jpeg" alt="Tuoi Tre：峴港淹水" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>12 月峴港、會安：11/20 又淹一次，但 12/3–6 有燈籠節</h3>
+<div class="tags"><span class="tag up">↑ 升溫</span><span class="tag dest">天氣・節慶｜越南中部</span><span class="tag wk">本週 11/23–11/29</span><span class="tag wk">下週 11/30–12/6</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>「12 月去峴港安全嗎？」每年都會回來；今年有新事件，也有燈籠節這個正面理由。2026 年 11 月的實況片是 0 支。</strong></p>
+<p class="newp"><b>新進展：</b>上週報告寫「今年目前沒有查到淹水報導」，要更新：11/9–11 順化、峴港、廣義一帶強降雨；11/12–13 會安懷河街約 30 公尺淹水，店家照常營業；11/20 峴港市區又淹（Tuoi Tre）；11/21 中部 4 省市發布山洪和土石流警報。</p>
+<dl><dt>證據</dt><dd>會安店家照常營業，業者說來客「比去年同期多」；會安國際燈籠節 12/3–6，30 件作品、最高 10 米，12/4 有燈籠夜遊行；YouTube 2026 年 11 月的實況片 0 支。</dd><dt>建議切角</dt><dd>「12 月去峴港安全嗎」＋燈籠節；不要拍成災難觀光。</dd><dt>最佳發文</dt><dd>11/25–12/2 週三晚上（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【量化】</li><li>相對 11/16 報告：↑</li></ul>
+<div class="src"><span>來源</span><a href="https://news.tuoitre.vn/heavy-rain-floods-several-streets-in-central-da-nang-103261120184311343.htm" target="_blank" rel="noopener">Tuoi Tre</a><a href="https://en.vietnamplus.vn/hoi-an-offers-unique-tourist-experiences-during-flooding-season-post355260.vnp" target="_blank" rel="noopener">VietnamPlus</a><a href="https://e.vnexpress.net/photo/environment/floods-sever-roads-swallow-excavators-inundate-hundreds-of-homes-in-central-vietnam-5143658.html" target="_blank" rel="noopener">VnExpress</a></div>
+</div></article><article class="card" id="p-11">
+<div class="media"><span class="ph" aria-hidden="true">北越冬天</span></div>
+<div class="body">
+<h3>北越冬天不熱：宣光、河江山區 8–9°C，穿搭避坑</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">天氣｜越南北部</span><span class="tag mo">下月 12 月</span><span class="tag mo">～2 月</span></div>
+<p class="insight"><strong>台灣人常以為越南都很熱；接 T02 的北越供給缺口。</strong></p>
+<dl><dt>證據</dt><dd>宣光省 Tu San 峽谷、Pa Vi 村一帶低於 10°C，寒流時 8–9°C 並下雨。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>圖片：原圖連結失效（curl 401），改為色塊佔位</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://e.vnexpress.net/news/travel/australian-european-tourists-jiggle-hug-bowls-of-hot-rice-to-keep-warm-as-cold-snap-hits-northern-vietnam-5145148.html" target="_blank" rel="noopener">VnExpress</a></div>
+</div></article><article class="card" id="p-12">
+<div class="media"><span class="ph" aria-hidden="true">曼谷跨年</span><img src="https://www.tatnews.org/wp-content/uploads/2026/11/Amazing-Thailand-Countdown-2027-at-ICONSIAM-scaled.jpg" alt="TAT News：ICONSIAM 跨年" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>跨年出國：去年主推長程（雪梨、倫敦、紐約），今年近程的曼谷變多：ICONSIAM 5 天倒數＋華航高空跨年</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">節慶（跨年）｜泰國曼谷</span><span class="tag mo">下月 12 月</span><span class="tag mo">12/27–12/31</span></div>
+<p class="insight"><strong>曼谷跨年比日本便宜，又不像日本年末那麼擠【推測】。</strong></p>
+<dl><dt>證據</dt><dd>去年 11/20 KKday 跨年團以長程城市為主；今年 6 個網站寫 ICONSIAM（11/16–21）；ICONSIAM 12/27–31，200 組以上表演，12/31 有 1,400 公尺河面煙火；華航 CI837 高空跨年，經濟艙單程未稅 NT$10,000；centralwOrld 倒數卡司待公布。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】／【推測】（PR TIMES「カウントダウン」持平，沒有台灣端聲量數據）</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.tatnews.org/2026/11/tat-and-iconsiam-unveil-amazing-thailand-countdown-2027-in-bangkok/" target="_blank" rel="noopener">TAT News</a><a href="https://udn.com/news/story/7270/9858472" target="_blank" rel="noopener">聯合新聞網</a><a href="https://thethaiger.com/hot-news/events/bangkok-countdown-2027-brings-new-years-eve-to-centralworld" target="_blank" rel="noopener">Thaiger</a></div>
+</div></article><article class="card" id="p-13">
+<div class="media"><span class="ph" aria-hidden="true">香港除夕煙火</span><img src="https://dw-media.dotdotnews.com/dams/product/image/202611/10/6af32c5fe4b0447fce11b79a1.jpg" alt="點新聞：香港煙火" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>香港除夕煙火回歸（特區 30 週年）：確定回歸，但地點和秒數都還沒公布</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">節慶（跨年）｜香港</span><span class="tag wk">本週 11/23–11/29</span><span class="tag mo">下月 12 月</span></div>
+<p class="insight"><strong>去年 12/17 才宣布取消並改在中環倒數；照這個節奏，細節可能在 12 月中旬公布【推測】。YouTube 樣本 50 支裡，11 月以後上傳的今年預告片是 0。官方只說「以特區成立 30 周年為主題、全面提升規模」。</strong></p>
+<p class="newp"><b>新進展：</b>10-20 收錄香港跨年維港煙火；本週新進展：官方說回歸、提升規模，但細節未公布。已更正：nonjp 標題「維港煙火回歸並擴大」不能照用。</p>
+<dl><dt>證據</dt><dd>參考值：2026 國慶煙花約 23 分鐘、超過 3 萬發；2024 除夕約 12 分鐘；KKday HK 11/10 已有酒店除夕觀賞台清單。</dd><dt>建議切角</dt><dd>預告＋公告當天快訊。</dd><dt>最佳發文</dt><dd>預告 11/26–11/30；公告當天 12 小時內發快訊（w2hkvn）。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>不可以寫「維港」「XX 分鐘」</li><li>11/26 是宏福苑火災週年，語氣要避免「慶祝」過頭</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.dotdotnews.com/a/202611/10/AP6af2e1e2e4b091a65a2f404a.html" target="_blank" rel="noopener">點新聞</a><a href="https://hkcna.hk/hk/content/s6af309f7e4b04d9df119d72b.html" target="_blank" rel="noopener">中通社</a><a href="https://www.kkday.com/zh-hk/blog/hk-restaurants/133643/hong-kong-new-year-countdown-hotel-dinner" target="_blank" rel="noopener">KKday</a></div>
+</div></article><article class="card" id="p-14">
+<div class="media"><span class="ph" aria-hidden="true">歐洲 12/25 後市集</span><img src="https://images.euronews.com/articles/stories/09/98/73/64/1536x864_cmsv2_5f708fdf-814a-51c2-a503-229774a013fd-9987364.jpg" alt="Euronews：阿爾卑斯新路線" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+<div class="body">
+<h3>台灣假期太晚會錯過德國市集：12/25 之後還開的歐洲市集，加上 12/13 起的阿爾卑斯直達車</h3>
+<div class="tags"><span class="tag cont">延續・有新進展</span><span class="tag dest">節慶・交通｜歐洲</span><span class="tag mo">下月 12 月</span><span class="tag mo">12/25–27 連假、元旦</span></div>
+<p class="insight"><strong>多數德國市集 12/23–24 就收，改去維也納熊布朗宮（到 1/6）就是可行的解法；「不租車、搭火車直達滑雪小鎮」是台灣創作者很少做的切角。</strong></p>
+<p class="newp"><b>新進展：</b>10-13 收錄歐洲聖誕市集開幕日、上週卡是已開幕實況；本週新進展是 12/25 後還開的清單、2027 聖誕首都。</p>
+<dl><dt>證據</dt><dd>維也納 15 個市集、814 攤；2027 歐洲聖誕首都是巴塞爾、Baia Mare、Omiš；ICE 漢諾威—因斯布魯克 12/13 起每日直達，Eurostar Snow 12/19 起。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>相對 11/16 報告：延續（有新進展）</li></ul>
+<div class="src"><span>來源</span><a href="https://www.rustourismnews.com/2026/11/03/these-european-christmas-markets-stay-open-after-december-25-in-2026/" target="_blank" rel="noopener">rustourismnews</a><a href="https://www.euronews.com/2026/11/17/basel-baia-mare-and-omis-named-europes-christmas-capitals-for-2027" target="_blank" rel="noopener">Euronews</a><a href="https://www.euronews.com/2026/11/14/five-alpine-destinations-you-can-reach-on-new-train-routes-this-winter" target="_blank" rel="noopener">Euronews 2</a></div>
+</div></article><article class="card" id="p-15">
+<div class="media"><span class="ph" aria-hidden="true">日韓渡輪</span></div>
+<div class="body">
+<h3>日韓跨國渡輪：關釜、福岡⇄釜山，一趟玩九州＋釜山</h3>
+<div class="tags"><span class="tag new">NEW</span><span class="tag dest">交通｜日本九州・韓國釜山</span><span class="tag mo">下月 12 月</span><span class="tag mo">～春節</span></div>
+<p class="insight"><strong>每年秋冬都有人分享，原 PO 說上一篇關釜分享要追溯到 2023 年，供給很少。</strong></p>
+<dl><dt>證據</dt><dd>〈關釜渡輪 下關出發〉6 推（11/12）：2 人特等室 23,000 日圓，日本船要帶日圓，15:00–18:00 辦乘船手續；去年同期 Korea_Travel 有 2 篇。</dd></dl>
+<ul class="stats"><li>資料等級：【單點】</li><li>圖片：待確認（PTT 沒有 og:image）</li><li>相對 11/16 報告：NEW</li></ul>
+<div class="src"><span>來源</span><a href="https://www.ptt.cc/bbs/Japan_Travel/M.1794497362.A.CD5.html" target="_blank" rel="noopener">PTT</a><a href="https://www.ptt.cc/bbs/Korea_Travel/M.1763143555.A.AC4.html" target="_blank" rel="noopener">PTT 2</a></div>
+</div></article></div>
+<div class="watch"><h3>週期・一行帶過（重複）</h3><ul><li>虎航感恩節／黑五：去年 2025/11/25 公告、11/26 10:00–11/27 23:59 開賣（日本單程未稅 1,599、韓國 1,299、澳門 799 起，網友評「名為促銷的清票」），今年到 11/23 未公告；雙 12：去年 ETtoday 懶人包 12/8 才出、星宇 12/1 開打，今年各平台未公告（去年 PTT 推數：淨值 75 推 vs 行數約 77 則推、共 112 則）｜冬季螃蟹吃到飽住宿方案，PR TIMES 近兩週 16 則、去年同期 4 週 22 則｜初詣改走財運、推し活神社｜圓山飯店看 101 煙火派對早鳥 1,499 元到 12/1｜草嶺古道芒花季到 12/13、香港大東山芒草｜江原道滑雪開季（見 H14）｜Korea Grand Sale 2027：12/23–2/13，明洞 Noon Square 1F，主題是美食，查不到台灣專屬優惠（去年新聞稿 12/17 發布）。</li></ul></div>
+</section>
+</main>
+
+<footer id="method"><div class="wrap">
+<h2>方法與限制</h2>
+<ul>
+<li><b>YouTube（官方 Data API v3）</b>：search <b>25 次</b>（上限 40；第一波 14 次，全在 w1_youtube，每次 1 頁 50 筆；第二波 11 次：日本 12 月 3、日本退稅 1、韓國 0、泰國 3、港越 2、國旅與航線 2）。其他第一波研究員 0 次。stats、channels、uploads、comments 另計：第一波 stats 約 980 支、412 個頻道、38 個頻道近四週上傳 276 支、17 個頻道去年同期上傳 125 支、留言 578 則；第二波留言約 1,100 則（退稅 392、國旅 300、阿圓曼谷 100、階梯咖啡 70 等）。今天沒有遇到 403，沒有缺漏。</li>
+<li><b>Brave</b>：<b>第一波 30 頁</b>（w1_search，30 次請求，有效回傳 975 筆、含重複網址）＋<b>第二波 27 頁</b>（各檔自述：日本 12 月 5、日本退稅 4、韓國 5、泰國 5、港越 5、國旅與航線 3），合計 57 頁。其中 1 次 <b>422</b>：泰國查詢帶 <code>--country TH</code> 不被接受，記為「Brave 資料缺漏（該次）」，已去掉 country 參數重跑。沒有遇到 401。news 每頁最多 50 筆、web 每頁 20 筆，是排序後的樣本，不是全量；「站數」是樣本內不同網域數；第一波沒有額度做「前兩週同關鍵字」對照，趨勢靠發布日期集中度和官方年增率判斷。</li>
+<li><b>PTT</b>：第一波 list 10 次、search 約 50 組（Japan_Travel、Korea_Travel、Thailand、Hong_Kong、EuropeTravel、Travel），內文 16 篇；第二波另搜乾通、民泊、退稅、K-ETA、濟州、電車、Tomorrowland、跨年、深圳、羽田、虎航、捷星、感恩節、雙12 等，抓約 7 篇內文。<b>Japan_Travel 板量萎縮約 73%</b>：去年同期（29 天）「問題」文 176 篇／1,935 推，今年 10/27–11/23（28 天）48 篇／413 推；推文 ≥30 的文章去年 32 篇、今年近四週 10 篇，所以關鍵字比去年少七成左右只代表跟著大盤變少，不能解讀成退燒（原因沒有驗證）。推文數有兩種口徑（列表推減噓淨值、內文推文行數），不能直接比較。Korea_Travel、Thailand、Hong_Kong、EuropeTravel 兩週大多只有 0–14 篇，只能當定性線索；Korea 板近兩週 12 篇中 6 篇是買賣文。</li>
+<li><b>PR TIMES</b>：w1_prtimes 20 組關鍵字（去重 1,673 則，挑出 30 項）＋10 組趨勢或週期關鍵字；w1_calendar 6 組；w2_jp_december 6 組。新聞稿量是業者端供給，不是旅客討論量；高量關鍵字 3 頁（150 則）就到上限，「去年同期 0」不代表沒有稿。</li>
+<li><b>步步日本</b>：popular 11 次（9 個區間＋2 次 fresh）、posts 搜尋約 65 次（jp_media 19、prtimes 46），7d/30d 比值基準 0.23。<b>MATCHA</b>：news、feed、home、sitemap（2025-11、12，2026-09～11）、內頁約 22 篇（只有排序，沒有瀏覽數）。<b>Funliday</b>：sitemap 全站 2,672 篇，meta 382 篇（第一波 331＋第二波泰國 51；只有發布和修改時間）。<b>WebSearch／WebFetch</b>：第一波 calendar 約 47／22 次、nonjp 43／37 次；第二波 jp_december 12／7、jp_taxrefund 11／約 20、korea 15／17、thailand 8／6、hk_vn 9／17、tw_routes 17／4。非日本地區的趨勢多半用官方入境、營收數據代替，趨勢判斷標【推測】。</li>
+<li><b>官方未公告</b>：K-ETA 2027 是否延長；虎航、星宇、Klook、KKday 的感恩節、黑五、雙 12；香港除夕煙火地點和秒數；阿里山 2027 元旦觀日列車；Korea Grand Sale 2027 的台灣優惠；台北 101 跨年卡司與秒數；澀谷 2026–27 跨年倒數是否舉辦；越南 2027 簽證新規（只是草案）；ETIAS 日期。</li>
+<li><b>一手來源找不到</b>：J-TaxRefund 外洩公告（J&amp;J 官網 11 月沒有資安公告；日文 WebSearch 4 次 0 則；X 要登入）；BEM 曼谷 MRT 原始公告；清邁電車官網（thetrambylannatique.com 沒抓到）；蕃新聞大阪民泊原文；近鐵漲價官方 PDF；宮內廳乾通原頁。</li>
+<li><b>搜尋 0 筆或幾乎 0 筆</b>：PTT Thailand「電車」「Tram」「Tomorrowland」0；Japan_Travel「TaxRefund」0、「大雪」近一個月 0；Hong_Kong 板「跨年」近兩年 0；繁中 Tomorrowland 報導 9 月以後 0；鄭王廟音樂會繁中 0；Light Wish、TOKYO NYE 繁中 0；YouTube「曼谷 MRT 代幣 信用卡」7 支、相關 0；YouTube「聖誕 跨年 旅遊 2026」只有 5 筆、「日本 新景點 開幕 2026」只有 1 筆（額度用完，沒有再換關鍵字重試）；越南 11–12 月新航線 0；太魯閣、合歡山 11 月新聞 0；奧萬大、武陵即時楓況 0；泰國父親節 2026 免費景點、Winter Blast 的台灣航點都查不到。</li>
+<li><b>被擋或錯誤頁</b>（依規定放棄，沒有繞過）：rate.bot.com.tw CSV 出現驗證頁（改抓 quote 頁）；FNN、mainichi.jp 擋爬蟲；GlobeNewswire、macaubusiness、plataformamedia、vietnamnews、bella.tw、jesselin 回 403；koreagrandsale.co.kr 503；rti.org.tw DNS 擋住；headlinejeju 轉址錯誤；seoul.co.kr 404；駐台北韓國代表部公告頁被轉址；j-taxrefund.com 是 JS 頁面、沒有內容；Naver 和 IG 沒有進去。</li>
+<li><b>地區與類型覆蓋缺口</b>（69 張完整卡：日本 35、韓國 8、台灣國旅 8、泰國 8、越南 6、港澳 4、歐洲 2，跨區卡兩區都計入）：①美食只有 3 張，都在日本或韓國咖啡廳，韓國餐廳、泰國、港澳、台灣美食 0（澳門美食節併在 C14）；②住宿只有 2 張，新飯店（Mercure Niseko、9h、Dormy Inn 那霸、煙波北門館）都只有一行，沒有房價或實住資料；③韓國沒有趨勢和週期卡（PTT Korea_Travel 量太少，第二波也沒有用 Dcard、Threads 驗證）；④歐洲只有 2 張，都是風險或週期題，沒有新景點、新開幕；⑤港澳 4 張、澳門 1 張，香港美食、購物 0；⑥台灣國旅沒有美食、跨年、燈會新題，台北 101 跨年卡司、台北冬季旅展待確認；⑦西日本（四國、山陰、中國地方）只有長門湯本一張，島波、高千穗只是一行；⑧首爾地鐵 11/25 罷工、KORAIL 12/10 罷工、Skyliner 與港迪售票恢復這週沒有研究員更新；⑨菲律賓、新加坡、馬來西亞、印尼不在研究範圍。</li>
+<li><b>來源衝突（共 45 項，精選；已依第二波或官方更正，或兩說並陳）</b>：①Light Wish 光之樹 12/10 → 官方 12/18 全區開放才有（已更正）；②大阪民泊「11/23 停止受理」→ 新申請 5/29 已截止（蕃新聞原文待確認）；③退稅片「近期 0 支、退燒」只看追蹤頻道 → 搜尋 11/10 後 8 支，退燒的是新聞量；④清邁「電車」是膠輪仿古電動公車；⑤清邁營運時間 09:00 vs 10:00、全長 13.8 vs 15.8 km（待確認）；⑥香港除夕煙火「維港回歸並擴大」→ 地點、秒數都未公布；⑦中環光影 19:00 起 vs 20:00–23:00（待確認）；⑧「光影匯接班」→ 光影匯沒有推出，維港沒有每晚燈光秀；⑨銅鑼灣冬日小鎮 11/25 vs「下週開」（GlobeNewswire 403，待確認）；⑩冬日巡禮優惠「超過 100 項」vs「10 萬份」（待確認）；⑪J-TaxRefund「官方證實外洩」→ 只有業者通知信的轉述；⑫退稅入帳實測 5／7／5 天 vs「數週至約兩個月」「15 個工作天」（不當通則）；⑬寒波孤立約 1,400 vs 約 1,500 人（兩說並陳）；⑭PTT 推文淨值 vs 行數（引用註明口徑）；⑮K-ETA 效期 2 或 3 年（待確認）；⑯韓國雪場開幕日以 11/22、11/24 為準；⑰韓元 +16%（vs 5/25）與 +13.5%（vs 去年 11/21）基準不同；⑱濟州外國客 222.8 萬的統計期間（待確認）；⑲光化門市集結束 1/3 vs 1/10（待確認）；⑳H Village 第 2 波已在 11/19 開放；㉑釜山 Age 重開日 9/20 前後 vs 9/23 報導（待確認）；㉒ETIAS 2026 Q4 目標撤回 vs 歐盟官網仍寫 Q4 2026、波蘭寫 2027（共識：現在不用辦）；㉓EES 暫停條款失效 9/6 vs 9/7；㉔泰國入境費 2027/4、2027 Q1、2027 年 6～7 月多說，300 與 450 銖並存；㉕Song Wat 無人機 300 vs 150 架；㉖越南 1–10 月 1,950 萬（+13.8%）vs 1,720 萬（+21.5%）；㉗越南 YouTube 11→37 支 vs 12→38 支（口徑不同）；㉘峴港 T+L 2027 入選待確認，只寫 Lonely Planet；㉙國立中央博物館 650.8 萬 vs 文內 904 萬；㉚皇岗單日 15.6 萬 vs 約 16 萬；㉛AAA 報導 2 則 vs 6 則（樣本不同，結論一致）；㉜北門館 3,632 元起 vs 每房不到 4,000 元；㉝Taiwan PASS 第 1 波售完 9 月底 vs 11 月初（採觀光署）；㉞星宇雪梨—奧克蘭首航 3/23 vs 3/24；㉟沖繩住宿稅市町村是否含名護市；㊱JESTA 2028 年度內 vs 最晚 2029/3/31；㊲台北國際冬季旅展 12/25–28 只有搜尋摘要；㊳曼谷 MRT 2027/1/1 vs「2026 年底前」；㊴Funliday 11/22 泰國批次更新是優惠券模組插入，不是政策更新【推測】；㊵東北遊樂日 33 個以上單位 vs「攤位比去年略少」（不矛盾）；㊶越南中部「今年沒有淹水報導」→ 11 月已淹兩波；㊷澳門光影節「0 筆」→ 官方 12/5–1/10；㊸鄭王廟音樂會至少 2 家英文媒體報導；㊹UNIQLO 京都細節以官方稿為準；㊺新千歲去年欠航 12/13 183 班 vs 12/14–15 212 班（待確認）。</li>
+<li><b>NEW／↑ 標示與評等</b>：與 2026-11-16 報告及 researched.json（220 則）比對；完整卡 69 張：NEW 44（64%）、↑ 14、延續 11；沒有明顯新進展的重複題降為一行或剔除。第二波對第一波的更正一律採第二波版本。爆紅可能性、排序與標【推測】的發文時間為編輯判斷，沒有 @chictrip.tw 後台數據可驗證。YouTube 2026-08-24 起 viewCount 計入自動播放和懸停預覽；訂閱極小、觀看極高、留言 0 的頻道（喜遊港澳、下一次去名古屋吧、歐美旅行圖鑑）疑似投放，待確認；<code>--lang zh-Hant</code> 沒有濾掉外語片，已人工用中文標題篩選；近期影片累積觀看天生偏低，比較兩期以日均或頻道倍數為主。</li>
+<li><b>圖片</b>：只用研究檔與 editor_brief 出現過的網址，外連媒體圖、新聞稿圖、YouTube 縮圖，皆加 <code>loading="lazy" referrerpolicy="no-referrer"</code>，失效時 onerror 隱藏圖片、露出色塊佔位。2026-11-23 以 curl -sL（跟隨轉址、timeout 10 秒）逐一檢查本頁 58 張圖：56 張第一輪即 HTTP 200 且 content-type 為 image/*；ETtoday 團費圖（H15）第一輪逾時、重試兩次皆 200，保留；テレビ朝日寒波圖（H04）對 curl 預設標頭回 406，帶瀏覽器 User-Agent 與 Accept 時回 200 image/jpeg，判定為擋機器人而非失效，保留（若讀者端仍失敗會露出色塊）。編寫前另檢查 editor_brief 的 75 個圖片網址，處理 3 個失效：K-ETA 卡原圖（traveltimes.co.kr）連線被重設，改用研究檔 w1_calendar 的 famtimes 圖；北越寒流卡原圖（vnecdn）回 401，移除改為色塊佔位；Tomorrowland 圖第一輪逾時、重試 200，保留。H15 韓元卡 brief 寫「圖片待確認」，改用 w1_search T4 的 ETtoday 團費圖。大阪民泊、H Village、出國納付金、越南簽證、草莓下午茶、日本暖冬開滑、旅展延長、日本過聖誕、寒假、北越冬天、日韓渡輪 11 張卡研究檔沒有可用圖片，顯示色塊佔位（圖片待確認）。</li>
+</ul>
+</div></footer>
+
+</body>
+</html>
