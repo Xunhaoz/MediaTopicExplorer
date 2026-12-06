@@ -8,12 +8,20 @@
   brave.py news "京都 紅葉" --max 50 --freshness pw
 """
 import os
-from datetime import date, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
-from skillkit import Http, Item, SkillError, add_command, add_max, add_since_until, in_range, new_parser, run, to_utc
+from skillkit import (Http, Item, SkillError, TPE, add_command, add_max, add_since_until, in_range, new_parser, run,
+                      strip_html, to_utc)
 
 BASE = "https://api.search.brave.com/res/v1/"
 MAX_OFFSET = 9  # offset 是頁碼（0 起算），API 上限 9
+# Brave Search API 官方支援的 country 代碼（不含 TH、VN、SG 等，直接傳送會回 422）
+SUPPORTED_COUNTRIES = frozenset({
+    "ALL", "AR", "AT", "AU", "BE", "BR", "CA", "CH", "CL", "CN",
+    "DE", "DK", "ES", "FI", "FR", "GB", "GR", "HK", "ID", "IN",
+    "IT", "JP", "KR", "MX", "MY", "NL", "NO", "NZ", "PH", "PL",
+    "PT", "RU", "SA", "SE", "TR", "TW", "US", "ZA",
+})
 http = Http(delay=1.0, concurrency=1)  # 免費方案每秒 1 次
 
 
@@ -32,6 +40,16 @@ class NewsResult(Result):
 
 # ---------- API ----------
 
+def validate_country(country):
+    """檢查 country 是否在 Brave 支援清單內；不支援時回傳 (None, warning) 以免觸發 422。"""
+    if not country or not str(country).strip():
+        return None, None
+    code = str(country).strip().upper()
+    if code in SUPPORTED_COUNTRIES:
+        return code, None
+    return None, f"Brave Search 不支援 country={country!r}（已省略 country 參數改採不限國家，避免 422 錯誤）"
+
+
 def api(endpoint, **params):
     key = os.environ.get("BRAVE_API_KEY")
     headers = {"Accept": "application/json", **({"X-Subscription-Token": key} if key else {})}
@@ -49,23 +67,35 @@ def api(endpoint, **params):
     return resp.json()
 
 
-def freshness(args):
-    """--since／--until（台灣時間）轉成 Brave 的日期範圍；前後各放寬一天，精確範圍由 in_range 再篩。"""
+def freshness(args, *, now=None):
+    """--since／--until（台灣時間）轉成 Brave 的日期範圍；前後各放寬一天，預設上界採 TPE 時區今天。"""
     if args.freshness:
         if args.since or args.until:
             raise SkillError("--freshness 不能和 --since／--until 一起用")
         return args.freshness
     if not (args.since or args.until):
         return None
+    today_tpe = (now or datetime.now(timezone.utc)).astimezone(TPE).date()
     lo = args.since - timedelta(days=1) if args.since else date(2000, 1, 1)
-    hi = args.until + timedelta(days=1) if args.until else date.today() + timedelta(days=1)
+    hi = args.until + timedelta(days=1) if args.until else today_tpe + timedelta(days=1)
     return f"{lo.isoformat()}to{hi.isoformat()}"
 
 
-def search(endpoint, key, page_size, args):
-    """翻頁直到 --max、沒有更多結果，或 offset 到上限；以網址去重。"""
-    params = dict(q=args.query, country=args.country, search_lang=args.lang, safesearch=args.safesearch,
-                  freshness=freshness(args), extra_snippets="true" if args.snippets else None)
+def _extract_thumbnail(r):
+    thumb = r.get("thumbnail")
+    if isinstance(thumb, dict):
+        return (thumb.get("src") or thumb.get("original") or "").strip() or None
+    if isinstance(thumb, str) and thumb.strip():
+        return thumb.strip()
+    return None
+
+
+def search(endpoint, key, page_size, args, *, now=None):
+    """翻頁直到 --max、沒有更多結果，或 offset 到上限；以網址去重。回傳 (rows, warnings)。"""
+    valid_country, warning = validate_country(args.country)
+    warnings = [warning] if warning else []
+    params = dict(q=args.query, country=valid_country, search_lang=args.lang, safesearch=args.safesearch,
+                  freshness=freshness(args, now=now), extra_snippets="true" if args.snippets else None)
     results, seen = [], set()
     count = min(page_size, args.max)  # offset 是頁碼，每頁筆數要固定
     for offset in range(MAX_OFFSET + 1):
@@ -78,17 +108,25 @@ def search(endpoint, key, page_size, args):
         more = body.get("query", {}).get("more_results_available")
         if len(results) >= args.max or not page or more is False:
             break
-    return results
+    return results, warnings
 
 
 def common(r, args):
     # page_age 沒有時區（例如 2026-01-15T14:30:00），視為 UTC
     published = to_utc(r.get("page_age"), assume=timezone.utc)
-    fields = dict(id=r["url"], url=r["url"], title=r.get("title", ""), description=r.get("description", ""),
-                  published_at=published, site=(r.get("meta_url") or {}).get("hostname"),
-                  site_name=(r.get("profile") or {}).get("name"))
+    thumb = _extract_thumbnail(r)
+    fields = dict(
+        id=r["url"],
+        url=r["url"],
+        title=strip_html(r.get("title", ""), single_line=True),
+        description=strip_html(r.get("description", ""), single_line=True),
+        published_at=published,
+        image_url=thumb,
+        site=(r.get("meta_url") or {}).get("hostname"),
+        site_name=(r.get("profile") or {}).get("name"),
+    )
     if args.snippets:
-        fields["snippets"] = r.get("extra_snippets", [])
+        fields["snippets"] = [strip_html(s, single_line=True) for s in r.get("extra_snippets", [])]
     return fields
 
 
@@ -100,17 +138,22 @@ def keep(item, args):
 # ---------- web ----------
 
 def cmd_web(args):
-    items = [Result(**common(r, args)) for r in search("web/search", "web", 20, args)]
-    return [it for it in items if keep(it, args)][:args.max]
+    rows, warnings = search("web/search", "web", 20, args)
+    items = [Result(**common(r, args)) for r in rows]
+    kept = [it for it in items if keep(it, args)][:args.max]
+    return (kept, [], warnings) if warnings else kept
 
 
 # ---------- news ----------
 
 def cmd_news(args):
-    items = [NewsResult(**common(r, args), breaking=bool(r.get("breaking")),
-                        thumbnail_url=(r.get("thumbnail") or {}).get("src"))
-             for r in search("news/search", None, 50, args)]
-    return [it for it in items if keep(it, args)][:args.max]
+    rows, warnings = search("news/search", None, 50, args)
+    items = []
+    for r in rows:
+        fields = common(r, args)
+        items.append(NewsResult(**fields, breaking=bool(r.get("breaking")), thumbnail_url=fields["image_url"]))
+    kept = [it for it in items if keep(it, args)][:args.max]
+    return (kept, [], warnings) if warnings else kept
 
 
 # ---------- main ----------
@@ -118,7 +161,7 @@ def cmd_news(args):
 def add_search_args(p, max_default, page_size):
     p.add_argument("query", help="關鍵字；可用 site:、-排除、\"完整詞組\" 等搜尋運算子")
     add_max(p, max_default, f"筆數上限，每 {page_size} 筆一頁、最多 10 頁")
-    p.add_argument("--country", help="2 碼國家代碼，例如 TW、JP；不給就由 API 決定")
+    p.add_argument("--country", help="2 碼國家代碼，例如 TW、JP；不支援代碼會自動省略並提示警告")
     p.add_argument("--lang", help="search_lang，內容語言，例如 zh-hant、jp、en；不給就不限")
     p.add_argument("--freshness", choices=["pd", "pw", "pm", "py"], help="過去 1 天／7 天／31 天／1 年")
     add_since_until(p)

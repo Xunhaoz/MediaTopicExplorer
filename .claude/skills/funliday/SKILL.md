@@ -9,19 +9,20 @@ description: 讀取 Funliday 旅遊部落格（www.funliday.com/posts/）的文�
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/funliday.py <指令> ...
 ```
 
-- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。整個指令失敗時退出碼為 1。
+- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。加 `--compact` 可輸出單行緊湊 JSON。整個指令失敗時退出碼為 1。
 - 日期參數 `YYYY-MM-DD` 一律是台灣時間，`--since`／`--until` 都包含當天。輸出的 `*_at` 是 UTC（`...Z`）。
 - 不需要金鑰或任何設定。
 
 ## sitemap：文章網址清單
 
 ```bash
-uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/funliday.py sitemap --since 2026-10-01
+uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/funliday.py sitemap --since 2026-10-01 --max 100
 ```
 
 | 參數 | 說明 |
 |---|---|
 | `--since` / `--until` | **最後修改時間**範圍（sitemap 沒有發布時間） |
+| `--max` | 筆數上限（預設不限，依 `modified_at` 由新到舊截斷） |
 
 ```json
 {"id": "oy_toner", "url": "https://www.funliday.com/posts/oy_toner/", "modified_at": "2026-10-11T01:03:10Z"}
@@ -43,13 +44,14 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/funliday.py 
 
 ```json
 {"id": "oy_toner", "url": "...", "title": "...", "published_at": "2026-09-18T00:20:14Z",
- "modified_at": "2026-10-11T01:03:10Z", "categories": ["korea-tw-shopping", "korea-travel"], "description": "..."}
+ "modified_at": "2026-10-11T01:03:10Z", "categories": ["korea-tw-shopping", "korea-travel"],
+ "description": "...", "image_url": "https://..."}
 ```
 
 - `published_at`、`modified_at` 取自文章頁的 `article:published_time`、`article:modified_time`。
 - `categories` 是 WordPress 分類 slug，取自文章本身的 `<article>` 標籤，不含頁面選單和相關文章的分類。
-- `description` 是 `og:description`，不是全文。
-- 404、逾時等失敗的網址會列在 `errors`，其他網址照常處理。
+- `description` 是 `og:description`，不是全文；`image_url` 取自 `og:image`（或 `twitter:image`）。
+- 404、逾時或單篇解析失敗（例如缺少 `og:title`）的網址會隔離記錄在 `errors`，其他網址照常處理。
 
 ## 要知道的事
 

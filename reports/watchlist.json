@@ -1,0 +1,160 @@
+{
+  "updated": "2026-11-23",
+  "source": "reports/travel_topics_2026-11-23.html",
+  "items": [
+    {
+      "id": "wl-skyliner-eticket",
+      "topic": "京成 Skyliner 網路訂位恢復與 OTA 兌換券",
+      "region": "日本東京・成田",
+      "check_question": "京成電鐵 Ticketless／e-ticket 線上售票是否恢復？Klook／KKday 等 OTA 兌換券現在是否能正常使用？",
+      "expected_date": "2026-11-23（上週未更新）",
+      "status": "overdue",
+      "last_checked": "2026-11-16",
+      "latest_note": "11/16 報告列為 Top 1，京成因供應商系統故障暫停 Ticketless／e-ticket；11/23 本輪未安排研究員更新，需下輪最優先補查恢復公告與 2027/3/13 漲價表銜接。",
+      "source_report": "2026-11-16"
+    },
+    {
+      "id": "wl-seoul-korail-strike",
+      "topic": "首爾地鐵 11/25 罷工協商與 KORAIL 12/10 預告",
+      "region": "韓國首爾",
+      "check_question": "首爾地鐵 11/25 前勞資最終協商是否達成協議、取消罷工？AREX 暫定協議會員投票與 KORAIL 12/10 無限期罷工預告最新進度為何？",
+      "expected_date": "2026-11-25",
+      "status": "overdue",
+      "last_checked": "2026-11-16",
+      "latest_note": "11/16 報告列為 Top 5 預警，但 11/23 本輪沒有研究員跟進更新，結果不明；11/25 迫在眉睫，出發旅客需立即確認營運狀態。",
+      "source_report": "2026-11-16"
+    },
+    {
+      "id": "wl-hkdl-tickets",
+      "topic": "港迪（香港迪士尼）官網恢復售票日",
+      "region": "港澳",
+      "check_question": "香港迪士尼在 1.7 萬張 QR 碼被盜事件後，官網線上購票與酒店預訂是否已恢復？授權通路購票規則有無更新？",
+      "expected_date": "2026-11-23（上週未更新）",
+      "status": "overdue",
+      "last_checked": "2026-11-16",
+      "latest_note": "A Disney Christmas 已於 11/17 開跑，但 11/23 本輪未追蹤到官網是否重新開放售票，12 月親子旺季前必須補查結案。",
+      "source_report": "2026-11-16"
+    },
+    {
+      "id": "wl-vn-culture-day",
+      "topic": "越南文化日 13 處古蹟外國人是否免費",
+      "region": "越南",
+      "check_question": "11/24 越南文化遺產日順化與會安 13 處景點免費入場，是否包含外國觀光客，或僅限越南公民？",
+      "expected_date": "2026-11-24",
+      "status": "overdue",
+      "last_checked": "2026-11-16",
+      "latest_note": "11/16 報告列為「有結果就要更新」，11/23 報告未再提及，活動就在 11/24 隔日，須確認現場實況或直接歸檔。",
+      "source_report": "2026-11-16"
+    },
+    {
+      "id": "wl-keta-2027",
+      "topic": "K-ETA 2027 延長公告",
+      "region": "韓國",
+      "check_question": "韓國法務部是否公告延長台灣旅客 K-ETA 豁免至 2027 年底？或自 2027/1/1 起恢復強制申請（出發前 72 小時、1 萬韓圜）？",
+      "expected_date": "2026-12-10 ~ 2026-12-24",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "現行豁免至 2026/12/31 到期；對照前兩年公告日（2024/12/11、2025/12/23），推算今年公告窗口落在 12/10–12/24，公告當天 2 小時內可搶發快訊。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-kr-dep-tax",
+      "topic": "韓國國會出國納付金表決",
+      "region": "韓國",
+      "check_question": "韓國國會 11/30 預算案表決是否附隨通過《觀光振興開發基金法》修正案，將出國納付金從 7,000 韓圜調漲至 20,000（或 30,000）韓圜？",
+      "expected_date": "2026-11-30",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "若修法通過預計 2027 Q2 起適用，外國旅客機票稅費將增加約 NT$346；截至 11/23 尚未通過，切勿提前寫成「確定漲價」，等 11/30 表決結果落地再發。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-hk-nye-fireworks",
+      "topic": "香港除夕煙火地點秒數",
+      "region": "港澳",
+      "check_question": "香港旅發局是否公布 12/31 特區 30 週年除夕煙火確切施放地點（是否仍在維港）、秒數與發數？",
+      "expected_date": "2026-12-17（推算）",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "官方確認回歸並「全面提升規模」，但地點與時長皆未公布；11/26 為宏福苑火災週年，報導須留意語氣。對照去年 12/17 公告節奏，預計 12 月中旬揭曉。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-alishan-sunrise",
+      "topic": "阿里山元旦觀日列車",
+      "region": "台灣國旅",
+      "check_question": "林鐵及文資處何時公告 2027 阿里山元旦祝山線觀日列車團體票與個人票開搶時間與張數？",
+      "expected_date": "2026-12-05 ~ 2026-12-18",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "截至 11/23 今年尚未公告；依去年節奏推算 12/5 前後公告、12/10 與 12/18 前後分波開搶，可搭配日本 SHIBUYA SKY（12/1）／京都塔（12/16）做成元旦日出搶票系列。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-tigerair-bf-1212",
+      "topic": "虎航黑五雙12",
+      "region": "台灣・日韓機票",
+      "check_question": "台灣虎航（及星宇、Klook、KKday）何時公告感恩節、黑色星期五與雙 12 促銷價與開賣時間？",
+      "expected_date": "2026-11-25 ~ 2026-12-12",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "去年虎航 11/25 公告感恩節促銷、11/26 開賣（日本未稅 1,599 起），星宇雙 12 於 12/1 開打；今年截至 11/23 各平台均未公告。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-osaka-minpaku-yam",
+      "topic": "蕃新聞大阪民泊原文與稽查後續",
+      "region": "日本大阪",
+      "check_question": "11/23 台灣蕃新聞轉載「大阪特區民泊停止受理」原文說法為何？大阪市 4,887 間特區民泊稽查最終完整報告何時發布？",
+      "expected_date": "2026-11-28",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "已依大阪市官方新聞稿更正：新申請已於 2026/5/29 截止，10/29 期中稽查 3,157 間有 46% 須改善、27%（865 間）須廢止；尚待補抓蕃新聞原文對照誤傳細節。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-vietnam-visa-2027",
+      "topic": "越南 2027 擴大免簽 草案決議",
+      "region": "越南",
+      "check_question": "越南國會 12 月閉幕前是否正式通過 2027 免簽擴大名單，台灣是否納入或維持 e-Visa／富國島免簽？",
+      "expected_date": "2026-12-20",
+      "status": "watching",
+      "last_checked": "2026-11-23",
+      "latest_note": "目前僅為草案、無決議編號，台灣不在現行 24 國 45 天免簽名單內；若 12 月通過最快 2027/1/1 生效，需緊盯越南政府報正式公告。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-suica-rabbit",
+      "topic": "Suica 紫色兔子（新角色揭曉）",
+      "region": "日本全國",
+      "check_question": "JR 東日本於 11/18 公布的 Suica 企鵝接班新角色造型與交接日期為何？",
+      "expected_date": "2026-11-18",
+      "status": "resolved",
+      "last_checked": "2026-11-23",
+      "latest_note": "已結案：JR 東日本已於 11/18 正式揭曉接棒角色為「紫色兔子」，Suica 企鵝將於 2027/3/31 卸任、4/1 起由新角色接棒（12/1 企鵝 Final 主題房開訂可銜接後續報導）。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-khh-hnd-charter",
+      "topic": "高雄—羽田包機開賣",
+      "region": "台灣南部→日本東京",
+      "check_question": "台灣虎航 2027 春節高雄直飛羽田深夜包機是否正式公告開賣？航班時間、套裝價格與合作旅行社為何？",
+      "expected_date": "2026-11-30",
+      "status": "resolved",
+      "last_checked": "2026-11-23",
+      "latest_note": "已結案並升格為候選 C05：已正式開賣套裝 13,499 元起（IT8266 高雄 22:25→羽田 03:00+1，2/1–2/14；IT8267 羽田 04:00→高雄 07:30，2/2–2/15），PTT 討論近 200 則推文。",
+      "source_report": "2026-11-23"
+    },
+    {
+      "id": "wl-macau-light-fest",
+      "topic": "澳門國際光影節日期確認",
+      "region": "港澳",
+      "check_question": "2026 澳門國際光影節正式開幕日與展期為何，是否與澳門美食節重疊成雙節週末？",
+      "expected_date": "2026-12-05",
+      "status": "resolved",
+      "last_checked": "2026-11-23",
+      "latest_note": "已結案並升格為候選 C14：官方確認展期為 2026/12/5–2027/1/10，12/5–6 恰與澳門美食節最後兩日重疊，形成雙節快閃窗口。",
+      "source_report": "2026-11-23"
+    }
+  ]
+}

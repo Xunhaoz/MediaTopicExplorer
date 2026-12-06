@@ -9,7 +9,7 @@ description: 讀取 MATCHA 繁中版（matcha-jp.com/tw，給台灣讀者的日�
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/matcha.py <指令> ...
 ```
 
-- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。整個指令失敗時退出碼為 1。
+- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。加 `--compact` 可輸出單行緊湊 JSON。整個指令失敗時退出碼為 1。
 - 日期參數 `YYYY-MM-DD` 一律是台灣時間，`--since`／`--until` 都包含當天。輸出的 `*_at` 是 UTC（`...Z`），`*_date` 是 `YYYY-MM-DD`。
 - 不需要金鑰或任何設定。
 - 網站只寫日本。
@@ -67,19 +67,21 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/matcha.py ho
 
 ```bash
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/matcha.py sitemap 2026-09 2026-10
-uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/matcha.py sitemap --since 2025-01-01
+uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/matcha.py sitemap --since 2026-10-15 --until 2026-10-20 --search 紅葉
 ```
 
 | 參數 | 說明 |
 |---|---|
-| `months`（可多個） | YYYY-MM |
-| `--since` / `--until` | 挑選 sitemap 月份檔：列出索引中落在這段日期所屬月份的檔案（不是逐篇過濾） |
+| `months`（可多個） | YYYY-MM；未指定時會依 `--since`／`--until` 自動挑選涵蓋的月份檔 |
+| `--since` / `--until` | 逐篇依 `modified_date` 精確篩選更新日期範圍 |
+| `--search` | 關鍵字篩選（比對標題 `title` 與地區 `geo`，不分大小寫） |
 
 ```json
-{"id", "url", "title", "modified_date": "2026-09-29", "sitemap_month": "2026-09", "geo": "沖繩縣, 日本"}
+{"id", "url", "title", "modified_date": "2026-09-29", "image_url": "https://...",
+ "sitemap_month": "2026-09", "geo": "沖繩縣, 日本"}
 ```
 
-- `modified_date` 是 sitemap 的 `lastmod`，代表**更新日**，不是發布日。
+- `modified_date` 是 sitemap 的 `lastmod`，代表**更新日**，不是發布日；`image_url` 取自 `image:loc`。
 - `title` 取自 sitemap 圖片說明欄位，內容和文章標題相同。
 - 不存在的月份回傳空清單。
 
@@ -95,8 +97,10 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/matcha.py fe
 
 ```json
 {"id", "url", "final_url", "locally": true, "title", "published_at", "modified_at",
- "keywords", "description", "lead"}
+ "keywords", "description", "lead", "image_url"}
 ```
+
+- `image_url` 取自文章頁 `og:image`（或 `twitter:image`）。
 
 - `locally` 為 `true` 代表網址會轉到 `locally.matcha-jp.com`，也就是「Locally by MATCHA」文章，由地方業者或自治體撰寫的贊助內容。
 - 頁面上的「本服務包含贊助廣告」是全站共用的聲明，每一頁都有。

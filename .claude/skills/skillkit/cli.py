@@ -5,8 +5,10 @@
   --max-pages N   頁數上限
   --since/--until YYYY-MM-DD，台灣時間，兩端都包含當天
   --from FILE     讀前一個指令的輸出（items[].id 或 items[].url），或每行一筆的文字檔；- 為 stdin
+  --compact       輸出單行緊湊 JSON（節省 15–25% token）
 
-指令函式回傳 items，或 (items, errors)；run() 負責包成 envelope、印到 stdout、處理錯誤與退出碼。
+指令函式回傳 items、(items, errors)，或 (items, errors, warnings)；
+run() 負責包成 envelope、印到 stdout、處理錯誤與退出碼。
 """
 import argparse
 import json
@@ -26,11 +28,15 @@ class SkillError(Exception):
 
 def new_parser(doc):
     ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--compact", action="store_true", default=False,
+                    help="輸出單行緊湊 JSON（節省 15–25%% token）")
     return ap, ap.add_subparsers(dest="command", required=True)
 
 
 def add_command(sub, name, help, func):
     p = sub.add_parser(name, help=help, description=help)
+    p.add_argument("--compact", action="store_true", default=argparse.SUPPRESS,
+                   help="輸出單行緊湊 JSON（節省 15–25%% token）")
     p.set_defaults(func=func)
     return p
 
@@ -90,9 +96,33 @@ def ensure_parsed(items, page, what):
 
 
 def _params(args):
-    skip = {"func", "command"}
+    skip = {"func", "command", "compact"}
     return {k: (v.isoformat() if hasattr(v, "isoformat") else v)
             for k, v in vars(args).items() if k not in skip and v not in (None, [], False)}
+
+
+def dump_envelope(source, command, items, *, params=None, errors=(), compact=False, fetched_at=None, warnings=None):
+    """將結果序列化成標準 envelope JSON；compact=True 時輸出單行緊湊格式。"""
+    for it in items:
+        assert isinstance(it, Item), f"items 只能放 Item 子類別：{type(it)}"
+    serialized_errors = [
+        e.model_dump() if isinstance(e, ItemError)
+        else ItemError(input=str(e["input"]), error=str(e["error"])).model_dump()
+        for e in errors
+    ]
+    out = {
+        "source": source,
+        "command": command,
+        "fetched_at": utc_z(fetched_at or datetime.now(timezone.utc)),
+        "params": dict(params or {}),
+        "items": [it.dump() for it in items],
+        "errors": serialized_errors,
+    }
+    if warnings:
+        out["warnings"] = list(warnings)
+    if compact:
+        return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(out, ensure_ascii=False, indent=1)
 
 
 def run(source, ap):
@@ -105,17 +135,18 @@ def run(source, ap):
         sys.exit(f"{source}：HTTP {e.response.status_code}（{e.request.url}）")
     except httpx.TransportError as e:
         sys.exit(f"{source}：連線錯誤 {type(e).__name__}：{e}")
-    items, errors = result if isinstance(result, tuple) else (result, [])
-    for it in items:
-        assert isinstance(it, Item), f"items 只能放 Item 子類別：{type(it)}"
-    out = {
-        "source": source,
-        "command": args.command,
-        "fetched_at": utc_z(datetime.now(timezone.utc)),
-        "params": _params(args),
-        "items": [it.dump() for it in items],
-        "errors": [ItemError(input=str(e["input"]), error=str(e["error"])).model_dump() for e in errors],
-    }
+
+    warnings = []
+    if isinstance(result, tuple) and len(result) == 3:
+        items, errors, warnings = result
+    elif isinstance(result, tuple):
+        items, errors = result
+    else:
+        items, errors = result, []
+
+    for w in warnings:
+        print(f"{source} 警告：{w}", file=sys.stderr)
     print(f"{source} {args.command}：{len(items)} 筆" + (f"，{len(errors)} 筆失敗" if errors else ""),
           file=sys.stderr)
-    print(json.dumps(out, ensure_ascii=False, indent=1))
+    print(dump_envelope(source, args.command, items, params=_params(args), errors=errors,
+                        compact=bool(getattr(args, "compact", False)), warnings=warnings))

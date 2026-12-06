@@ -3,54 +3,1657 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>旅遊話題洞察</title>
-<meta name="description" content="每日更新的旅遊話題洞察報告：熱門、趨勢、週期與候選熱門話題。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<title>@chictrip.tw 選題情報中心</title>
+<meta name="description" content="日韓與海外旅遊選題情報中心：彙整各期週報、歷史話題庫與待追蹤雷達，快速篩選本週題材與避免重複選題。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var raw = localStorage.getItem("mte_theme");
+    if (raw) {
+      var t = raw.charAt(0) === '"' ? JSON.parse(raw) : raw;
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
-:root{--bg:#f5f1ea;--paper:#fffdf9;--ink:#1e1b17;--muted:#6b645a;--line:#e3dccf;--accent:#b4441c;--accent-soft:#f6e3d8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--paper:#211e1b;--ink:#efe9df;--muted:#a59d91;--line:#36312b;--accent:#e9875c;--accent-soft:#3a2a22}}
-:root[data-theme="dark"]{--bg:#171513;--paper:#211e1b;--ink:#efe9df;--muted:#a59d91;--line:#36312b;--accent:#e9875c;--accent-soft:#3a2a22}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
-main{max-width:760px;margin:0 auto;padding:48px 16px 64px}
-h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,6vw,40px);margin:0 0 6px;letter-spacing:.02em}
-.lede{color:var(--muted);margin:0 0 28px}
-.list{display:grid;gap:12px}
-.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:inherit;text-decoration:none;transition:border-color .15s}
-.card:hover{border-color:var(--accent)}
-.card.latest{border-left:4px solid var(--accent)}
-.date{font-size:14px;color:var(--muted);font-weight:700;display:flex;gap:8px;align-items:center}
-.new{background:var(--accent-soft);color:var(--accent);font-size:12px;padding:1px 8px;border-radius:99px}
-.title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;margin-top:2px}
-.desc{margin:6px 0 0;color:var(--muted);font-size:15px}
-.empty{color:var(--muted)}
-footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+:root {
+  --bg: #f5f1ea;
+  --paper: #fffdf9;
+  --ink: #1e1b17;
+  --muted: #6b645a;
+  --line: #e3dccf;
+  --accent: #b4441c;
+  --accent-soft: #f6e3d8;
+  --wk: #1f6f5c;
+  --wk-soft: #dcefe8;
+  --mo: #3b4f9a;
+  --mo-soft: #e1e6f6;
+  --warn-bg: #fdf1ef;
+  --warn-border: #e6b4ac;
+  --warn-ink: #9d2b1d;
+  --fix-bg: #fef7e6;
+  --fix-border: #ebd08c;
+  --fix-ink: #8a5700;
+  --ok-bg: #e7f4ee;
+  --ok-border: #9fd1bd;
+  --ok-ink: #165947;
+  --shadow: 0 6px 24px rgba(30, 27, 23, 0.07);
+  --shadow-lg: 0 14px 36px rgba(30, 27, 23, 0.12);
+  --glass: rgba(245, 241, 234, 0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15130f;
+    --paper: #1e1b17;
+    --ink: #efe9df;
+    --muted: #a59d90;
+    --line: #35302a;
+    --accent: #f08a5d;
+    --accent-soft: #3a2419;
+    --wk: #7fd1b9;
+    --wk-soft: #1d332c;
+    --mo: #a9b8f0;
+    --mo-soft: #232a44;
+    --warn-bg: #361d1b;
+    --warn-border: #6e3530;
+    --warn-ink: #f7a499;
+    --fix-bg: #332914;
+    --fix-border: #6e5520;
+    --fix-ink: #f3ca6b;
+    --ok-bg: #172e26;
+    --ok-border: #2c6250;
+    --ok-ink: #84d8be;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+    --glass: rgba(21, 19, 15, 0.92);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15130f;
+  --paper: #1e1b17;
+  --ink: #efe9df;
+  --muted: #a59d90;
+  --line: #35302a;
+  --accent: #f08a5d;
+  --accent-soft: #3a2419;
+  --wk: #7fd1b9;
+  --wk-soft: #1d332c;
+  --mo: #a9b8f0;
+  --mo-soft: #232a44;
+  --warn-bg: #361d1b;
+  --warn-border: #6e3530;
+  --warn-ink: #f7a499;
+  --fix-bg: #332914;
+  --fix-border: #6e5520;
+  --fix-ink: #f3ca6b;
+  --ok-bg: #172e26;
+  --ok-border: #2c6250;
+  --ok-ink: #84d8be;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --glass: rgba(21, 19, 15, 0.92);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; }
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ---------- Sticky Top Bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.brand-text {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 16.5px;
+  letter-spacing: 0.02em;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.12s;
+}
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.btn.primary:hover {
+  filter: brightness(1.07);
+  color: var(--paper);
+}
+.btn.lg {
+  font-size: 14.5px;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+/* ---------- Editorial Header & Hero Card ---------- */
+.mast {
+  padding: 32px 0 22px;
+}
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.mast h1 {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: clamp(28px, 4.8vw, 42px);
+  line-height: 1.18;
+  margin: 6px 0 8px;
+  letter-spacing: 0.01em;
+}
+.mast-lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+}
+.mast-lede b { color: var(--ink); }
+
+.hero-card {
+  margin-top: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.hero-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.badge-latest {
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.badge-wb {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-border);
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.hero-title {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: clamp(21px, 3.2vw, 28px);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.hero-desc {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 86ch;
+}
+
+.stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-pill.emph {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+.stat-pill.fix {
+  background: var(--fix-bg);
+  border-color: var(--fix-border);
+  color: var(--fix-ink);
+}
+
+.hero-highlights {
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  padding: 14px 0;
+  margin-bottom: 18px;
+}
+.hero-hl-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.hero-hl-list {
+  display: grid;
+  gap: 8px;
+}
+.hero-hl-item {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  text-decoration: none;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hero-hl-item:hover {
+  border-color: var(--accent);
+  background: var(--paper);
+}
+.hero-hl-num {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.hero-hl-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hero-hl-title {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hero-hl-due {
+  font-size: 12px;
+  color: var(--wk);
+  font-weight: 500;
+}
+.hero-hl-arrow {
+  color: var(--muted);
+  font-size: 14px;
+  padding-left: 4px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 9px;
+  line-height: 1.45;
+  vertical-align: middle;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+.tag.new {
+  background: #b4441c;
+  color: #fffdf9;
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px rgba(180, 68, 28, 0.18);
+}
+.tag.up {
+  background: #fef3dc;
+  color: #9a5b00;
+  border: 1px solid #efd08d;
+}
+.tag.cont {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tag.new {
+    background: #e9875c;
+    color: #15130f;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  :root:not([data-theme="light"]) .tag.up {
+    background: #362912;
+    color: #f4c96b;
+    border-color: #6b521e;
+  }
+}
+:root[data-theme="dark"] .tag.new {
+  background: #e9875c;
+  color: #15130f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+:root[data-theme="dark"] .tag.up {
+  background: #362912;
+  color: #f4c96b;
+  border-color: #6b521e;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hero-shortlist-badge {
+  display: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.hero-shortlist-badge.show { display: inline-flex; align-items: center; gap: 5px; }
+.hero-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- 3-Tab Navigation ---------- */
+.tabs-shell {
+  margin-top: 26px;
+}
+.tablist {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tablist::-webkit-scrollbar { display: none; }
+.tab-btn {
+  position: relative;
+  bottom: -2px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  padding: 11px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.tab-btn:hover {
+  color: var(--ink);
+  background: rgba(180, 68, 28, 0.05);
+}
+.tab-btn[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--paper);
+  border-color: var(--line);
+  border-bottom-color: var(--accent);
+}
+.tab-alert {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-border);
+}
+
+.tab-panel {
+  display: none;
+  padding-top: 20px;
+}
+.tab-panel.active { display: block; }
+
+/* ---------- Shared Filter Toolbar ---------- */
+.toolbar {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 480px;
+}
+.search-input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 34px 8px 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--paper);
+}
+.search-ico {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 5px;
+  display: none;
+}
+.search-clear.show { display: block; }
+
+.toolbar-status {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar-status b {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.chip {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.chip.warn.active {
+  background: var(--warn-ink);
+  border-color: var(--warn-ink);
+  color: var(--paper);
+}
+.chip.ok.active {
+  background: var(--ok-ink);
+  border-color: var(--ok-ink);
+  color: var(--paper);
+}
+.chip .cnt {
+  font-size: 11px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.chip.quick {
+  font-weight: 500;
+  font-size: 12px;
+  padding: 2px 9px;
+}
+
+/* ---------- Tab 1: Reports Grid ---------- */
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+}
+.rep-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  min-width: 0;
+}
+.rep-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.rep-card.latest {
+  border-left: 4px solid var(--accent);
+}
+.rep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rep-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rep-title {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0;
+}
+.rep-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rep-pills {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mini-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mini-pill.strong {
+  color: var(--ink);
+}
+.mini-pill.newp {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+/* ---------- Tab 2: Historical Topics Timeline ---------- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tl-group {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tl-group-head {
+  padding: 11px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tl-date {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tl-count {
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.tl-report-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+.tl-report-link:hover { text-decoration: underline; }
+
+.tl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tl-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.tl-item:last-child { border-bottom: 0; }
+.tl-body {
+  min-width: 0;
+  flex: 1;
+}
+.tl-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 3px;
+  line-height: 1.4;
+}
+.tl-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.copy-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--paper);
+}
+
+mark {
+  background: var(--fix-bg);
+  color: var(--fix-ink);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Tab 3: Watchlist Radar ---------- */
+.wl-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.wl-stat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.wl-stat:hover { border-color: var(--accent); transform: translateY(-1px); }
+.wl-stat-k { font-size: 12px; font-weight: 700; color: var(--muted); }
+.wl-stat-v {
+  font-family: "Noto Serif TC", serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.wl-stat.overdue .wl-stat-v { color: var(--warn-ink); }
+.wl-stat.watching .wl-stat-v { color: var(--mo); }
+.wl-stat.resolved .wl-stat-v { color: var(--ok-ink); }
+
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 14px;
+}
+.wl-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.wl-card.status-overdue {
+  border-left: 4px solid var(--warn-ink);
+}
+.wl-card.status-watching {
+  border-left: 4px solid var(--mo);
+}
+.wl-card.status-resolved {
+  border-left: 4px solid var(--ok-ink);
+  opacity: 0.9;
+}
+.wl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wl-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.status-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.status-badge.overdue {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+.status-badge.watching {
+  background: var(--mo-soft);
+  color: var(--mo);
+}
+.status-badge.resolved {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+.region-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.wl-title {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0;
+}
+.wl-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.wl-dl dt {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.wl-dl dd { margin: 0; color: var(--ink); }
+.wl-dl dd.muted { color: var(--muted); }
+.wl-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.wl-foot a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.wl-foot a:hover { text-decoration: underline; }
+
+.empty-box {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Footer & Toast ---------- */
+footer {
+  margin-top: 52px;
+  border-top: 3px double var(--ink);
+  padding: 20px 0 48px;
+  font-size: 13px;
+  color: var(--muted);
+}
+footer p { margin: 4px 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 80;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: var(--shadow-lg);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 680px) {
+  .topbar-inner { padding: 8px 14px; }
+  .wrap { padding: 0 14px; }
+  .hero-card { padding: 16px; }
+  .hero-hl-item { grid-template-columns: 26px 1fr; }
+  .hero-hl-arrow { display: none; }
+  .wl-summary { grid-template-columns: 1fr; }
+  .tab-btn { padding: 10px 12px; font-size: 13.5px; }
+  .tl-item { flex-direction: column; gap: 8px; }
+}
 </style>
 </head>
 <body>
-<main>
-<h1>旅遊話題洞察</h1>
-<p class="lede">每日更新・共 16 份・最新 2026/11/23</p>
-<div class="list">
-<a class="card latest" href="reports/travel_topics_2026-11-23.html"><div class="date">2026/11/23（一）<span class="new">最新</span></div><div class="title">旅遊話題洞察 2026-11-23</div><p class="desc">今天最重要的三題：12 月東京限定行事曆（皇居乾通 11/28 開放、teamLab 濱離宮 11/25 開展、台場跨年抽選 12/10 截止、光之樹 12/18 才亮）、日本退稅滿月的兩層手續費與 CVV 實拿比較，以及大阪特區民泊「停止受理」誤傳更正（新申請 5/29 已截止，稽查 46% 要改善）。</p></a>
-<a class="card" href="reports/travel_topics_2026-11-16.html"><div class="date">2026/11/16（一）</div><div class="title">旅遊話題洞察 2026-11-16</div><p class="desc">今天最重要的三題：京成 Skyliner 遭入侵、網路訂位全面停止（11/21 改點前要發成田交通替代方案）、幻彩詠香江 11/18 最後一場，以及日本退稅新制上路兩週的紅燈與漏刷歸零實測。</p></a>
-<a class="card" href="reports/travel_topics_2026-11-09.html"><div class="date">2026/11/09（一）</div><div class="title">旅遊話題洞察 2026-11-09</div><p class="desc">今天最重要的三題：泰國曼谷機場自動通關擴到 33 國卻不含台灣、歐洲罷工週（西班牙 11/10–12、義大利 11/20–22）加航班炸彈威脅、年末新幹線 12/25–1/5 全車指定席與 EX 早特。</p></a>
-<a class="card" href="reports/travel_topics_2026-11-02.html"><div class="date">2026/11/02（一）</div><div class="title">旅遊話題洞察 2026-11-02</div><p class="desc">今天最重要的三題：哈利波特影城東京 Candle Night 11/5 開賣搶票（加丸の内免費燈飾、彩繪新幹線）、日本免稅新制上路後的手續費與機場實測、華航台北—釧路包機 12/10 首航的 24 日期表。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-27.html"><div class="date">2026/10/27（二）</div><div class="title">旅遊話題洞察 2026-10-27</div><p class="desc">今天最重要的三題：日本 11/1 免稅新制的消耗品判斷與手續費、釜山煙火節 11/7 最後一週的補票與住宿真相、北陸螃蟹 11/6 解禁與越前蟹標示風波。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-21.html"><div class="date">2026/10/21（三）</div><div class="title">旅遊話題洞察 2026-10-21</div><p class="desc">今天最重要的三題：薔琵颱風與光復節連假 10/24–26 的出發決策、日本 11/1 免稅新制的特殊情境與手續費、日本紅葉偏晚的分區決策表。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-20.html"><div class="date">2026/10/20（二）</div><div class="title">旅遊話題洞察 2026-10-20</div><p class="desc">今天最重要的三題：薔琵颱風×光復節連假 10/24–26 的出發前決策、白川鄉 2027 冬季點燈 10/26 開搶的搶位時間表、日本 11/1 免稅新制的情境與手續費。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-19.html"><div class="date">2026/10/19（一）</div><div class="title">旅遊話題洞察 2026-10-19</div><p class="desc">今天最重要的三題：強颱薔琵逼近光復節連假 10/24–26 的備案、日本 11/1 免稅新制的手續費與機場別差異化切角、日本熊出沒今年 vs 去年月別對照。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-18.html"><div class="date">2026/10/18（日）</div><div class="title">旅遊話題洞察 2026-10-18</div><p class="desc">今天最重要的三題：日本 11/1 退稅新制的購買日切點與手續費、ちいかわ×ANA 周邊 10/23 開賣與冬季旅行動線、光復節連假 10/24–26 補助不適用的替代玩法。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-17.html"><div class="date">2026/10/17（六）</div><div class="title">旅遊話題洞察 2026-10-17</div><p class="desc">今天最重要的三題：吉伊卡哇 ANA 彩繪機 10/19 首航與冬季行事曆、日本 11/1 退稅新制的手續費與辟謠版、光復節連假與平日住宿補助怎麼用。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-16.html"><div class="date">2026/10/16（五）</div><div class="title">旅遊話題洞察 2026-10-16</div><p class="desc">今天最重要的三題：日本稅費時間軸與 11/1 退稅新制、ANA 吉伊卡哇彩繪機 10/19 就航、光復節連假與國旅補助（含谷關 1039 查證）。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-15.html"><div class="date">2026/10/15（四）</div><div class="title">旅遊話題洞察 2026-10-15</div><p class="desc">今天最重要的三題：日本 11/1 免稅新制（先課稅、離境後退稅）、光復節前韓國古宮「漲價沒確定」更正、日本雙重票價其實是市民／非市民且京都尚未實施。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-14.html"><div class="date">2026/10/14（三）</div><div class="title">旅遊話題洞察 2026-10-14</div><p class="desc">今天最重要三題：ちいかわ聖誕市集 10/15 先行抽選的搶票攻略、日本 11/1 離境退稅新制的防坑與糾錯、泰國水患後行前判斷與費用「已生效 vs 草案」。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-13.html"><div class="date">2026/10/13（二）</div><div class="title">旅遊話題洞察 2026-10-13</div><p class="desc">今天最重要三題：日本免稅新制 11/1 上路前的手續費試算與買貨時機、光復節連假補助不能用（10/27–29 才能用）、USJ 與東京迪士尼冬季檔期預熱。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-12.html"><div class="date">2026/10/12（一）</div><div class="title">旅遊話題洞察 2026-10-12</div><p class="desc">今天最重要三題：日本免稅新制 11/1 上路前的手續費之爭、光復節連假期間住宿補助不能用、華納片廠東京冬季晚餐票 10/14 開搶。</p></a>
-<a class="card" href="reports/travel_topics_2026-10-11.html"><div class="date">2026/10/11（日）</div><div class="title">旅遊話題洞察 2026-10-11</div><p class="desc">日本免稅 11/1 改先付後退、京都雙重票價、紅葉偏晚與光復節連假最後衝刺。</p></a>
-</div>
-<footer>資料來源：PTT、YouTube、步步日本、MATCHA、Funliday、PR TIMES 與網路新聞。報告由 Claude 自動彙整，數據與日期以各報告內的原始來源為準。</footer>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">旅</span>
+      <span class="brand-text">@chictrip.tw 選題情報中心</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn primary" href="reports/travel_topics_2026-11-23.html">最新 2026-11-23 工作台 →</a>
+      <button type="button" class="btn" id="hub-theme-btn" aria-label="切換亮色或暗色模式">🌙 暗色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="mast">
+    <div class="kicker">@CHICTRIP.TW　CREATOR INTELLIGENCE HUB</div>
+    <h1>旅遊選題情報中心</h1>
+    <p class="mast-lede">
+      <span>每週定期更新</span>
+      <span>・共 <b>16</b> 期週報</span>
+      <span>・歷史話題庫 <b>264</b> 題</span>
+      <span>・待追蹤雷達 <b>14</b> 項</span>
+      <span>・最新 <b>2026/11/23（一）</b></span>
+    </p>
+
+    <article class="hero-card" aria-label="最新一期週報焦點">
+      <div class="hero-top">
+        <div class="hero-meta-tags">
+          <span class="badge-latest">最新一期</span>
+          <span>2026/11/23（一）</span>
+          <span class="badge-wb">互動選題工作台</span>
+        </div>
+      </div>
+      <h2 class="hero-title">旅遊話題洞察 2026-11-23</h2>
+      <p class="hero-desc">今天最重要的三題：12 月東京限定行事曆（皇居乾通 11/28 開放、teamLab 濱離宮 11/25 開展、台場跨年抽選 12/10 截止、光之樹 12/18 才亮）、日本退稅滿月的兩層手續費與 CVV 實拿比較，以及大阪特區民泊「停止受理」誤傳更正（新申請 5/29 已截止，稽查 46% 要改善）。</p>
+
+      <div class="stat-pills" aria-label="本期統計">
+        <span class="stat-pill emph">69 張完整卡</span>
+        <span class="stat-pill">候選 25</span>
+        <span class="stat-pill">熱門 18</span>
+        <span class="stat-pill">趨勢 11</span>
+        <span class="stat-pill">週期 15</span>
+        <span class="stat-pill emph">✨ NEW 44</span>
+        <span class="stat-pill fix">⚡ 闢謠／更正 10</span>
+      </div>
+
+      <div class="hero-highlights">
+        <div class="hero-hl-label">本期 TOP 3 優先選題預覽</div>
+        <div class="hero-hl-list">
+          <a class="hero-hl-item" href="reports/travel_topics_2026-11-23.html#c-1"><span class="hero-hl-num">01</span><span class="hero-hl-main"><span class="hero-hl-title">12 月東京限定行事曆：乾通 11/28 開放、teamLab 11/25 開展、跨年抽選 12/10 截止、光之樹 12/18 才亮 <span class="tag new">NEW</span></span><span class="hero-hl-due">懶人包 11/24（二）–11/26（四）20:00–22:00；乾通避人潮 11/26–27</span></span><span class="hero-hl-arrow" aria-hidden="true">↗</span></a>
+<a class="hero-hl-item" href="reports/travel_topics_2026-11-23.html#h-2"><span class="hero-hl-num">02</span><span class="hero-hl-main"><span class="hero-hl-title">日本退稅滿月：同一包 ¥20,000 藥妝，4 家退稅公司實拿多少＋不想給 CVV 怎麼辦 <span class="tag up">↑ 升溫</span></span><span class="hero-hl-due">11/26（四）–11/27（五）20:00–22:00；入帳 UGC 統計 12/4（五）</span></span><span class="hero-hl-arrow" aria-hidden="true">↗</span></a>
+<a class="hero-hl-item" href="reports/travel_topics_2026-11-23.html#c-3"><span class="hero-hl-num">03</span><span class="hero-hl-main"><span class="hero-hl-title">大阪民泊「真的不能住了？」破解誤傳＋稽查 46% 違規 <span class="tag new">NEW</span></span><span class="hero-hl-due">11/24（二）–11/25（三）</span></span><span class="hero-hl-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <div class="hero-cta-left">
+          <a class="btn primary lg" href="reports/travel_topics_2026-11-23.html">開啟互動選題工作台 →</a>
+          <span class="hero-shortlist-badge" id="hero-shortlist-badge"></span>
+        </div>
+        <span class="hero-hint">內建日本 7 子區篩選・精簡掃描模式・選題籃匯出 Markdown</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="tabs-shell" aria-label="情報檢索分頁">
+    <div class="tablist" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-reports" aria-controls="panel-reports" aria-selected="true" data-tab="reports">
+        📰 各期週報（16 期）
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-topics" aria-controls="panel-topics" aria-selected="false" data-tab="topics">
+        🗂️ 歷史話題庫（264 題）
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-watchlist" aria-controls="panel-watchlist" aria-selected="false" data-tab="watchlist">
+        📡 待追蹤雷達（Watchlist）<span class="tab-alert" title="需優先補查項目">4 補查</span>
+      </button>
+    </div>
+
+    <!-- Tab 1: Reports -->
+    <div class="tab-panel active" role="tabpanel" id="panel-reports" aria-labelledby="tab-btn-reports">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input type="search" class="search-input" id="rep-search" placeholder="搜尋期別、關鍵字或摘要（例：退稅、Skyliner、北海道、跨年…）">
+            <button type="button" class="search-clear" id="rep-clear" aria-label="清除搜尋">✕</button>
+          </div>
+          <div class="toolbar-status">
+            <span>顯示 <b id="rep-vis-count">16</b> / 16 期週報</span>
+          </div>
+        </div>
+      </div>
+      <div class="reports-grid" id="reports-grid"></div>
+      <div class="empty-box" id="rep-empty" style="display:none">沒有符合搜尋條件的週報期別。</div>
+    </div>
+
+    <!-- Tab 2: Historical Topics -->
+    <div class="tab-panel" role="tabpanel" id="panel-topics" aria-labelledby="tab-btn-topics">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input type="search" class="search-input" id="topic-search" placeholder="2 秒查是否已寫過（例：退稅、民泊、釜山、K-ETA、滑雪…）">
+            <button type="button" class="search-clear" id="topic-clear" aria-label="清除搜尋">✕</button>
+          </div>
+          <div class="toolbar-status">
+            <span>符合 <b id="topic-vis-count">264</b> / 264 題</span>
+            <button type="button" class="btn" id="topic-reset">重設</button>
+          </div>
+        </div>
+        <div class="chips" id="topic-month-chips">
+          <span class="chip-label">收錄月份</span>
+        </div>
+        <div class="chips" id="topic-quick-chips">
+          <span class="chip-label">快查熱詞</span>
+          <button type="button" class="chip quick" data-q="退稅">退稅</button>
+          <button type="button" class="chip quick" data-q="大阪">大阪</button>
+          <button type="button" class="chip quick" data-q="東京">東京</button>
+          <button type="button" class="chip quick" data-q="北海道">北海道</button>
+          <button type="button" class="chip quick" data-q="釜山">釜山</button>
+          <button type="button" class="chip quick" data-q="跨年">跨年</button>
+          <button type="button" class="chip quick" data-q="虎航">虎航</button>
+        </div>
+      </div>
+      <div class="timeline" id="topics-timeline"></div>
+      <div class="empty-box" id="topic-empty" style="display:none">歷史話題庫中找不到符合條件的題材，這可能是個全新切角！</div>
+    </div>
+
+    <!-- Tab 3: Watchlist Radar -->
+    <div class="tab-panel" role="tabpanel" id="panel-watchlist" aria-labelledby="tab-btn-watchlist">
+      <div class="wl-summary">
+        <div class="wl-stat overdue" data-wl-jump="overdue">
+          <div class="wl-stat-k">⚠️ 需優先補查（上週未更新）</div>
+          <div class="wl-stat-v">4 項</div>
+        </div>
+        <div class="wl-stat watching" data-wl-jump="watching">
+          <div class="wl-stat-k">📡 待追蹤（即將揭曉）</div>
+          <div class="wl-stat-v">7 項</div>
+        </div>
+        <div class="wl-stat resolved" data-wl-jump="resolved">
+          <div class="wl-stat-k">✅ 本期已結案</div>
+          <div class="wl-stat-v">3 項</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input type="search" class="search-input" id="wl-search" placeholder="搜尋追蹤主題、地區、檢查問題或備註…">
+            <button type="button" class="search-clear" id="wl-clear" aria-label="清除搜尋">✕</button>
+          </div>
+          <div class="toolbar-status">
+            <span>顯示 <b id="wl-vis-count">14</b> / 14 項</span>
+          </div>
+        </div>
+        <div class="chips" id="wl-status-chips">
+          <span class="chip-label">追蹤狀態</span>
+          <button type="button" class="chip active" data-status="all">全部 <span class="cnt">14</span></button>
+          <button type="button" class="chip" data-status="watching">📡 待追蹤 <span class="cnt">7</span></button>
+          <button type="button" class="chip ok" data-status="resolved">✅ 已結案 <span class="cnt">3</span></button>
+          <button type="button" class="chip warn" data-status="overdue">⚠️ 需優先補查 <span class="cnt">4</span></button>
+        </div>
+      </div>
+
+      <div class="wl-grid" id="wl-grid"></div>
+      <div class="empty-box" id="wl-empty" style="display:none">沒有符合篩選條件的追蹤項目。</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>@chictrip.tw 旅遊話題洞察</strong>・每週定期更新（另含專題與歷史日更歸檔，共 16 期）。</p>
+    <p>資料來源：PTT、YouTube、步步日本、MATCHA、Funliday、PR TIMES、Brave 搜尋與網路新聞。報告由 Claude 自動彙整，數據與日期以各報告內的原始來源為準。</p>
+  </footer>
 </main>
+
+<div class="toast" id="hub-toast" role="status" aria-live="polite"></div>
+
+<script id="hub-data" type="application/json">{"latest_date":"2026-11-23","reports":[{"date":"2026-11-23","date_label":"2026/11/23（一）","weekday":"一","filename":"travel_topics_2026-11-23.html","href":"reports/travel_topics_2026-11-23.html","title":"旅遊話題洞察 2026-11-23","description":"今天最重要的三題：12 月東京限定行事曆（皇居乾通 11/28 開放、teamLab 濱離宮 11/25 開展、台場跨年抽選 12/10 截止、光之樹 12/18 才亮）、日本退稅滿月的兩層手續費與 CVV 實拿比較，以及大阪特區民泊「停止受理」誤傳更正（新申請 5/29 已截止，稽查 46% 要改善）。","counts":{"total":69,"candidates":25,"hot":18,"trend":11,"cycle":15,"new_count":44,"up_count":14,"fact_count":10},"top_highlights":[{"id":"c-1","title":"12 月東京限定行事曆：乾通 11/28 開放、teamLab 11/25 開展、跨年抽選 12/10 截止、光之樹 12/18 才亮","tag_class":"new","tag_text":"NEW","due":"懶人包 11/24（二）–11/26（四）20:00–22:00；乾通避人潮 11/26–27"},{"id":"h-2","title":"日本退稅滿月：同一包 ¥20,000 藥妝，4 家退稅公司實拿多少＋不想給 CVV 怎麼辦","tag_class":"up","tag_text":"↑ 升溫","due":"11/26（四）–11/27（五）20:00–22:00；入帳 UGC 統計 12/4（五）"},{"id":"c-3","title":"大阪民泊「真的不能住了？」破解誤傳＋稽查 46% 違規","tag_class":"new","tag_text":"NEW","due":"11/24（二）–11/25（三）"}]},{"date":"2026-11-16","date_label":"2026/11/16（一）","weekday":"一","filename":"travel_topics_2026-11-16.html","href":"reports/travel_topics_2026-11-16.html","title":"旅遊話題洞察 2026-11-16","description":"今天最重要的三題：京成 Skyliner 遭入侵、網路訂位全面停止（11/21 改點前要發成田交通替代方案）、幻彩詠香江 11/18 最後一場，以及日本退稅新制上路兩週的紅燈與漏刷歸零實測。","counts":{"total":38,"candidates":12,"hot":10,"trend":8,"cycle":8,"new_count":24,"up_count":12,"fact_count":3},"top_highlights":[]},{"date":"2026-11-09","date_label":"2026/11/09（一）","weekday":"一","filename":"travel_topics_2026-11-09.html","href":"reports/travel_topics_2026-11-09.html","title":"旅遊話題洞察 2026-11-09","description":"今天最重要的三題：泰國曼谷機場自動通關擴到 33 國卻不含台灣、歐洲罷工週（西班牙 11/10–12、義大利 11/20–22）加航班炸彈威脅、年末新幹線 12/25–1/5 全車指定席與 EX 早特。","counts":{"total":36,"candidates":19,"hot":7,"trend":5,"cycle":5,"new_count":36,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-11-02","date_label":"2026/11/02（一）","weekday":"一","filename":"travel_topics_2026-11-02.html","href":"reports/travel_topics_2026-11-02.html","title":"旅遊話題洞察 2026-11-02","description":"今天最重要的三題：哈利波特影城東京 Candle Night 11/5 開賣搶票（加丸の内免費燈飾、彩繪新幹線）、日本免稅新制上路後的手續費與機場實測、華航台北—釧路包機 12/10 首航的 24 日期表。","counts":{"total":28,"candidates":10,"hot":8,"trend":6,"cycle":4,"new_count":20,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-27","date_label":"2026/10/27（二）","weekday":"二","filename":"travel_topics_2026-10-27.html","href":"reports/travel_topics_2026-10-27.html","title":"旅遊話題洞察 2026-10-27","description":"今天最重要的三題：日本 11/1 免稅新制的消耗品判斷與手續費、釜山煙火節 11/7 最後一週的補票與住宿真相、北陸螃蟹 11/6 解禁與越前蟹標示風波。","counts":{"total":46,"candidates":28,"hot":7,"trend":4,"cycle":7,"new_count":32,"up_count":0,"fact_count":1},"top_highlights":[]},{"date":"2026-10-21","date_label":"2026/10/21（三）","weekday":"三","filename":"travel_topics_2026-10-21.html","href":"reports/travel_topics_2026-10-21.html","title":"旅遊話題洞察 2026-10-21","description":"今天最重要的三題：薔琵颱風與光復節連假 10/24–26 的出發決策、日本 11/1 免稅新制的特殊情境與手續費、日本紅葉偏晚的分區決策表。","counts":{"total":30,"candidates":9,"hot":7,"trend":7,"cycle":7,"new_count":22,"up_count":0,"fact_count":10},"top_highlights":[]},{"date":"2026-10-20","date_label":"2026/10/20（二）","weekday":"二","filename":"travel_topics_2026-10-20.html","href":"reports/travel_topics_2026-10-20.html","title":"旅遊話題洞察 2026-10-20","description":"今天最重要的三題：薔琵颱風×光復節連假 10/24–26 的出發前決策、白川鄉 2027 冬季點燈 10/26 開搶的搶位時間表、日本 11/1 免稅新制的情境與手續費。","counts":{"total":40,"candidates":20,"hot":7,"trend":5,"cycle":8,"new_count":22,"up_count":0,"fact_count":1},"top_highlights":[]},{"date":"2026-10-19","date_label":"2026/10/19（一）","weekday":"一","filename":"travel_topics_2026-10-19.html","href":"reports/travel_topics_2026-10-19.html","title":"旅遊話題洞察 2026-10-19","description":"今天最重要的三題：強颱薔琵逼近光復節連假 10/24–26 的備案、日本 11/1 免稅新制的手續費與機場別差異化切角、日本熊出沒今年 vs 去年月別對照。","counts":{"total":29,"candidates":21,"hot":3,"trend":3,"cycle":2,"new_count":19,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-18","date_label":"2026/10/18（日）","weekday":"日","filename":"travel_topics_2026-10-18.html","href":"reports/travel_topics_2026-10-18.html","title":"旅遊話題洞察 2026-10-18","description":"今天最重要的三題：日本 11/1 退稅新制的購買日切點與手續費、ちいかわ×ANA 周邊 10/23 開賣與冬季旅行動線、光復節連假 10/24–26 補助不適用的替代玩法。","counts":{"total":37,"candidates":20,"hot":6,"trend":6,"cycle":5,"new_count":16,"up_count":0,"fact_count":1},"top_highlights":[]},{"date":"2026-10-17","date_label":"2026/10/17（六）","weekday":"六","filename":"travel_topics_2026-10-17.html","href":"reports/travel_topics_2026-10-17.html","title":"旅遊話題洞察 2026-10-17","description":"今天最重要的三題：吉伊卡哇 ANA 彩繪機 10/19 首航與冬季行事曆、日本 11/1 退稅新制的手續費與辟謠版、光復節連假與平日住宿補助怎麼用。","counts":{"total":34,"candidates":18,"hot":6,"trend":6,"cycle":4,"new_count":24,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-16","date_label":"2026/10/16（五）","weekday":"五","filename":"travel_topics_2026-10-16.html","href":"reports/travel_topics_2026-10-16.html","title":"旅遊話題洞察 2026-10-16","description":"今天最重要的三題：日本稅費時間軸與 11/1 退稅新制、ANA 吉伊卡哇彩繪機 10/19 就航、光復節連假與國旅補助（含谷關 1039 查證）。","counts":{"total":37,"candidates":18,"hot":8,"trend":7,"cycle":4,"new_count":22,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-15","date_label":"2026/10/15（四）","weekday":"四","filename":"travel_topics_2026-10-15.html","href":"reports/travel_topics_2026-10-15.html","title":"旅遊話題洞察 2026-10-15","description":"今天最重要的三題：日本 11/1 免稅新制（先課稅、離境後退稅）、光復節前韓國古宮「漲價沒確定」更正、日本雙重票價其實是市民／非市民且京都尚未實施。","counts":{"total":39,"candidates":18,"hot":9,"trend":6,"cycle":6,"new_count":24,"up_count":0,"fact_count":1},"top_highlights":[]},{"date":"2026-10-14","date_label":"2026/10/14（三）","weekday":"三","filename":"travel_topics_2026-10-14.html","href":"reports/travel_topics_2026-10-14.html","title":"旅遊話題洞察 2026-10-14","description":"今天最重要三題：ちいかわ聖誕市集 10/15 先行抽選的搶票攻略、日本 11/1 離境退稅新制的防坑與糾錯、泰國水患後行前判斷與費用「已生效 vs 草案」。","counts":{"total":43,"candidates":14,"hot":14,"trend":7,"cycle":8,"new_count":22,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-13","date_label":"2026/10/13（二）","weekday":"二","filename":"travel_topics_2026-10-13.html","href":"reports/travel_topics_2026-10-13.html","title":"旅遊話題洞察 2026-10-13","description":"今天最重要三題：日本免稅新制 11/1 上路前的手續費試算與買貨時機、光復節連假補助不能用（10/27–29 才能用）、USJ 與東京迪士尼冬季檔期預熱。","counts":{"total":48,"candidates":27,"hot":7,"trend":5,"cycle":9,"new_count":37,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-12","date_label":"2026/10/12（一）","weekday":"一","filename":"travel_topics_2026-10-12.html","href":"reports/travel_topics_2026-10-12.html","title":"旅遊話題洞察 2026-10-12","description":"今天最重要三題：日本免稅新制 11/1 上路前的手續費之爭、光復節連假期間住宿補助不能用、華納片廠東京冬季晚餐票 10/14 開搶。","counts":{"total":39,"candidates":19,"hot":7,"trend":6,"cycle":7,"new_count":11,"up_count":0,"fact_count":0},"top_highlights":[]},{"date":"2026-10-11","date_label":"2026/10/11（日）","weekday":"日","filename":"travel_topics_2026-10-11.html","href":"reports/travel_topics_2026-10-11.html","title":"旅遊話題洞察 2026-10-11","description":"日本免稅 11/1 改先付後退、京都雙重票價、紅葉偏晚與光復節連假最後衝刺。","counts":{"total":37,"candidates":10,"hot":9,"trend":9,"cycle":9,"new_count":0,"up_count":0,"fact_count":0},"top_highlights":[]}],"topics":[{"title":"日本免稅新制 11/1 上路：「先付後退」","description":"11/1 起結帳先付含稅價、出境後退稅；手續費、購買日切點、機場動線與首日實測。","date":"2026-10-11"},{"title":"京都雙重票價：非市民巴士、二條城加價","description":"京都對非市民差別定價為 2027 年度計畫、尚未實施，現在去不受影響。","date":"2026-10-11"},{"title":"日圓匯率與換匯時機","description":"日圓在 0.204–0.209 附近波動，1 萬日圓約 2,050 台幣的換匯時機。","date":"2026-10-11"},{"title":"吉伊卡哇聖誕市集（千葉）＋東京吉伊卡哇樂園","description":"幕張首辦吉伊卡哇聖誕市集 11/24–12/25，先行抽選報名與樂園預購。","date":"2026-10-11"},{"title":"大阪 LUCUA SOUTH：全國首間 ちいかわパークストア","description":"11/24 開幕、11/18 起會員抽選，搭配梅田燈飾與聖誕市集一日遊。","date":"2026-10-11"},{"title":"東京車站一番街「黃色小雞銭湯」","description":"10/30–11/12 期間限定，前兩天需抽選，快訊式整理日期與抽選。","date":"2026-10-11"},{"title":"角色店巡禮：小樽三店與池袋","description":"小樽吉伊卡哇、Kitty、史努比限定店與池袋角色店巡禮。","date":"2026-10-11"},{"title":"秋冬限定聯名：星巴克、甜甜圈、麥當勞","description":"日本秋冬幾乎每週有聯名，星巴克聖誕、Mister Donut×寶可夢等。","date":"2026-10-11"},{"title":"USJ 冬季：25 週年 Holiday Wonders、美食節、美少女戰士","description":"USJ 25 週年冬季活動、史上最大美食節、美少女戰士 4-D 與柯南世界。","date":"2026-10-11"},{"title":"東京迪士尼聖誕＋海洋 25 週年","description":"11/11–12/25 聖誕活動與新遊行、達菲冬季商品，今年 12/31 不辦跨年。","date":"2026-10-11"},{"title":"萬聖節：USJ、迪士尼、澀谷、香港","description":"USJ、迪士尼、澀谷、香港與澳門萬聖節活動與最後出發窗口。","date":"2026-10-11"},{"title":"日本紅葉偏晚：見頃日期表","description":"今年平地紅葉延後，各家預報口徑差異與分區見頃日期決策表。","date":"2026-10-11"},{"title":"京都夜間紅葉點燈：平安神宮「月華」等","description":"平安神宮首辦 WONDER NIGHT JINGU 月華、渉成園等京都夜楓新活動。","date":"2026-10-11"},{"title":"日本聖誕燈飾與聖誕市集點燈日曆","description":"東京、關西、福岡燈飾與聖誕市集 10/23 起陸續點燈的日曆。","date":"2026-10-11"},{"title":"東京聖誕市集 2026：新豊洲＋芝公園","description":"新豊洲 11/20 起、芝公園 12/4 起，兩會場馬克杯集杯攻略。","date":"2026-10-11"},{"title":"秋季掃帚草花海","description":"常陸海濱公園、讚岐滿濃公園掃帚草 10 月中下旬轉紅。","date":"2026-10-11"},{"title":"北海道冬季預熱：雪胎、雪地自駕、雪燈之路","description":"北海道初雪、雪地自駕新手問題、小樽雪燈之路與冬季花火。","date":"2026-10-11"},{"title":"跨年行程提早規劃：北海道、函館、長崎","description":"日本跨年當天能做什麼，函館、長崎、北海道跨年提早規劃。","date":"2026-10-11"},{"title":"熊出沒警示：東北、北海道、京都嵐山","description":"賞楓登山怎麼避熊、熊噴霧不能帶上飛機，今年與去年對照。","date":"2026-10-11"},{"title":"新年參拜與神社御朱印","description":"初詣攻略與神社、御朱印、御守，去年 11 月初集中發稿。","date":"2026-10-11"},{"title":"北海道秋冬：定山溪賞楓、螃蟹、平日 PASS","description":"定山溪賞楓、螃蟹吃到飽與 JR 北海道平日 PASS 10/26–11/20。","date":"2026-10-11"},{"title":"福岡週末快閃＋星野 BEB5 門司港","description":"福岡增班，3 天 2 夜快閃、不自駕九州與平價星野 BEB5 門司港。","date":"2026-10-11"},{"title":"名古屋：亞運效應＋榮商圈購物與中部自駕","description":"亞運帶動名古屋曝光，榮商圈購物與香嵐溪等中部自駕常態需求。","date":"2026-10-11"},{"title":"九州冬季：復興應援割、Harmonyland 聖誕、熊本通","description":"九州復興應援割、鹿兒島新幹線補助、Harmonyland 首辦聖誕市集。","date":"2026-10-11"},{"title":"沖繩：短天數快閃、iias 豐崎、JUNGLIA","description":"沖繩快閃、iias 豐崎自駕購物、JUNGLIA 評價與高雄＝那霸新航線。","date":"2026-10-11"},{"title":"西武 1 日券：川越小江戶＋角川武藏野","description":"避開東京人潮的近郊一日券，川越小江戶與角川武藏野博物館。","date":"2026-10-11"},{"title":"日本購物：優惠券、必買清單、超市、Costco","description":"優惠券、藥妝必買、LOPIA 超市、Costco 與 Threads 口碑清單。","date":"2026-10-11"},{"title":"日本 eSIM 避雷：povo、myjapan+","description":"povo、myjapan+ 等 eSIM 卡關與踩雷，秋冬日本上網方案比較。","date":"2026-10-11"},{"title":"釜山：台灣人最愛的韓國城市、天空膠囊列車","description":"釜山觀看壓過首爾，天空膠囊列車搶票、退改與替代方案。","date":"2026-10-11"},{"title":"韓國楓葉與銀杏時間表","description":"雪嶽山、北漢山見頃日期、首爾銀杏路線與首爾燈節。","date":"2026-10-11"},{"title":"首爾購物路線：明洞回春、大創、Olive Young","description":"明洞變好逛、韓國人改逛大創的新敘事，2026 首爾購物地圖。","date":"2026-10-11"},{"title":"曼谷水災後：現在還能去嗎","description":"曼谷 9 月底水災後景點與機場現況，水患資訊斷層。","date":"2026-10-11"},{"title":"泰國水燈節與清邁天燈節","description":"水燈節 11/24 或 11/25 日期衝突、清邁 Yi Peng 天燈購票時程。","date":"2026-10-11"},{"title":"越南峴港、會安自由行","description":"峴港會安花費、換匯、避坑與帶爸媽行程。","date":"2026-10-11"},{"title":"光復節連假「請 4 休 9」","description":"10/24–26 連假請 4 休 9，車票訂不到與最後一刻出國。","date":"2026-10-11"},{"title":"台灣虎航 27 夏季班表與促銷","description":"虎航 2027 夏季班表、週年促銷、冷門航點與實付試算。","date":"2026-10-11"},{"title":"ITF 台灣國際旅展 11/6–9＋線上旅展","description":"南港 ITF 旅展與線上旅展航空買一送一，去年人次與優惠對照。","date":"2026-10-11"},{"title":"雙 11、感恩節、黑五機票促銷","description":"雙 11、感恩節、黑色星期五旅遊促銷節奏與去年 OTA 對照。","date":"2026-10-11"},{"title":"三麗鷗東京冬季：大耳狗樂園、SNOW DOME、Puroland","description":"東京巨蛋城大耳狗樂園 11/20、TOKYO SNOW DOME CITY、Puroland 聖誕。","date":"2026-10-12"},{"title":"鐵道聯名：ONE PIECE×山陽新幹線、500 系、Dr.Yellow","description":"山陽新幹線聯名、500 系與 Dr.Yellow 最終年快閃、京急主題房。","date":"2026-10-12"},{"title":"哈利波特影城東京「魔法冬季」","description":"華納兄弟影城 11/13 起冬季活動，禁忌森林雪景與霍格華茲晚餐搶票。","date":"2026-10-12"},{"title":"妙義神社貓咪御守＋六義園半日路線","description":"東京妙義神社貓咪御守搭六義園紅葉的半日路線。","date":"2026-10-12"},{"title":"神戶冬季：布引聖誕市集、イルミナージュ、人工雲海","description":"神戶イルミナージュ、布引ハーブ園聖誕市集、Nesta 人工雲海三選一。","date":"2026-10-12"},{"title":"跟團 vs 自由行實際花費拆解","description":"以釜山等地為例，跟團與自由行的真實花費與適合族群。","date":"2026-10-12"},{"title":"颱風與旅平險、不便險","description":"颱風取消班機時的不便險理賠與最常被拒賠的坑。","date":"2026-10-12"},{"title":"釜山跟團真實成本","description":"釜山跟團 NT$13,900 等價位的真實花費對帳與親子長輩決策。","date":"2026-10-12"},{"title":"釜山煙火節 11/7","description":"第 21 屆釜山煙火節付費席 vs 免費觀賞點與住宿避雷。","date":"2026-10-12"},{"title":"K-ETA 台灣免除 12/31 到期與電子入境卡","description":"K-ETA 台灣豁免到 12/31，2027 是否延長未公告，e-Arrival Card。","date":"2026-10-12"},{"title":"訪韓客訴 1,753 件","description":"韓國 1–7 月觀光投訴 1,753 件超過去年全年，外國人占 84.3%。","date":"2026-10-12"},{"title":"Korea Sale Festa","description":"韓國購物節往年 11 月舉辦，2026 日程官方查不到。","date":"2026-10-12"},{"title":"泰國免簽 30 天與 TDAC","description":"泰國免簽縮為 30 天已生效，TDAC 入境卡與出發前檢查。","date":"2026-10-12"},{"title":"港澳：澳門 ENHYPEN 週末＋香港廣東話禮儀","description":"澳門 ENHYPEN 演唱會週末與香港廣東話禮儀懶人包。","date":"2026-10-12"},{"title":"歐洲罷工日曆：法國、義大利","description":"法國空勤罷工、義大利 10/30 總罷工，出發前決策樹。","date":"2026-10-12"},{"title":"歐洲 EES 排隊實測","description":"EES 上路滿一年，網友實測排隊時間與淡季狀況。","date":"2026-10-12"},{"title":"ETIAS 澄清：官方未公告日期","description":"ETIAS 尚無官方啟用日期，小心代辦網站詐騙。","date":"2026-10-12"},{"title":"國旅平日住宿補助怎麼用","description":"平日住宿獎助 9/1–11/30，連假不適用，怎麼拿滿。","date":"2026-10-12"},{"title":"谷關 1039 一泊三食拆解","description":"谷關 1,039 元一泊三食到底訂不訂得到，不是國旅變便宜。","date":"2026-10-12"},{"title":"台灣不開車近郊路線與芒草","description":"台灣不開車近郊路線與芒草、楓紅花況。","date":"2026-10-12"},{"title":"2027 春節 7 天連假機票","description":"2027 春節 2/4–2/10 連假，機票何時買。","date":"2026-10-12"},{"title":"新航線與航廈變動","description":"華航改 T2、長榮德里、星宇台中＝名古屋、捷星高雄＝那霸、大韓復航。","date":"2026-10-12"},{"title":"燃油附加費上調：日韓機票實付變貴","description":"燃油附加費再上調，日韓機票實付金額試算。","date":"2026-10-13"},{"title":"嵐山月燈路 vs 嵐山紅葉時間軸","description":"嵐山燈光活動與紅葉見頃分兩段，教讀者怎麼排日期。","date":"2026-10-13"},{"title":"日本賞楓「現在去」：日光、東北","description":"紅葉偏晚下仍可提早去的日光、東北路線，搭配熊出沒提醒。","date":"2026-10-13"},{"title":"日本秋冬節點：時代祭、酉之市、七五三、三連休","description":"時代祭 10/22、酉之市 11/7・11/19、七五三、11/21–23 連休避人潮。","date":"2026-10-13"},{"title":"北海道 Seicomart 必買清單","description":"北海道便利商店 Seicomart 必買商品清單。","date":"2026-10-13"},{"title":"熊本阿蘇小城自駕","description":"熊本阿蘇小城自駕路線，不走便利商店切角。","date":"2026-10-13"},{"title":"基隆－石垣渡輪停航後怎麼去石垣","description":"基隆－石垣島渡輪無限期停航，替代交通方式整理。","date":"2026-10-13"},{"title":"TOKYO ATLAS 草間彌生東京灣藝術展","description":"草間彌生參與的東京灣國際美術展 TOKYO ATLAS。","date":"2026-10-13"},{"title":"日本新設施與快閃：壽司巴士、奈良ホテル等","description":"壽司巴士、奈良ホテル、軽井沢溜冰、迪士尼郵輪、淡路島溫泉等單點。","date":"2026-10-13"},{"title":"K-Tour Pass 釜山試辦＋KTO Go Local","description":"韓國觀光公社 K-Tour Pass 釜山試辦與 Go Local，繁中實測空窗。","date":"2026-10-13"},{"title":"泰國入境費、離境稅與 2 萬銖現金澄清","description":"入境費 300／450 銖仍在提案，離境稅與 2 萬泰銖現金規定澄清。","date":"2026-10-13"},{"title":"越南入境：e-Visa、電子入境卡","description":"越南無一般免簽，e-Visa、電子入境卡照填免費。","date":"2026-10-13"},{"title":"香港美酒佳餚巡禮＋澳門格蘭披治","description":"香港美酒佳餚巡禮與澳門格蘭披治大賽車檔期。","date":"2026-10-13"},{"title":"歐洲景點票價與旅遊稅","description":"羅浮宮 €32、威尼斯進城費、巴塞隆納等旅遊稅與非歐盟加價。","date":"2026-10-13"},{"title":"歐洲聖誕市集開幕日與北歐極光","description":"歐洲聖誕市集 2026 開幕日與北歐極光，台灣供給稀少。","date":"2026-10-13"},{"title":"台中國際花毯節（三麗鷗）","description":"台中花毯節 15 週年三麗鷗主題 10/31–11/22。","date":"2026-10-13"},{"title":"年末連假：12/25–27 與元旦","description":"12/25–27 行憲紀念日連假、元旦與雙鐵訂票。","date":"2026-10-13"},{"title":"台灣赴日人數與日本旅遊市場數據","description":"訪日人次、台灣客數與新航線宣傳窗口，日本旅遊大盤背景數據。","date":"2026-10-14"},{"title":"淺草寺光雕 ASAKUSA CULTURE & LIGHTS","description":"淺草寺 10/30–11/3 免費光雕，只有五天，避人潮攻略。","date":"2026-10-14"},{"title":"提早開滑與冬季新設施：界 蔵王、樹冰","description":"10 月就能玩雪溜冰，界 蔵王 10/15 開業、蔵王樹冰點燈接駁。","date":"2026-10-14"},{"title":"熊本震後現況＋交通半價","description":"熊本震後旅遊現況與 10/29 起交通半價，外國旅客適用待確認。","date":"2026-10-14"},{"title":"首里城正殿 11/23 重新公開","description":"首里城正殿 11/23 對外公開，預告期提早訂機酒。","date":"2026-10-14"},{"title":"各國入境數字：韓國、越南、港澳上升","description":"韓國、越南、香港、澳門入境人數上升，泰國整體下滑。","date":"2026-10-14"},{"title":"台灣客赴韓創高、成釜山最大客源","description":"台灣客赴韓成長高於赴日，成為釜山最大海外客源。","date":"2026-10-14"},{"title":"越南中部雨季與水災","description":"峴港、順化 10–11 月雨季與水災風險，改走南部路線。","date":"2026-10-14"},{"title":"幻彩詠香江更正與香港光影巡禮","description":"幻彩詠香江被取代的更正與新燈光秀、光影巡禮。","date":"2026-10-14"},{"title":"港澳黃金週與國慶客流","description":"澳門國慶客流創高、口岸疏運與人潮提醒。","date":"2026-10-14"},{"title":"出境成本合集：機場服務費＋日本出國稅","description":"台灣機場服務費 NT$750 與日本出國稅 3,000 日圓，出國固定成本一次看。","date":"2026-10-15"},{"title":"日本二三線城市 CP 值：鳥取等","description":"被低估、CP 值高的日本冷門城市框架，鳥取、北九州等。","date":"2026-10-15"},{"title":"韓國古宮票價與韓服免費","description":"古宮漲價尚未確定，現行票價、合票 6,000 韓圜與韓服免費。","date":"2026-10-15"},{"title":"ANA ちいかわジェット與吉伊卡哇聯名商品","description":"ANA 吉伊卡哇彩繪機 10/19 就航，10/23 聯名商品開賣與羽田等購買點。","date":"2026-10-16"},{"title":"富士急「San-X Paradise Secret Party！」","description":"富士急 11/14 開幕 San-X 室內步行式設施，拉拉熊、角落小夥伴。","date":"2026-10-16"},{"title":"嚕嚕米季：谷公園雪地聖誕＋神戶港塔巡禮","description":"埼玉飯能嚕嚕米谷公園聖誕活動與神戶港塔嚕嚕米 22 站巡禮。","date":"2026-10-16"},{"title":"Harry Potter × JR 九州「Magical Journey」列車","description":"11/14 首發的哈利波特彩繪列車，搭乘方式、集章與門司港順遊。","date":"2026-10-16"},{"title":"日本夜間臥鋪新幹線","description":"日本規劃中的夜間臥鋪新幹線話題。","date":"2026-10-16"},{"title":"東京展覽與 IP 展：提姆波頓、EVA、JOJO","description":"提姆波頓展、EVA 30 週年展、JOJO 大阪展等展覽。","date":"2026-10-16"},{"title":"新住宿：草津 ruhe K、Rakuten STAY ニセコ、石垣","description":"草津 ruhe K、二世谷樂天 STAY、石垣 Maesato 擴建等新住宿。","date":"2026-10-16"},{"title":"小頻道爆量形式：Reaction、後悔城市、怎麼穿","description":"外國人看日本 Reaction、歐洲後悔城市、穿搭等小頻道爆量格式。","date":"2026-10-16"},{"title":"韓國修能日 11/19 交通管制","description":"修能日機場與交通管制提醒。","date":"2026-10-16"},{"title":"韓國冬季：滑雪與聖誕","description":"韓國滑雪場與聖誕活動，冬季 vlog 與去年日期參考。","date":"2026-10-16"},{"title":"曼谷九皇齋節","description":"曼谷九皇齋節活動與飲食。","date":"2026-10-16"},{"title":"香港 11 月美食月與金魚腦香港片","description":"香港美食月、港式美食與金魚腦香港片小頻道爆量。","date":"2026-10-16"},{"title":"星宇直飛布拉格 × 歐洲聖誕市集","description":"星宇直飛布拉格搭配歐洲聖誕市集與 EES 通關預算。","date":"2026-10-16"},{"title":"台鐵日暉池上慢旅、台中 D-ONE","description":"台鐵×日暉池上慢旅、台中 D-ONE 與鐵路停駛常態。","date":"2026-10-16"},{"title":"京都國立博物館《源氏物語》特展","description":"睽違 50 年的源氏物語特展，《定家本》全套只展 11/3–15。","date":"2026-10-17"},{"title":"PTT 日本板實務：租車自駕、關西行程請益","description":"PTT 高推文的實務題：日本租車自駕、關西行程、動漫聯名行程。","date":"2026-10-17"},{"title":"韓國漲價清單與預算","description":"巴士 +9%、愛寶漲、KTX 降 10%，首爾一天花多少的預算題。","date":"2026-10-17"},{"title":"泰國 Q4 演唱會：BTS 曼谷","description":"BTS 12/3、5、6 曼谷演唱會等第四季演唱會行程。","date":"2026-10-17"},{"title":"富國島免簽直飛","description":"富國島免簽與直飛航線，台灣護照適用待確認。","date":"2026-10-17"},{"title":"The Weeknd 啟德演唱會","description":"The Weeknd 10/24、25、30、31 啟德演唱會港澳半自由行。","date":"2026-10-17"},{"title":"花蓮溫泉季、日月潭花火","description":"花蓮太平洋溫泉季與日月潭 11/14 最後一場花火。","date":"2026-10-17"},{"title":"日本 2027 交通與門票漲價時間軸","description":"京都市巴士、二條城市民優先價、東海道・山陽新幹線指定席漲價整理。","date":"2026-10-18"},{"title":"首爾 K-Culture Station","description":"首爾廣場地下 K-文化站已開幕，換展追檔。","date":"2026-10-18"},{"title":"台灣地方加碼券與 11 月花季","description":"各縣市旅遊加碼券、11 月花季與長輩不開車國旅缺口。","date":"2026-10-18"},{"title":"日本人來台演唱會：米津玄師、Mr.Children","description":"米津玄師、Mr.Children 12 月台灣演唱會的反向話題。","date":"2026-10-18"},{"title":"日本「變貴」情緒與轉往東南亞／韓國","description":"日本漲價情緒升高，部分旅客轉向東南亞與韓國，作背景題。","date":"2026-10-19"},{"title":"強颱薔琵 × 光復節連假","description":"薔琵颱風碰上 10/24–26 連假的出發決策樹與疏運資訊。","date":"2026-10-19"},{"title":"新北老街慢散步","description":"颱風後的新北老街散步與室內備案。","date":"2026-10-19"},{"title":"紅葉分支：弘前城夜楓、香嵐溪、立山黑部","description":"弘前城夜楓 10/30、名古屋出發香嵐溪自駕、立山黑部紅葉。","date":"2026-10-20"},{"title":"神戶紅葉＋燈飾接力","description":"六甲山 10/31 → 布引 11/7 → 京都 11 月下旬的紅葉燈飾接力路線。","date":"2026-10-20"},{"title":"札幌雪祭 2027 × 春節連假重疊","description":"札幌雪祭與 2027 春節完全重疊，訂房時程與錯開價差。","date":"2026-10-20"},{"title":"白川鄉合掌村 2027 冬季點燈搶位","description":"白川鄉點燈預約有 10/26、10/31、11/2、12/1 四個時間點。","date":"2026-10-20"},{"title":"東京車站新體驗：WONDER 起司蛋糕、GRANSTA","description":"東京車站 WONDER 起司蛋糕 10/28、GRANSTA 新店等短內容。","date":"2026-10-20"},{"title":"外國人看台灣與長輩免開車國旅","description":"外國人看台灣視角與長輩不開車國旅的留言需求。","date":"2026-10-20"},{"title":"帶爸媽自由行與「在地人說真話」","description":"帶爸媽自由行、居日台灣人說真話等跨區內容框架。","date":"2026-10-20"},{"title":"韓國在地人區域：惠化站、聖水洞","description":"惠化站、聖水洞等在地人生活區域與釜山郵輪切角。","date":"2026-10-20"},{"title":"香港跨年維港煙火","description":"維港跨年煙火是否回歸，事件觸發型題目。","date":"2026-10-20"},{"title":"港澳新資訊切角：滙映山頂、交通","description":"港澳是紅海，用滙映山頂、港澳交通等新資訊切入。","date":"2026-10-20"},{"title":"sanrio house 名古屋咖啡區與角落小夥伴預約","description":"名古屋 PARCO sanrio house 10/29 開幕首設咖啡區，預約攻略。","date":"2026-10-21"},{"title":"北陸螃蟹 11/6 解禁：「買到真的越前蟹」標示風波與 IC 標籤","description":"福井越前蟹與石川加能蟹同在 11/6（週五）解禁。今年的新聞點是越前蟹標示風波與福井縣 10/…","date":"2026-10-27"},{"title":"台南—河內越捷直飛：全包成本與 07:50 早班回程求生","description":"10/25 首航，230 席滿載，台南第 3 條國際線、越捷台越共 12 條。班表兩源互相矛盾…","date":"2026-10-27"},{"title":"富士急三連發：FUJIYAMA「蒼龍」11/21、サ電桑拿電車 12 月中旬、ラーメンまつり 11/13–15","description":"FUJIYAMA 開業 30 週年新車廂「蒼龍」11/21 起運行（全長 2,045 m、最高…","date":"2026-10-27"},{"title":"岡山縣北部巴士一日遊：台灣籍旅客半價","description":"MATCHA 10/26 Locally 贊助文：KKday、Klook 5 條巴士一日遊，台…","date":"2026-10-27"},{"title":"福岡空港 TABISIA：台灣 5 家店日本初上陸","description":"名稱 10/27 公布，2027 夏頃開幕；4 樓 ASIYONG 亞洲美食街 44 店，日本…","date":"2026-10-27"},{"title":"日田イルミナージュ（九州初）與さがみ湖イルミリオン","description":"日田イルミナージュ 10/31–2027/1/31（93 天，17:00–21:30），大人…","date":"2026-10-27"},{"title":"京都站旁新飯店：Courtyard by Marriott 京都駅 11/16、雅叙園東京 LXR 12/3","description":"JR 東海ホテルズ旗下 Courtyard by Marriott 京都駅 11/16 開業（…","date":"2026-10-27"},{"title":"澳門新濠天地 REM 幻宇：149 間客房新酒店","description":"10/20 開幕，149 間客房、7 房型，30 樓頂級套房邀請制。官網已上線；官方稱房價需電…","date":"2026-10-27"},{"title":"泰國託運行李可在旅客不在場時開箱（10/16 生效）","description":"泰國民航局（CAAT）新規 2/24 發布、10/16 生效：X 光顯示可疑時，旅客不在場也可…","date":"2026-10-27"},{"title":"松阪牛肉節 11/29 與松阪一日遊","description":"牛肉節 2026/11/29（日），第 75 屆，Bell Farm，雨天決行；免費壽喜燒試吃…","date":"2026-10-27"},{"title":"GREEN×EXPO 2027 橫濱：開幕前的預約窗口","description":"2027/3/19–9/26（192 天），橫濱旧上瀬谷通信施設。","date":"2026-10-27"},{"title":"2027 台灣燈會（苗栗）× 春節 7 天連假","description":"暫定 2/20–3/7，苗栗後龍、高鐵苗栗站周邊約 30 公頃，主題「山海之間．慢城光苗」；春…","date":"2026-10-27"},{"title":"首爾光化門聖誕市集與首爾燈節 12/11 開始","description":"光化門 12/11–2027/1/3；首爾燈節 12/11–2027/1/31（清溪川）。Tr…","date":"2026-10-27"},{"title":"日劇《VIVANT》24 個取景地聖地巡禮","description":"MATCHA 10/21 編輯部文章（非 Locally）。","date":"2026-10-27"},{"title":"華航首次飛越俄羅斯領空：飛歐洲冬季省約 40 分至 1 小時","description":"華航 CI75（桃園—羅馬）10/25 首次飛越俄羅斯領空，為國籍航空 4 年來首次；冬季單程…","date":"2026-10-27"},{"title":"艋舺公園重新開園：商圈券額度待確認","description":"10/17 重新開園，台北市府花逾 2 億元改造；透光安全玻璃頂、鏡面水景映龍山寺（夜間定時水…","date":"2026-10-27"},{"title":"日本食品消費稅降到 1%（2027/4/1 起兩年）：對旅客適用嗎","description":"國稅庁頁面寫 2027 年 4 月 1 日起 2 年飲食料品消費稅率降為 1%，大綱 2026…","date":"2026-10-27"},{"title":"2027 預備型內容：鈴鹿 F1 交通、2027 泰國祝日、FINAL FANTASY 40 週年展","description":"Funliday 10/21「2027 F1 日本大獎賽鈴鹿交通」、10/15「2027 泰國…","date":"2026-10-27"},{"title":"曼谷商場與美食探店：台灣頻道供給少","description":"泰國小阮（17.7 萬訂閱）3 支影片日均 1.3–5.1 萬（CentralWorld 2.…","date":"2026-10-27"},{"title":"珠海過關住澳門：平價住宿比價","description":"豬tube爬（1.36 萬訂閱）「住珠海過關去澳門」9 天 3.1 萬觀看，觀看／訂閱 2.3…","date":"2026-10-27"},{"title":"歐洲冷門簽證國：塞爾維亞、北馬其頓","description":"旅遊真台灣 10/24 塞爾維亞影片 3.5 天 1.1 萬觀看、日均 3,496，首日表現不…","date":"2026-10-27"},{"title":"東京地鐵 72 小時券轉讓潮：原因待確認","description":"PTT Japan_Travel 9/30、10/12、10/26 多篇讓售／贈送，部分標明…","date":"2026-10-27"},{"title":"香港快運 13 週年：單程 NT$53 起，售票到 10/30","description":"台北／台中／高雄單程 NT$53 起、NT$453 起含 20kg；36 航點；旅行期間 20…","date":"2026-10-27"},{"title":"韓國交通風險：京畿道公車 10/30 總罷工與首爾地鐵表決","description":"工會 10/23 表決 97.7% 贊成；29 家公司、854 條路線、4,130 輛，其中廣…","date":"2026-10-27"},{"title":"角色聯名：史努比全家、企鵝最後聯名、吉伊卡哇聖誕熊","description":"MATCHA news 10/27 史努比日本全家、10/19 紀之國屋×Suica 企鵝最後…","date":"2026-10-27"},{"title":"民宿「備品加購」爭議：去年同週重演","description":"udn 10/26：連假住民宿，業者不供拋棄式備品與大浴巾；10/26 單日 4 家台媒同源（…","date":"2026-10-27"},{"title":"曼谷寶可夢中心 12/1 開幕：台灣人朝聖攻略","description":"泰國首間寶可夢中心 12/1 在 CentralWorld 開幕，台灣缺旅客實戰型朝聖攻略","date":"2026-11-02"},{"title":"華航台北—釧路包機（12/10–3/12）：24 個日期一張表","description":"華航台北—釧路包機 12/10 起 24 個運航日，台灣繁中新聞 0 筆，團費 4.68 萬起","date":"2026-11-02"},{"title":"神戶ルミナリエ 2027 × 台灣春節：2/4–2/7 四天怎麼選","description":"神戶ルミナリエ第32回 2027/1/29–2/7 改有料時段制，最後4天撞台灣春節","date":"2026-11-02"},{"title":"2027 台灣連假請假地圖：春節請 2 休 11、年底請 4 休 10","description":"人事總處2027行事曆：9個三天以上連假，春節請2休11、年底請4休10","date":"2026-11-02"},{"title":"ジブリパーク冬季：魔女の谷燈飾與每月 10 日購票日曆","description":"ジブリパーク魔女の谷冬季燈飾至2月上旬，每月10日開賣兩個月後的票","date":"2026-11-02"},{"title":"大阪うめきた 11/20 擴大開園＋梅田スカイビル聖誕市集","description":"うめきた11/20擴大開園加兩場無人機秀，梅田スカイビル聖誕市集免費","date":"2026-11-02"},{"title":"清州機場＋「韓國中部觀光年」：不去首爾的韓國冬天","description":"桃園直飛清州（Aero K、Eastar），金門包機180席完售，韓國中部觀光年","date":"2026-11-02"},{"title":"日本 IP 大展：惡靈古堡 30 週年、森萬里子個展、FF40（2027）","description":"MATCHA 10月底報導：惡靈古堡30週年、森萬里子個展、FF40週年展(2027)","date":"2026-11-02"},{"title":"新北歡樂耶誕城 11/13–12/27：怎麼逛不排隊","description":"新北歡樂耶誕城11/13–12/27，熱氣球主燈、卡娜赫拉合作，德國市集12/4–6","date":"2026-11-02"},{"title":"日本配眼鏡 Zoff × 退稅：優惠券型內容的新樣板","description":"步步日本 Zoff 配眼鏡文近7天3,006次居全站第2，優惠券類占前25名17.7%","date":"2026-11-02"},{"title":"日本旅館抵制 Agoda：訂房平台怎麼選（待查證）","description":"PTT 轉貼日本旅館群起抵制 Agoda 的新聞，61 推；爭端內容待查證","date":"2026-11-02"},{"title":"埼玉／東京近郊兩天一夜：步步日本全站 24 小時第 1 名","description":"步步日本埼玉近郊兩天一夜文24小時762次，占7天88%，全站24小時第1","date":"2026-11-02"},{"title":"福岡博多車站與大阪早市：在地逛吃型影片加速","description":"YouTube在地逛吃型影片加速：博多車站429,877觀看，大阪週日早市日均約5萬","date":"2026-11-02"},{"title":"跨年：去年怎麼玩、今年台東已公布、台北新北香港待公告","description":"跨年對照：台東首波卡司已公布，台北新北香港官方未公布，去年101煙火與北捷停駛","date":"2026-11-02"},{"title":"二世谷開季：近 8 年開季日與早季／旺季價差","description":"二世谷11/28預定開季，近8年開季日與早季8,800/旺季13,500日圓一日券價差","date":"2026-11-02"},{"title":"APA 會員 12/1 強制日本門號簡訊認證：沒有日本門號的人要先做的事","description":"APA會員12/1起登入須日本門號簡訊認證（PTT單點，官方待確認）","date":"2026-11-09"},{"title":"年末新幹線 12/25–1/5 全車指定席＋EX 早特：怎麼訂不被坑","description":"年末新幹線12/25–1/5全車指定席，EX早特東京→新大阪12,000日圓","date":"2026-11-09"},{"title":"四國鐵路周遊券 12/1 起漲價並改指定席：還要不要買","description":"四國周遊券12/1起3日15,000、7日23,000日圓並改指定席","date":"2026-11-09"},{"title":"札幌發小樽冬季夜景巴士（11/28 起）：不開車也能看小樽夜景","description":"札幌發小樽冬季夜景巴士11/28起，7,900日圓","date":"2026-11-09"},{"title":"嵯峨野小火車 2027 新車：漲 70.5% 還值不值／搭到最後的舊車廂","description":"嵯峨野小火車2027/3/1新車，單程880→1,500日圓，舊車12/29結束","date":"2026-11-09"},{"title":"台北吉伊卡哇大判燒（赤峰街 11/21）× 大阪吉伊卡哇樂園商店（11/24）","description":"台北吉伊卡哇大判燒11/21開幕、大阪樂園商店11/24開幕","date":"2026-11-09"},{"title":"大阪城イルミナージュ「天下一統 光の章」（11/20–2/14）","description":"大阪城イルミナージュ11/20–2/14，票價2,000日圓","date":"2026-11-09"},{"title":"蠶室「19 世紀英國聖誕街」（11/19–1/3）：首爾聖誕新據點","description":"樂天蠶室11/19–1/3英國聖誕街，共46天","date":"2026-11-09"},{"title":"HOTEL THE MITSUI HAKONE（12/15 開業）：房價拆解與平價替代","description":"HOTEL THE MITSUI HAKONE 12/15開業，126室","date":"2026-11-09"},{"title":"淡路島ニジゲンノモリ《ゴジラ-0.0》特別展（12/12–2027/12/12）","description":"淡路島ゴジラ-0.0特別展12/12–2027/12/12，需迎擊作戰Pass","date":"2026-11-09"},{"title":"MUSINSA 登台：已確認 vs 傳聞（西門町）","description":"MUSINSA登台：7月已報在台分公司，西門町店址為傳聞","date":"2026-11-09"},{"title":"福岡實用題：手機綁西瓜卡搭地鐵、手機感應車票、多人自駕住宿","description":"福岡交通支付切角：手機綁西瓜卡搭地鐵、感應車票、多人自駕住宿","date":"2026-11-09"},{"title":"台灣 11/28 選舉週末：疏運期怎麼出遊","description":"台灣11/28選舉週末疏運期（11/27–11/30）怎麼出遊","date":"2026-11-09"},{"title":"韓國看劇／音樂劇實用流程（《尋找金鐘旭》、AI 字幕眼鏡）","description":"韓國看劇／音樂劇購票流程與AI字幕眼鏡（單點）","date":"2026-11-09"},{"title":"泰國曼谷機場自動通關擴到 33 國，台灣不在名單","description":"泰國曼谷機場自動通關擴到33國，台灣不在名單，官方未說明原因","date":"2026-11-09"},{"title":"歐洲罷工週＋航班炸彈威脅：旅客 30 秒決策表","description":"歐洲航班炸彈威脅（16國、至少17班受擾）與西班牙、義大利罷工","date":"2026-11-09"},{"title":"日本冬季花火大會（聖誕／年末）","description":"步步日本2026–2027日本冬季花火大會榜單，7天榜第5","date":"2026-11-09"},{"title":"富士回遊車票：Klook 買穩不穩","description":"富士回遊車票Klook購買穩不穩（PTT推21）","date":"2026-11-09"},{"title":"澳門／香港去年 vs 今年：美食節與冬日巡禮對照","description":"澳門美食節與香港冬日巡禮去年vs今年檔期對照","date":"2026-11-09"},{"title":"台灣國旅：中秋＋教師節 4 天 165 萬人次對照，11 月無國定連假","description":"中秋教師節4天國旅165萬人次，11月無國定連假","date":"2026-11-09"},{"title":"泰國中國客減少（10 月 -13.57%）：人少了，台灣旅客有影響嗎","description":"泰國10月陸客-13.57%，起因中國大使館10/16安全提醒","date":"2026-11-09"},{"title":"系列化內容樣板：Funliday 把 Olive Young 拆單品榜，曼谷、越南同步密集更新","description":"Funliday系列化內容：Olive Young單品榜、曼谷越南密集更新","date":"2026-11-09"},{"title":"Skyliner 被駭：成田進市區現在怎麼買票＋2027/3/13 漲價表","description":"京成網路訂位停止，改窗口／售票機購票；2027/3/13 特急費大人加 200 円","date":"2026-11-16"},{"title":"香港迪士尼 1.7 萬張 QR 碼被盜、官網停售：現在怎麼買票（聖誕 11/17 開跑）","description":"港迪電子票遭盜、官網停售，恢復日未公布；A Disney Christmas 11/17 起","date":"2026-11-16"},{"title":"Suica 企鵝倒數：11/18 新角色揭曉、12/1 搶「最後企鵝房」、iPhone 卡面變素色","description":"企鵝 2027/3/31 畢業，11/18 公布新角色，Final 房 12/1、1/1 開訂","date":"2026-11-16"},{"title":"銀山溫泉 2026–27 交通決策表（12/19–3/7 管制）","description":"冬季管制 12/19–3/7，接駁巴士全時段預約，期間比去年長近一倍","date":"2026-11-16"},{"title":"韓國三家廉航 2027/3/17 合併：手上的釜山航空集章快用掉？","description":"真航空吸收釜山航空、首爾航空，點數與舊訂位轉換規則未定","date":"2026-11-16"},{"title":"「清邁進入警戒」？天燈節還能去嗎：泰北三色地圖","description":"泰緬邊境衝突，10 府警戒含清邁清萊但無封城；邊界地區先別去","date":"2026-11-16"},{"title":"橫濱赤レンガ聖誕市集 × 寶可夢 30 週年「イルミネーション 1025」（11/25 起，免費）","description":"寶可夢 30 週年燈飾進駐橫濱紅磚倉庫聖誕市集，台灣媒體未報導","date":"2026-11-16"},{"title":"11/24 越南文化日：13 處免費＋峴港博物館之夜","description":"越南首屆文化日 13 處景點免費，外國人是否適用待確認","date":"2026-11-16"},{"title":"釜山聖誕村 Christmas Village Busan（11/26–12/25）：全面預約、只在 YES24 售票","description":"釜山聖誕村 11/26 起全面預約制，只在 YES24 售票","date":"2026-11-16"},{"title":"芭達雅國際煙火節 11/27–28：日本場要選哪天","description":"兩晚 5 國施放，Beach Road 15:00 起封路，台灣頻道尚無人拍","date":"2026-11-16"},{"title":"曼谷看雪時刻表：CentralWorld Pixar 室內落雪（11/12–1/3）","description":"CentralWorld 聖誕改 Pixar 40 週年主題，兩處室內落雪有固定時刻","date":"2026-11-16"},{"title":"東京「禁丟行李箱」其實只限豐島區（池袋、大塚）：台灣標題 vs 日本原文","description":"行李箱棄置罰則只限豐島區，台灣標題誤寫成全東京","date":"2026-11-16"},{"title":"日本錢包怎麼配：現金不足與 6 種支付在哪裡會失敗","description":"神社鄉下只收現金、teppay 觀光客難用，整理支付失敗情境","date":"2026-11-16"},{"title":"兩個人怎麼上合歡山？週末高乘載＋國旅 CP 值論戰＋平日補助延長","description":"合歡山週末 0–8 時需 3 人以上；平日住宿補助延至 12/31","date":"2026-11-16"},{"title":"曼谷 Vijit Chao Phraya（11/13–12/13）：只挑「三合一週五」去","description":"昭披耶河燈光節煙火、無人機、光雕同晚只有四個週五","date":"2026-11-16"},{"title":"Sunrise 瀨戶・出雲臥鋪：苦不堪言 vs 好睡攻略","description":"PTT 臥鋪踩雷文 33 推，夜行列車體驗兩極","date":"2026-11-16"},{"title":"東京住哪區：押上 vs 錦糸町","description":"PTT 東京住宿選區請益 35 推，押上與錦糸町比較","date":"2026-11-16"},{"title":"大阪日本橋電電街＋木津市場：二次元挖寶與在地市場","description":"電電街影片日均 5.9 萬觀看，在地市場逛吃型內容升溫","date":"2026-11-16"},{"title":"旅遊業資安一週連發：訂完票之後要做的 3 件事","description":"Skyliner、OTS 租車、大韓航空、泰航等一週內接連資安事件","date":"2026-11-16"},{"title":"去膩首爾釜山：大邱崛起＋大田（清州進）","description":"大邱 5 支繁中影片破 10 萬，大田影片 172 萬觀看","date":"2026-11-16"},{"title":"九州冬季溫泉：由布院、別府、嬉野同步升溫","description":"步步日本由布院文章 7 天／30 天比值 0.38，明顯加速","date":"2026-11-16"},{"title":"聖誕市集越辦越多：東京以外地圖","description":"PR TIMES 聖誕市集新聞稿近兩週 124 篇，較前兩週 +46%","date":"2026-11-16"},{"title":"2027 福袋提前曝光（新聞稿 +54%）：跨年在日本，哪些外國人買得到","description":"福袋新聞稿 54→83 篇，摩斯×排球少年等 2027 福袋已公布","date":"2026-11-16"},{"title":"日本滑雪轉向「城市近郊、搭新幹線 1 小時」","description":"城市近郊滑雪報導近兩週 22 篇 vs 前兩週 11 篇","date":"2026-11-16"},{"title":"旅展後回饋金轉售潮：虎航回饋金怎麼用、怎麼轉讓","description":"旅展結束後回饋金使用與轉讓討論每年此時重現","date":"2026-11-16"},{"title":"「中國籲勿赴日」一週年：中國客少一半，日本熱門景點真的變空了嗎？","description":"中國籲勿赴日滿一年，中國客減半，熱門景點人潮變化","date":"2026-11-16"},{"title":"年末年始 9 連休避峰時刻表：12/26 出國潮、1/2–3 回程潮、狙い目 1/5–8","description":"日本年末出國尖峰 12/26、回程 1/2–3，建議 1/5–8 出發","date":"2026-11-16"},{"title":"名古屋聖誕市集第 12 屆（12/4–25，史上最長 22 天）＋中部冬季路線","description":"名古屋聖誕市集 12/4–25 史上最長，可串中部冬季路線","date":"2026-11-16"},{"title":"皇居乾通 9 天限定（11/28–12/6）：週三人最少、只能從坂下門進","description":"皇居乾通 11/28–12/6 免費開放，去年週三人最少，只能從坂下門進","date":"2026-11-23"},{"title":"只有 6,000 個名額的東京跨年：TOKYO NEW YEAR'S EVE 台場免費抽選，12/10 截止","description":"TOKYO NEW YEAR'S EVE 台場跨年免費抽選 6,000 名，報名至 12/10","date":"2026-11-23"},{"title":"大阪民泊真的不能住了？新申請 5/29 就截止，真正的新聞是稽查 46% 要改善","description":"大阪特區民泊新申請 5/29 已截止，稽查 3,157 間中 46% 被要求改善","date":"2026-11-23"},{"title":"釜山太宗臺「最美階梯咖啡」回來了，但改名 Age；滑索從 3 萬降到 2 萬韓圜","description":"釜山太宗臺階梯咖啡改名 Age 重開，滑索票價降到 2 萬韓圜","date":"2026-11-23"},{"title":"清邁電車 99 銖一日券：其實是仿古電動公車，繞古城 15 站","description":"清邁仿古電動公車繞古城 15 站，單程 20 銖、一日券 99 銖","date":"2026-11-23"},{"title":"台場光之樹先別在 12/10 去：40m DREAM WISH TREE 12/18 才亮","description":"台場 40m 光之樹 12/18 全區開放才亮，12/10 只開部分區域","date":"2026-11-23"},{"title":"teamLab 濱離宮：大名庭園裡的夜間戶外展（11/25–12/24，只辦 30 天）","description":"teamLab 濱離宮夜間戶外展 11/25–12/24，大人 2,500 日圓、現場不售票","date":"2026-11-23"},{"title":"OSAKA WHEEL 12/15 重開：日本最高摩天輪停了一年，官方觀光頁還沒更新","description":"OSAKA WHEEL 12/15 重新開幕，一般票 1,000 日圓，繁中僅 1 篇","date":"2026-11-23"},{"title":"1/1 起曼谷 MRT 沒有代幣了：台灣卡怎麼刷、QR 票怎麼買、哪條線不能刷","description":"曼谷 MRT 2027/1/1 停收代幣，改 QR 單程票與感應信用卡","date":"2026-11-23"},{"title":"800 銖在鄭王廟聽 Hans Zimmer 配樂：BBC《Planet Earth III》音樂會 12/3","description":"鄭王廟《Planet Earth III》音樂會 12/3，票價 800／1,500 銖","date":"2026-11-23"},{"title":"AAA 高雄 12/5–6：散場回台南、嘉義的 7 班加開時刻表","description":"AAA 高雄 12/5–6，台鐵散場加開 5 班北上區間車往台南、嘉義","date":"2026-11-23"},{"title":"新皇岗口岸：香港 4 天其中 1 天去深圳，台胞證能不能走自助通道？","description":"新皇岗口岸 10/12 開通、24 小時通關，港深一日遊新路線","date":"2026-11-23"},{"title":"沒搶到 Tomorrowland 也能去芭達雅？（12/11–13）","description":"Tomorrowland 泰國首屆 12/11–13 芭達雅，票已售罄，繁中斷更","date":"2026-11-23"},{"title":"長門湯本：BBC 2027 必訪 20 地裡第一個日本溫泉","description":"長門湯本入選 BBC 2027 必訪 20 地，第一個入選的日本溫泉","date":"2026-11-23"},{"title":"UNIQLO 京都旗艦店限定清單：LIBERTY HEATTECH 1,990 日圓、嵐電刺繡、西日本第一家咖啡","description":"UNIQLO 京都旗艦店 960 坪，LIBERTY HEATTECH 與京都刺繡限定","date":"2026-11-23"},{"title":"秩父夜祭 12/2–3：看完花火回不了東京？溫泉通宵營業","description":"秩父夜祭 12/2–3 花火，武甲溫泉 12/3 通宵營業可過夜","date":"2026-11-23"},{"title":"淺草相撲座：觀光客專屬相撲秀，補上 12 月沒有本場所的空檔","description":"淺草相撲座觀光客相撲秀常設，補 12 月無本場所空檔","date":"2026-11-23"},{"title":"韓國出國納付金擬從 7,000 漲到 2 萬韓圜：國會預定 11/30 表決","description":"韓國出國納付金擬從 7,000 調到 2 萬韓圜，國會 11/30 前後表決","date":"2026-11-23"},{"title":"BTS 高雄 3 場 30 萬人次之後：跟著 BTS 踩點高雄","description":"BTS 高雄 3 場約 30 萬人次，高捷 3 天破百萬，延伸高雄踩點","date":"2026-11-23"},{"title":"機場行李 3 不原則：羽田轉盤「陌生人要把背包掛到你肩上」","description":"羽田轉盤陌生人要掛背包事件，連結税関運毒人頭警告與行李原則","date":"2026-11-23"},{"title":"寒波撞三連休：裏磐梯約 1,500 人孤立 33 小時，12 月東北、北海道出發前清單","description":"日本寒波倒木封路，裏磐梯約 1,500 人孤立 33 小時，冬季出發清單","date":"2026-11-23"},{"title":"下週末不出國也有：台北歐洲冬季嘉年華 12/3＋德國聖誕市集 12/4 起＋日本東北遊樂日 12/5–6","description":"下週末台北歐洲冬季嘉年華、德國聖誕市集與日本東北遊樂日","date":"2026-11-23"},{"title":"日本上班族下班後過什麼生活：膠囊旅館、晚上 8 點才到家","description":"日本上班族下班生活觀察片 116 萬觀看，獨旅與出差季題材","date":"2026-11-23"},{"title":"「旅行社到底怎麼賺」：399 元一日遊、3,750 元郵輪、500 元香客大樓","description":"399 元一日遊、郵輪、香客大樓：拆解旅行社怎麼賺的爆量題","date":"2026-11-23"},{"title":"東京聖誕三個新點：麻布台之丘 19 店、東京中城（六本木＋八重洲）、丸之內哈利波特","description":"東京聖誕新點：麻布台之丘、東京中城、丸之內哈利波特","date":"2026-11-23"},{"title":"12/5 橫濱一晚：ヨルノヨ 12/4 起＋山下公園音樂滑冰場 12/5 起＋DQ×FF 摩天輪","description":"12/5 橫濱一晚：ヨルノヨ、山下公園滑冰場、DQ×FF 摩天輪","date":"2026-11-23"},{"title":"12 月日本新伴手禮：白い恋人 50 週年復刻罐 12/1＋東京站 Snoopy Town 12/4＋KitKat 東京ばな奈 12/2＋ノースマン品川","description":"12 月日本新伴手禮：白色戀人 50 週年罐、東京站 Snoopy、KitKat","date":"2026-11-23"},{"title":"東南亞夜間避坑兩例：清邁 RED BAR 坑殺外國客老闆被捕、河內還劍湖扇子 10 萬越盾","description":"清邁 RED BAR 坑殺外國客、河內還劍湖扇子：東南亞夜間避坑","date":"2026-11-23"},{"title":"首爾國立中央博物館今年 650 萬人次、破紀錄：避人潮時段＋文創商品","description":"首爾國立中央博物館年 650 萬人次破紀錄，避人潮時段與文創","date":"2026-11-23"},{"title":"關西「替代城市」：神戶、嵐山宇治「贏過大阪東京」","description":"關西替代城市升溫：神戶、嵐山、宇治影片標題贏過大阪東京","date":"2026-11-23"},{"title":"東北冷門城市升溫：山形市、米澤兩支連續爆，東北從 0 支變成 79 萬觀看","description":"東北冷門城市升溫：山形市、米澤影片連續爆量","date":"2026-11-23"},{"title":"東京飯店草莓下午茶季開跑：新聞稿 +56%，台灣 0 篇","description":"東京飯店草莓下午茶季開跑，新聞稿 +56%，台灣媒體 0 篇","date":"2026-11-23"},{"title":"元旦看日出搶票日曆：SHIBUYA SKY 12/1 開賣、京都塔 12/16 截止、ANA 日出航班 12/9 搶空位","description":"元旦日出搶票：SHIBUYA SKY 12/1 開賣、京都塔 12/16 截止","date":"2026-11-23"},{"title":"冬季富士山日出、夕陽機位：舊文最近兩週突然 +52%","description":"冬季富士山日出夕陽拍攝機位舊文近兩週瀏覽 +52%","date":"2026-11-23"},{"title":"泰越對比：越南 1–10 月 +13.8%，泰國 -4.66%，泰國官方把台灣列入 Winter Plus 目標市場","description":"越南 1–10 月旅客 +13.8%、泰國 -4.66%，泰國 Winter Plus 鎖定台灣","date":"2026-11-23"},{"title":"「2026 最新版曼谷」12 月初：去年阿圓爆款 38.8 萬，今年同一批頻道供給 0","description":"12 月初曼谷自由行週期：去年阿圓曼谷片 38.8 萬，今年供給 0","date":"2026-11-23"},{"title":"雪屋祭（かまくら）：去年 11/7 就有攻略，今年編輯部文還沒出","description":"雪屋祭（かまくら）週期：去年 11/7 就有攻略，今年編輯文未出","date":"2026-11-23"},{"title":"年末滑雪、運動用品優惠券季：去年 12/15 一次 4 篇 Alpen，新宿那篇 2.9 萬次","description":"年末日本滑雪與運動用品優惠券季，去年 Alpen 新宿文 2.9 萬次","date":"2026-11-23"},{"title":"在日本過聖誕：超商聖誕蛋糕早割 11/30 截止、藍瓶聖誕杯、新宿迪士尼旗艦店","description":"日本聖誕：超商聖誕蛋糕早割 11/30 截止、藍瓶聖誕杯","date":"2026-11-23"},{"title":"年末限定兩檔：豪斯登堡 12/26–31 六夜音樂花火倒數、嵯峨野聖誕浪漫列車 12/19–20（舊車廂最後一次）","description":"豪斯登堡 12/26–31 花火倒數、嵯峨野聖誕列車 12/19–20","date":"2026-11-23"},{"title":"寒假 1/21 起只有 21 天（去年連春節 30 天）：親子出國空檔集中在春節前","description":"寒假 1/21 起僅 21 天，親子出國空檔集中在春節前","date":"2026-11-23"},{"title":"北越冬天不熱：宣光、河江山區 8–9°C，穿搭避坑","description":"北越冬季宣光、河江山區 8–9°C，穿搭避坑","date":"2026-11-23"},{"title":"跨年出國：去年主推長程（雪梨、倫敦、紐約），今年近程的曼谷變多：ICONSIAM 5 天倒數＋華航高空跨年","description":"跨年出國轉向近程曼谷：ICONSIAM 倒數、華航高空跨年航班","date":"2026-11-23"},{"title":"日韓跨國渡輪：關釜、福岡⇄釜山，一趟玩九州＋釜山","description":"日韓跨國渡輪關釜、福岡⇄釜山，一趟串九州與釜山","date":"2026-11-23"}],"watchlist":[{"id":"wl-skyliner-eticket","topic":"京成 Skyliner 網路訂位恢復與 OTA 兌換券","region":"日本東京・成田","check_question":"京成電鐵 Ticketless／e-ticket 線上售票是否恢復？Klook／KKday 等 OTA 兌換券現在是否能正常使用？","expected_date":"2026-11-23（上週未更新）","status":"overdue","last_checked":"2026-11-16","latest_note":"11/16 報告列為 Top 1，京成因供應商系統故障暫停 Ticketless／e-ticket；11/23 本輪未安排研究員更新，需下輪最優先補查恢復公告與 2027/3/13 漲價表銜接。","source_report":"2026-11-16"},{"id":"wl-seoul-korail-strike","topic":"首爾地鐵 11/25 罷工協商與 KORAIL 12/10 預告","region":"韓國首爾","check_question":"首爾地鐵 11/25 前勞資最終協商是否達成協議、取消罷工？AREX 暫定協議會員投票與 KORAIL 12/10 無限期罷工預告最新進度為何？","expected_date":"2026-11-25","status":"overdue","last_checked":"2026-11-16","latest_note":"11/16 報告列為 Top 5 預警，但 11/23 本輪沒有研究員跟進更新，結果不明；11/25 迫在眉睫，出發旅客需立即確認營運狀態。","source_report":"2026-11-16"},{"id":"wl-hkdl-tickets","topic":"港迪（香港迪士尼）官網恢復售票日","region":"港澳","check_question":"香港迪士尼在 1.7 萬張 QR 碼被盜事件後，官網線上購票與酒店預訂是否已恢復？授權通路購票規則有無更新？","expected_date":"2026-11-23（上週未更新）","status":"overdue","last_checked":"2026-11-16","latest_note":"A Disney Christmas 已於 11/17 開跑，但 11/23 本輪未追蹤到官網是否重新開放售票，12 月親子旺季前必須補查結案。","source_report":"2026-11-16"},{"id":"wl-vn-culture-day","topic":"越南文化日 13 處古蹟外國人是否免費","region":"越南","check_question":"11/24 越南文化遺產日順化與會安 13 處景點免費入場，是否包含外國觀光客，或僅限越南公民？","expected_date":"2026-11-24","status":"overdue","last_checked":"2026-11-16","latest_note":"11/16 報告列為「有結果就要更新」，11/23 報告未再提及，活動就在 11/24 隔日，須確認現場實況或直接歸檔。","source_report":"2026-11-16"},{"id":"wl-keta-2027","topic":"K-ETA 2027 延長公告","region":"韓國","check_question":"韓國法務部是否公告延長台灣旅客 K-ETA 豁免至 2027 年底？或自 2027/1/1 起恢復強制申請（出發前 72 小時、1 萬韓圜）？","expected_date":"2026-12-10 ~ 2026-12-24","status":"watching","last_checked":"2026-11-23","latest_note":"現行豁免至 2026/12/31 到期；對照前兩年公告日（2024/12/11、2025/12/23），推算今年公告窗口落在 12/10–12/24，公告當天 2 小時內可搶發快訊。","source_report":"2026-11-23"},{"id":"wl-kr-dep-tax","topic":"韓國國會出國納付金表決","region":"韓國","check_question":"韓國國會 11/30 預算案表決是否附隨通過《觀光振興開發基金法》修正案，將出國納付金從 7,000 韓圜調漲至 20,000（或 30,000）韓圜？","expected_date":"2026-11-30","status":"watching","last_checked":"2026-11-23","latest_note":"若修法通過預計 2027 Q2 起適用，外國旅客機票稅費將增加約 NT$346；截至 11/23 尚未通過，切勿提前寫成「確定漲價」，等 11/30 表決結果落地再發。","source_report":"2026-11-23"},{"id":"wl-hk-nye-fireworks","topic":"香港除夕煙火地點秒數","region":"港澳","check_question":"香港旅發局是否公布 12/31 特區 30 週年除夕煙火確切施放地點（是否仍在維港）、秒數與發數？","expected_date":"2026-12-17（推算）","status":"watching","last_checked":"2026-11-23","latest_note":"官方確認回歸並「全面提升規模」，但地點與時長皆未公布；11/26 為宏福苑火災週年，報導須留意語氣。對照去年 12/17 公告節奏，預計 12 月中旬揭曉。","source_report":"2026-11-23"},{"id":"wl-alishan-sunrise","topic":"阿里山元旦觀日列車","region":"台灣國旅","check_question":"林鐵及文資處何時公告 2027 阿里山元旦祝山線觀日列車團體票與個人票開搶時間與張數？","expected_date":"2026-12-05 ~ 2026-12-18","status":"watching","last_checked":"2026-11-23","latest_note":"截至 11/23 今年尚未公告；依去年節奏推算 12/5 前後公告、12/10 與 12/18 前後分波開搶，可搭配日本 SHIBUYA SKY（12/1）／京都塔（12/16）做成元旦日出搶票系列。","source_report":"2026-11-23"},{"id":"wl-tigerair-bf-1212","topic":"虎航黑五雙12","region":"台灣・日韓機票","check_question":"台灣虎航（及星宇、Klook、KKday）何時公告感恩節、黑色星期五與雙 12 促銷價與開賣時間？","expected_date":"2026-11-25 ~ 2026-12-12","status":"watching","last_checked":"2026-11-23","latest_note":"去年虎航 11/25 公告感恩節促銷、11/26 開賣（日本未稅 1,599 起），星宇雙 12 於 12/1 開打；今年截至 11/23 各平台均未公告。","source_report":"2026-11-23"},{"id":"wl-osaka-minpaku-yam","topic":"蕃新聞大阪民泊原文與稽查後續","region":"日本大阪","check_question":"11/23 台灣蕃新聞轉載「大阪特區民泊停止受理」原文說法為何？大阪市 4,887 間特區民泊稽查最終完整報告何時發布？","expected_date":"2026-11-28","status":"watching","last_checked":"2026-11-23","latest_note":"已依大阪市官方新聞稿更正：新申請已於 2026/5/29 截止，10/29 期中稽查 3,157 間有 46% 須改善、27%（865 間）須廢止；尚待補抓蕃新聞原文對照誤傳細節。","source_report":"2026-11-23"},{"id":"wl-vietnam-visa-2027","topic":"越南 2027 擴大免簽 草案決議","region":"越南","check_question":"越南國會 12 月閉幕前是否正式通過 2027 免簽擴大名單，台灣是否納入或維持 e-Visa／富國島免簽？","expected_date":"2026-12-20","status":"watching","last_checked":"2026-11-23","latest_note":"目前僅為草案、無決議編號，台灣不在現行 24 國 45 天免簽名單內；若 12 月通過最快 2027/1/1 生效，需緊盯越南政府報正式公告。","source_report":"2026-11-23"},{"id":"wl-suica-rabbit","topic":"Suica 紫色兔子（新角色揭曉）","region":"日本全國","check_question":"JR 東日本於 11/18 公布的 Suica 企鵝接班新角色造型與交接日期為何？","expected_date":"2026-11-18","status":"resolved","last_checked":"2026-11-23","latest_note":"已結案：JR 東日本已於 11/18 正式揭曉接棒角色為「紫色兔子」，Suica 企鵝將於 2027/3/31 卸任、4/1 起由新角色接棒（12/1 企鵝 Final 主題房開訂可銜接後續報導）。","source_report":"2026-11-23"},{"id":"wl-khh-hnd-charter","topic":"高雄—羽田包機開賣","region":"台灣南部→日本東京","check_question":"台灣虎航 2027 春節高雄直飛羽田深夜包機是否正式公告開賣？航班時間、套裝價格與合作旅行社為何？","expected_date":"2026-11-30","status":"resolved","last_checked":"2026-11-23","latest_note":"已結案並升格為候選 C05：已正式開賣套裝 13,499 元起（IT8266 高雄 22:25→羽田 03:00+1，2/1–2/14；IT8267 羽田 04:00→高雄 07:30，2/2–2/15），PTT 討論近 200 則推文。","source_report":"2026-11-23"},{"id":"wl-macau-light-fest","topic":"澳門國際光影節日期確認","region":"港澳","check_question":"2026 澳門國際光影節正式開幕日與展期為何，是否與澳門美食節重疊成雙節週末？","expected_date":"2026-12-05","status":"resolved","last_checked":"2026-11-23","latest_note":"已結案並升格為候選 C14：官方確認展期為 2026/12/5–2027/1/10，12/5–6 恰與澳門美食節最後兩日重疊，形成雙節快閃窗口。","source_report":"2026-11-23"}],"watchlist_updated":"2026-11-23"}</script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("hub-data").textContent);
+  const THEME_KEY = "mte_theme";
+  const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+  const STATUS_META = {
+    overdue: { label: "⚠️ 需優先補查", order: 0 },
+    watching: { label: "📡 待追蹤", order: 1 },
+    resolved: { label: "✅ 已結案", order: 2 },
+  };
+
+  const REPORT_BY_DATE = Object.fromEntries(DATA.reports.map((r) => [r.date, r]));
+
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/\n/g, "&#10;");
+  }
+
+  function highlightHTML(text, query) {
+    const safe = escapeHTML(text);
+    const q = (query || "").trim();
+    if (!q) return safe;
+    const terms = q.split(/\s+/).filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!terms.length) return safe;
+    const re = new RegExp("(" + terms.join("|") + ")", "gi");
+    return safe.replace(re, "<mark>$1</mark>");
+  }
+
+  function formatDateWithWeekday(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return `${y}/${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}（${WEEKDAYS[dt.getDay()]}）`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("hub-toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  async function copyText(text, okMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(okMsg);
+    }
+  }
+
+  /* ---------- Theme Toggle (synced with workbench.js via JSON-encoded mte_theme) ---------- */
+  function readSavedTheme() {
+    try {
+      const raw = localStorage.getItem(THEME_KEY);
+      if (!raw) return null;
+      const parsed = raw.charAt(0) === '"' ? JSON.parse(raw) : raw;
+      return parsed === "dark" || parsed === "light" ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function isCurrentlyDark() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function applyTheme(theme, persist) {
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_KEY, JSON.stringify(theme));
+        } catch {}
+      }
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    const btn = document.getElementById("hub-theme-btn");
+    if (btn) btn.textContent = isCurrentlyDark() ? "☀️ 亮色" : "🌙 暗色";
+  }
+
+  applyTheme(readSavedTheme(), false);
+  document.getElementById("hub-theme-btn").addEventListener("click", () => {
+    applyTheme(isCurrentlyDark() ? "light" : "dark", true);
+  });
+
+  /* ---------- Show saved shortlist count from latest workbench if any ---------- */
+  try {
+    const rawSl = localStorage.getItem("mte_shortlist_" + DATA.latest_date);
+    if (rawSl) {
+      const arr = JSON.parse(rawSl);
+      if (Array.isArray(arr) && arr.length > 0) {
+        const badge = document.getElementById("hero-shortlist-badge");
+        badge.textContent = `📋 選題籃已存 ${arr.length} 題`;
+        badge.classList.add("show");
+      }
+    }
+  } catch {}
+
+  /* ---------- 3-Tab Switching ---------- */
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const tabPanels = {
+    reports: document.getElementById("panel-reports"),
+    topics: document.getElementById("panel-topics"),
+    watchlist: document.getElementById("panel-watchlist"),
+  };
+
+  function activateTab(tabName) {
+    if (!tabPanels[tabName]) return;
+    tabBtns.forEach((btn) => {
+      btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName));
+    });
+    Object.entries(tabPanels).forEach(([k, panel]) => {
+      panel.classList.toggle("active", k === tabName);
+    });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+  });
+
+  const initHash = location.hash.replace(/^#/, "");
+  if (tabPanels[initHash]) activateTab(initHash);
+
+  /* ---------- Tab 1: Reports List ---------- */
+  const repSearch = document.getElementById("rep-search");
+  const repClear = document.getElementById("rep-clear");
+  const repGrid = document.getElementById("reports-grid");
+  const repEmpty = document.getElementById("rep-empty");
+  const repVisCount = document.getElementById("rep-vis-count");
+
+  function renderReports() {
+    const q = repSearch.value.trim().toLowerCase();
+    repClear.classList.toggle("show", !!q);
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+    const filtered = DATA.reports.filter((r) => {
+      if (!terms.length) return true;
+      const hay = `${r.date} ${r.date_label} ${r.title} ${r.description}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+
+    repVisCount.textContent = filtered.length;
+    repEmpty.style.display = filtered.length ? "none" : "block";
+
+    repGrid.innerHTML = filtered
+      .map((r) => {
+        const c = r.counts;
+        const isLatest = r.date === DATA.latest_date;
+        const badge = isLatest
+          ? '<span class="badge-latest">最新一期</span>'
+          : '<span class="mini-pill">互動工作台</span>';
+        const newPill = c.new_count ? `<span class="mini-pill newp">NEW ${c.new_count}</span>` : "";
+        const factPill = c.fact_count ? `<span class="mini-pill">⚡ 闢謠 ${c.fact_count}</span>` : "";
+        return `
+          <a class="rep-card${isLatest ? " latest" : ""}" href="${escapeHTML(r.href)}">
+            <div class="rep-head">
+              <span class="rep-date">${escapeHTML(r.date_label)}</span>
+              ${badge}
+            </div>
+            <h3 class="rep-title">${highlightHTML(r.title, repSearch.value)}</h3>
+            <p class="rep-desc">${highlightHTML(r.description || "無摘要說明。", repSearch.value)}</p>
+            <div class="rep-pills">
+              <span class="mini-pill strong">共 ${c.total} 張</span>
+              <span class="mini-pill">候選 ${c.candidates}</span>
+              <span class="mini-pill">熱門 ${c.hot}</span>
+              <span class="mini-pill">趨勢 ${c.trend}</span>
+              <span class="mini-pill">週期 ${c.cycle}</span>
+              ${newPill}
+              ${factPill}
+            </div>
+          </a>
+        `;
+      })
+      .join("");
+  }
+
+  repSearch.addEventListener("input", renderReports);
+  repClear.addEventListener("click", () => {
+    repSearch.value = "";
+    renderReports();
+    repSearch.focus();
+  });
+
+  /* ---------- Tab 2: Historical Topics (from reports/researched.json) ---------- */
+  const topicSearch = document.getElementById("topic-search");
+  const topicClear = document.getElementById("topic-clear");
+  const topicReset = document.getElementById("topic-reset");
+  const topicVisCount = document.getElementById("topic-vis-count");
+  const topicMonthWrap = document.getElementById("topic-month-chips");
+  const topicsTimeline = document.getElementById("topics-timeline");
+  const topicEmpty = document.getElementById("topic-empty");
+
+  const topicState = { q: "", month: "all" };
+
+  const monthCounts = {};
+  DATA.topics.forEach((t) => {
+    const m = (t.date || "").slice(0, 7);
+    if (m) monthCounts[m] = (monthCounts[m] || 0) + 1;
+  });
+  const sortedMonths = Object.keys(monthCounts).sort().reverse();
+
+  function addMonthChip(val, label, count) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (val === "all" ? " active" : "");
+    btn.dataset.month = val;
+    btn.innerHTML = `${escapeHTML(label)} <span class="cnt">${count}</span>`;
+    btn.addEventListener("click", () => {
+      topicState.month = val;
+      topicMonthWrap.querySelectorAll(".chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.month === val);
+      });
+      renderTopics();
+    });
+    topicMonthWrap.appendChild(btn);
+  }
+
+  addMonthChip("all", "全部月份", DATA.topics.length);
+  sortedMonths.forEach((m) => {
+    const [yy, mm] = m.split("-");
+    addMonthChip(m, `${yy} 年 ${Number(mm)} 月`, monthCounts[m]);
+  });
+
+  document.querySelectorAll("#topic-quick-chips .chip.quick").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      topicSearch.value = btn.dataset.q;
+      topicState.q = btn.dataset.q.toLowerCase();
+      renderTopics();
+    });
+  });
+
+  function renderTopics() {
+    const rawQ = topicSearch.value.trim();
+    topicState.q = rawQ.toLowerCase();
+    topicClear.classList.toggle("show", !!rawQ);
+    const terms = topicState.q ? topicState.q.split(/\s+/).filter(Boolean) : [];
+
+    const filtered = DATA.topics.filter((t) => {
+      if (topicState.month !== "all" && !t.date.startsWith(topicState.month)) return false;
+      if (terms.length) {
+        const hay = `${t.title} ${t.description} ${t.date}`.toLowerCase();
+        if (!terms.every((term) => hay.includes(term))) return false;
+      }
+      return true;
+    });
+
+    topicVisCount.textContent = filtered.length;
+    topicEmpty.style.display = filtered.length ? "none" : "block";
+
+    const grouped = new Map();
+    filtered.forEach((t) => {
+      const d = t.date || "未知日期";
+      if (!grouped.has(d)) grouped.set(d, []);
+      grouped.get(d).push(t);
+    });
+    const dates = Array.from(grouped.keys()).sort().reverse();
+
+    topicsTimeline.innerHTML = dates
+      .map((d) => {
+        const list = grouped.get(d);
+        const rep = REPORT_BY_DATE[d];
+        const repLink = rep
+          ? `<a class="tl-report-link" href="${escapeHTML(rep.href)}">開啟該期週報 ↗</a>`
+          : "";
+        const rows = list
+          .map((t, idx) => {
+            const copyPayload = `【${t.title}】${t.description}（收錄於 ${t.date} 週報）`;
+            return `
+              <li class="tl-item">
+                <div class="tl-body">
+                  <div class="tl-title">${highlightHTML(t.title, rawQ)}</div>
+                  <p class="tl-desc">${highlightHTML(t.description, rawQ)}</p>
+                </div>
+                <button type="button" class="copy-btn" data-copy="${escapeHTML(copyPayload)}" aria-label="複製話題 ${idx + 1}">複製</button>
+              </li>
+            `;
+          })
+          .join("");
+        return `
+          <div class="tl-group">
+            <div class="tl-group-head">
+              <div class="tl-date">
+                <span>${escapeHTML(formatDateWithWeekday(d))}</span>
+                <span class="tl-count">${list.length} 題</span>
+              </div>
+              ${repLink}
+            </div>
+            <ul class="tl-list">${rows}</ul>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  topicSearch.addEventListener("input", renderTopics);
+  topicClear.addEventListener("click", () => {
+    topicSearch.value = "";
+    renderTopics();
+    topicSearch.focus();
+  });
+  topicReset.addEventListener("click", () => {
+    topicSearch.value = "";
+    topicState.q = "";
+    topicState.month = "all";
+    topicMonthWrap.querySelectorAll(".chip").forEach((b) => {
+      b.classList.toggle("active", b.dataset.month === "all");
+    });
+    renderTopics();
+  });
+
+  /* ---------- Tab 3: Watchlist Radar ---------- */
+  const wlSearch = document.getElementById("wl-search");
+  const wlClear = document.getElementById("wl-clear");
+  const wlGrid = document.getElementById("wl-grid");
+  const wlEmpty = document.getElementById("wl-empty");
+  const wlVisCount = document.getElementById("wl-vis-count");
+  const wlChips = Array.from(document.querySelectorAll("#wl-status-chips .chip"));
+
+  const wlState = { status: "all", q: "" };
+
+  function setWatchlistStatus(status) {
+    wlState.status = status;
+    wlChips.forEach((b) => b.classList.toggle("active", b.dataset.status === status));
+    renderWatchlist();
+  }
+
+  wlChips.forEach((btn) => {
+    btn.addEventListener("click", () => setWatchlistStatus(btn.dataset.status));
+  });
+  document.querySelectorAll(".wl-stat[data-wl-jump]").forEach((card) => {
+    card.addEventListener("click", () => setWatchlistStatus(card.dataset.wlJump));
+  });
+
+  function renderWatchlist() {
+    const rawQ = wlSearch.value.trim();
+    wlState.q = rawQ.toLowerCase();
+    wlClear.classList.toggle("show", !!rawQ);
+    const terms = wlState.q ? wlState.q.split(/\s+/).filter(Boolean) : [];
+
+    const filtered = DATA.watchlist
+      .filter((item) => {
+        if (wlState.status !== "all" && item.status !== wlState.status) return false;
+        if (terms.length) {
+          const hay = `${item.topic} ${item.region} ${item.check_question} ${item.expected_date} ${item.latest_note}`.toLowerCase();
+          if (!terms.every((t) => hay.includes(t))) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        const oa = (STATUS_META[a.status] || { order: 9 }).order;
+        const ob = (STATUS_META[b.status] || { order: 9 }).order;
+        return oa - ob;
+      });
+
+    wlVisCount.textContent = filtered.length;
+    wlEmpty.style.display = filtered.length ? "none" : "block";
+
+    wlGrid.innerHTML = filtered
+      .map((item) => {
+        const meta = STATUS_META[item.status] || { label: item.status };
+        const srcRep = REPORT_BY_DATE[item.source_report];
+        const srcLink = srcRep
+          ? `<a href="${escapeHTML(srcRep.href)}">來源：${escapeHTML(item.source_report)} 週報 ↗</a>`
+          : `<span>來源：${escapeHTML(item.source_report)}</span>`;
+        const copyPayload = `[${meta.label}] ${item.topic}（${item.region}）\n待確認：${item.check_question}\n預計時間：${item.expected_date}\n最新進度：${item.latest_note}`;
+        return `
+          <article class="wl-card status-${escapeHTML(item.status)}">
+            <div class="wl-top">
+              <div class="wl-badges">
+                <span class="status-badge ${escapeHTML(item.status)}">${escapeHTML(meta.label)}</span>
+                <span class="region-pill">${escapeHTML(item.region)}</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="${escapeHTML(copyPayload)}">複製追蹤項</button>
+            </div>
+            <h3 class="wl-title">${highlightHTML(item.topic, rawQ)}</h3>
+            <dl class="wl-dl">
+              <dt>查證問題</dt>
+              <dd>${highlightHTML(item.check_question, rawQ)}</dd>
+              <dt>預計揭曉</dt>
+              <dd><strong>${highlightHTML(item.expected_date, rawQ)}</strong></dd>
+              <dt>最新進度</dt>
+              <dd class="muted">${highlightHTML(item.latest_note, rawQ)}</dd>
+            </dl>
+            <div class="wl-foot">
+              <span>最後檢查：${escapeHTML(item.last_checked)}</span>
+              ${srcLink}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  wlSearch.addEventListener("input", renderWatchlist);
+  wlClear.addEventListener("click", () => {
+    wlSearch.value = "";
+    renderWatchlist();
+    wlSearch.focus();
+  });
+
+  /* ---------- Delegated Copy Buttons ---------- */
+  document.body.addEventListener("click", (e) => {
+    const btn = e.target.closest(".copy-btn[data-copy]");
+    if (!btn) return;
+    copyText(btn.dataset.copy, "已複製到剪貼簿！");
+  });
+
+  /* ---------- Initial Render ---------- */
+  renderReports();
+  renderTopics();
+  renderWatchlist();
+})();
+</script>
 </body>
 </html>

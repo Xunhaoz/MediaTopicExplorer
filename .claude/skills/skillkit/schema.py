@@ -9,7 +9,7 @@ extra="forbid" 讓拼錯或私自取名的欄位直接報錯。
 - id 一律是字串；指向其他東西的 ID 用 <東西>_id，例如 channel_id、video_id
 - 完整時間用 *_at（UTC，輸出成 ...Z）；只有日期用 *_date（YYYY-MM-DD）
 - categories、tags 放名稱或 slug；放 ID 時用 category_ids、tag_ids
-- description 是來源提供的摘要；text 是全文
+- description 是來源提供的摘要；text 是全文；image_url 是代表圖／縮圖網址
 """
 from datetime import date, datetime
 from typing import Annotated
@@ -44,6 +44,7 @@ class Item(BaseModel):
     tags: list[str] | None = None
     description: str | None = None
     text: str | None = None
+    image_url: str | None = None
 
     def dump(self) -> dict:
         # 只輸出建構時有給的欄位；明確給 None 的會保留成 null（例如「被隱藏」）

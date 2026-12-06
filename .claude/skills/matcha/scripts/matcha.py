@@ -3,7 +3,7 @@
   matcha.py news --max-pages 3
   matcha.py feed
   matcha.py home
-  matcha.py sitemap 2026-09 2026-10 | --since 2026-01-01
+  matcha.py sitemap 2026-09 2026-10 | --since 2026-10-01 --search 紅葉
   matcha.py article 27745 https://matcha-jp.com/tw/27744 | --from FILE
 """
 import json
@@ -14,7 +14,7 @@ import feedparser
 import httpx
 
 from skillkit import (Http, Item, SkillError, add_command, add_from, add_max_pages, add_since_until, ensure_parsed,
-                      new_parser, parse_html, refs, run, to_date, to_utc)
+                      new_parser, og_image, parse_html, refs, run, to_date, to_utc)
 
 BASE = "https://matcha-jp.com/tw"
 ARTICLE_ID_RE = re.compile(r"matcha-jp\.com/tw/(\d+)")
@@ -121,7 +121,8 @@ def cmd_home(args):
 
 def available_months():
     root = ET.fromstring(http.get(f"{BASE}/sitemap.xml").content.lstrip())
-    return sorted({m for loc in root.iter(f"{SM}loc") for m in re.findall(r"/tw/articles/(\d{4}-\d{2})\.xml", loc.text)})
+    return sorted({m for loc in root.iter(f"{SM}loc") if loc.text
+                   for m in re.findall(r"/tw/articles/(\d{4}-\d{2})\.xml", loc.text)})
 
 
 def sitemap_month(month):
@@ -133,12 +134,16 @@ def sitemap_month(month):
         raise
     out = []
     for u in root.findall(f"{SM}url"):
-        url = u.findtext(f"{SM}loc").strip()
+        loc = u.findtext(f"{SM}loc")
+        if not loc:
+            continue
+        url = loc.strip()
         out.append(SitemapEntry(
             id=article_id(url) or url,
             url=url,
             title=(u.findtext(f"{IMG}image/{IMG}caption") or "").strip() or None,
             modified_date=to_date((u.findtext(f"{SM}lastmod") or "")[:10]),
+            image_url=(u.findtext(f"{IMG}image/{IMG}loc") or "").strip() or None,
             sitemap_month=month,
             geo=(u.findtext(f"{IMG}image/{IMG}geo_location") or "").strip() or None,
         ))
@@ -147,13 +152,24 @@ def sitemap_month(month):
 
 def cmd_sitemap(args):
     months = set(args.months)
-    if args.since or args.until:
+    if not months and (args.since or args.until):
         lo = args.since.strftime("%Y-%m") if args.since else "0000-00"
         hi = args.until.strftime("%Y-%m") if args.until else "9999-99"
         months |= {m for m in available_months() if lo <= m <= hi}
     if not months:
         raise SkillError("請給月份（YYYY-MM），或用 --since／--until")
-    return [e for m in sorted(months) for e in sitemap_month(m)]
+    needle = (getattr(args, "search", None) or "").strip().lower() or None
+    out = []
+    for m in sorted(months):
+        for entry in sitemap_month(m):
+            if args.since and (entry.modified_date is None or entry.modified_date < args.since):
+                continue
+            if args.until and (entry.modified_date is None or entry.modified_date > args.until):
+                continue
+            if needle and needle not in f"{entry.title or ''} {entry.geo or ''}".lower():
+                continue
+            out.append(entry)
+    return out
 
 
 # ---------- article ----------
@@ -190,6 +206,7 @@ def article(ref):
     title = text(tree.css_first("h1"))
     if not title:
         return {"input": ref, "error": "找不到標題；網站結構可能改了"}
+
     def meta(name):
         node = tree.css_first(f'meta[name="{name}"]')
         return (node.attributes.get("content") or "") if node else ""
@@ -207,6 +224,7 @@ def article(ref):
         keywords=[k.strip() for k in meta("keywords").split(",") if k.strip()],
         description=meta("description") or None,
         lead=lead(tree),
+        image_url=og_image(tree),
     )
 
 
@@ -226,11 +244,13 @@ def main():
     add_command(sub, "feed", "一般文章 RSS（/tw/feed，最新 30 篇）", cmd_feed)
     add_command(sub, "home", "首頁「熱門文章」「MATCHA編輯部推薦」「本月在地第一手情報」三個區塊", cmd_home)
 
-    p = add_command(sub, "sitemap", "每月文章 sitemap（/tw/articles/YYYY-MM.xml）", cmd_sitemap)
+    p = add_command(sub, "sitemap", "每月文章 sitemap（/tw/articles/YYYY-MM.xml，支援逐篇日期與關鍵字篩選）",
+                    cmd_sitemap)
     p.add_argument("months", nargs="*", help="YYYY-MM，可多個")
-    add_since_until(p, field="sitemap 月份")
+    add_since_until(p, field="更新日期（modified_date）")
+    p.add_argument("--search", help="關鍵字篩選（比對標題與地區，不分大小寫）")
 
-    p = add_command(sub, "article", "文章內頁資訊", cmd_article)
+    p = add_command(sub, "article", "文章內頁資訊（含 og:image）", cmd_article)
     p.add_argument("refs", nargs="*", help="文章 ID 或 matcha-jp.com/tw/<ID> 網址")
     add_from(p, "id")
     run("matcha", ap)

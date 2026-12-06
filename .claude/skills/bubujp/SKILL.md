@@ -1,6 +1,6 @@
 ---
 name: bubujp
-description: 讀取步步日本（www.bubu-jp.com，給台灣讀者的日本旅遊媒體）的公開資料，提供三個獨立指令：文章清單與站內搜尋（posts）、各時間區間的文章瀏覽數排行（popular）、分類與標籤清單（terms）。需要步步日本文章或瀏覽數原始資料時使用。
+description: 讀取步步日本（www.bubu-jp.com，給台灣讀者的日本旅遊媒體）的公開資料，提供四個獨立指令：文章清單與站內搜尋（posts）、各時間區間的文章瀏覽數排行（popular）、7d/30d 加速竄升榜（rising）、分類與標籤清單（terms）。需要步步日本文章或瀏覽數原始資料時使用。
 ---
 
 # 步步日本
@@ -9,7 +9,7 @@ description: 讀取步步日本（www.bubu-jp.com，給台灣讀者的日本旅�
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py <指令> ...
 ```
 
-- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。整個指令失敗時退出碼為 1。
+- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。加 `--compact` 可輸出單行緊湊 JSON。整個指令失敗時退出碼為 1。
 - 日期參數 `YYYY-MM-DD` 一律是台灣時間，`--since`／`--until` 都包含當天。輸出的 `*_at` 是 UTC（`...Z`）。
 - 不需要金鑰或任何設定。
 
@@ -59,6 +59,26 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py po
 - 依 `pageviews` 由高到低排列。
 - `pageviews` 是網站上 WordPress Popular Posts 外掛統計的頁面瀏覽數，包含所有流量來源（搜尋、社群、廣告、站外導流）。
 - 只有一次快照，沒有歷史。
+
+## rising：竄升榜（7d vs 30d 加速倍率）
+
+```bash
+uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py rising --min-views 100 --max 50
+```
+
+| 參數 | 預設 | 說明 |
+|---|---|---|
+| `--min-views` | 100 | 7 日最低瀏覽數門檻，過濾低量雜訊 |
+| `--max` | 50 | 輸出篇數上限 |
+| `--fetch-limit` | 200 | `last7days` 與 `last30days` 各自抓取上限 |
+| `--category` | | 分類 ID，多個用逗號分隔；前面加 `-` 代表排除 |
+
+```json
+{"id", "url", "title", "published_at", "category_ids", "tag_ids",
+ "views_7d", "views_30d", "ratio_7d_30d", "acceleration"}
+```
+
+- 合併 `last7days` 與 `last30days`，計算 `ratio_7d_30d = views_7d / views_30d` 與 `acceleration = round(ratio_7d_30d / (7/30), 2)`，依 `acceleration` 由高到低排序（長青文約 `1.0`，近一週爆紅最高 `4.29`）。
 
 ## terms：分類與標籤
 

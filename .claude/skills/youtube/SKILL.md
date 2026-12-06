@@ -9,7 +9,7 @@ description: 透過官方 YouTube Data API v3 讀取公開資料，提供五個�
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py <指令> ...
 ```
 
-- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。整個指令失敗時（例如配額用完、憑證錯誤）退出碼為 1。
+- 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。加 `--compact` 可輸出單行緊湊 JSON。整個指令失敗時（例如配額用完、憑證錯誤）退出碼為 1。
 - 日期參數 `YYYY-MM-DD` 一律是台灣時間，`--since`／`--until` 都包含當天。輸出的 `*_at` 是 UTC（`...Z`）。
 - 憑證依序找：環境變數 `YOUTUBE_API_KEY` → 環境變數 `YOUTUBE_CREDENTIALS`（服務帳戶 JSON 路徑）→ 專案根目錄的 `youtube-service-account.json`。都沒有時不帶憑證送出，由雲端環境的 network secret 補上（回 403 代表 secret 沒設好）。
 - 影片 ID 的地方都可以給網址（`watch?v=`、`youtu.be/`、`/shorts/`、`/live/`）。
@@ -32,9 +32,10 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py search
 | `--channel` | | 只搜這個頻道 ID |
 
 ```json
-{"id", "url", "title", "published_at", "description", "channel_id", "channel_title"}
+{"id", "url", "title", "published_at", "description", "image_url", "channel_id", "channel_title"}
 ```
 
+- 標題與摘要已透過 `html.unescape` 還原 HTML 實體；`image_url` 為 `https://i.ytimg.com/vi/<id>/hqdefault.jpg`。
 - 不含觀看數等統計。
 - 結果是 YouTube 排序後的樣本，不是完整清單。
 - `regionCode` 的意思是「在該地區可以觀看」。
@@ -50,10 +51,11 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py search
 - 重複的 ID 會去除，每 50 支一批。
 
 ```json
-{"id", "url", "title", "published_at", "tags", "description", "channel_id", "channel_title",
- "duration_seconds", "live", "views", "likes", "comments", "category_id", "topic_categories"}
+{"id", "url", "title", "published_at", "tags", "description", "image_url", "channel_id", "channel_title",
+ "duration_seconds", "live", "views", "likes", "comments", "category_id", "topic_categories", "views_per_day"}
 ```
 
+- `image_url` 為 `https://i.ytimg.com/vi/<id>/hqdefault.jpg`；`views_per_day` 依 `published_at` 至查詢當下的天數計算日均觀看數（未滿 1 天以 1 天計）。
 - `likes`、`comments` 是 `null` 代表創作者隱藏或關閉了，不是 0。
 - `live` 是 `none`、`live` 或 `upcoming`。
 - 查不到的影片（私人、已刪除、會員限定或不存在）列在 `errors`。
@@ -64,12 +66,14 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py search
 
 ```bash
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py channels @joeman UCmArFxfDybtCbo0Fa0Z2xxA
+uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py search "京都 紅葉" | uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py channels --from -
 ```
 
-- 參數是 `@handle`、頻道網址或 `UC` 開頭的頻道 ID。中文名稱無法解析。
+- 參數是 `@handle`、頻道網址或 `UC` 開頭的頻道 ID，也可用 `--from FILE` 讀取 `search`/`uploads` 輸出的 `items[].channel_id`（`-` 為 stdin）。中文名稱無法解析。
+- `UC...` 頻道 ID 會自動去重並每 50 筆合併為 1 次 `channels.list` API 呼叫（大幅省配額）；`@handle` 仍逐筆解析。
 
 ```json
-{"id", "url", "title", "published_at", "description", "handle", "subscribers", "video_count",
+{"id", "url", "title", "published_at", "description", "image_url", "handle", "subscribers", "video_count",
  "view_count", "uploads_playlist_id"}
 ```
 
@@ -84,12 +88,12 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py upload
 
 | 參數 | 預設 | 說明 |
 |---|---|---|
-| `channels`（可多個） | | 同 `channels` |
+| `channels`（可多個） | | 同 `channels`；亦支援 `--from FILE` 讀 `items[].channel_id` |
 | `--max` | 50 | 每個頻道的影片數上限 |
 | `--since` / `--until` | | 發布時間範圍；遇到比 `--since` 舊的就停止翻頁 |
 
 ```json
-{"id", "url", "title", "published_at", "channel_id", "channel_title"}
+{"id", "url", "title", "published_at", "image_url", "channel_id", "channel_title"}
 ```
 
 - 每個頻道由新到舊，包含 Shorts 和直播；不含私人和會員限定影片。
