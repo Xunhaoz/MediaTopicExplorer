@@ -40,7 +40,7 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py po
 ## popular：瀏覽數排行
 
 ```bash
-uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py popular --range last7days --max 500
+uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py popular --range last7days --max 100
 uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py popular --days 3 --max 50
 ```
 
@@ -48,7 +48,7 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py po
 |---|---|---|
 | `--range` | last7days | `last24hours`、`last7days`、`last30days`、`all`（累計） |
 | `--days` | | 改用自訂區間：最近 N 天，會覆蓋 `--range` |
-| `--max` | 100 | 篇數上限 |
+| `--max` | 100 | 篇數上限（WPP API 上限 100） |
 | `--fresh` | 關 | 只列在統計區間內發布的文章 |
 | `--category` | | 分類 ID，多個用逗號分隔；前面加 `-` 代表排除 |
 
@@ -70,7 +70,7 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/bubujp.py ri
 |---|---|---|
 | `--min-views` | 100 | 7 日最低瀏覽數門檻，過濾低量雜訊 |
 | `--max` | 50 | 輸出篇數上限 |
-| `--fetch-limit` | 200 | `last7days` 與 `last30days` 各自抓取上限 |
+| `--fetch-limit` | 100 | `last7days` 與 `last30days` 各自抓取上限（WPP API 上限 100） |
 | `--category` | | 分類 ID，多個用逗號分隔；前面加 `-` 代表排除 |
 
 ```json

@@ -4,7 +4,7 @@ trigger: always_on
 
 # MediaTopicExplorer Skills Environment
 
-The 7 travel-data skills in this repository (`brave`, `bubujp`, `funliday`, `matcha`, `prtimes`, `ptt`, `youtube`) live under `.claude/skills/` (registered via `.agents/skills.json` as the single source of truth) and share one `uv` project at `.claude/skills/`.
+The 7 travel-data skills (`brave`, `bubujp`, `funliday`, `matcha`, `prtimes`, `ptt`, `youtube`) and 1 editorial playbook skill (`editorial`, no script — defines `@chictrip.tw` topic tiers, team naming conventions, and implicit selection rules) live under `.claude/skills/` (registered via `.agents/skills.json` as the single source of truth). The 7 data skills share one `uv` project at `.claude/skills/`.
 
 ## Running Skill Scripts in Antigravity
 

@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Build root index.html, reports/assets/manifest.js, and attach workbench hooks.
+"""Build root index.html and reports/assets/manifest.js (read-only on report HTML).
 
 Usage:
     python3 scripts/build_index.py
 
 Standard library only (Python 3.12+ compatible). Safe for GitHub Pages and file://.
 
-Reads:
-  - reports/travel_topics_YYYY-MM-DD.html
+Reads (strictly read-only):
+  - reports/travel_topics_YYYY-MM-DD.html (must embed assets/workbench.css, assets/manifest.js, assets/workbench.js)
   - reports/researched.json
   - reports/watchlist.json
 
 Writes / Updates:
   - reports/assets/manifest.js (window.__INDEX_HREF__ + window.__REPORT_MANIFEST__)
-  - reports/travel_topics_*.html (idempotently injects assets/workbench.css + manifest.js + workbench.js)
   - index.html (3-tab Creator Intelligence Hub)
 """
 
@@ -38,11 +37,51 @@ REPORT_NAME_RE = re.compile(r"travel_topics_(\d{4}-\d{2}-\d{2})\.html$")
 WEEKDAYS = "一二三四五六日"
 FACT_CHECK_RE = re.compile(r"已更正|誤傳|破解|其實是|先別|不是軌道")
 
-WORKBENCH_CSS_TAG = '<link rel="stylesheet" href="assets/workbench.css">'
-WORKBENCH_JS_TAGS = (
-    '<script src="assets/manifest.js"></script>'
-    '<script src="assets/workbench.js" defer></script>'
+REQUIRED_WORKBENCH_ASSETS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "assets/workbench.css",
+        re.compile(
+            r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']assets/workbench\.css["\'])[^>]*>',
+            re.I,
+        ),
+    ),
+    (
+        "assets/manifest.js",
+        re.compile(r'<script\b[^>]*\bsrc=["\']assets/manifest\.js["\'][^>]*>', re.I),
+    ),
+    (
+        "assets/workbench.js",
+        re.compile(r'<script\b[^>]*\bsrc=["\']assets/workbench\.js["\'][^>]*>', re.I),
+    ),
 )
+ARTICLE_CARD_OPEN_RE = re.compile(r'<article\b[^>]*\bclass=["\'][^"\']*\bcard\b[^"\']*["\'][^>]*>', re.I)
+ARTICLE_CARD_BLOCK_RE = re.compile(
+    r'<article\b[^>]*\bclass=["\'][^"\']*\bcard\b[^"\']*["\'][^>]*>.*?</article>',
+    re.I | re.S,
+)
+TAG_SPAN_CLASS_RE = re.compile(r'<span\b[^>]*\bclass=["\']([^"\']*)["\']', re.I)
+TAG_SPAN_FULL_RE = re.compile(
+    r'<span\b[^>]*\bclass=["\']([^"\']*)["\'][^>]*>(.*?)</span>',
+    re.I | re.S,
+)
+
+
+def _article_has_tag_class(article_html: str, target_cls: str) -> bool:
+    """Return True if any <span> in article_html carries both 'tag' and target_cls."""
+    for class_attr in TAG_SPAN_CLASS_RE.findall(article_html):
+        tokens = class_attr.split()
+        if "tag" in tokens and target_cls in tokens:
+            return True
+    return False
+
+
+def find_missing_workbench_assets(content: str) -> list[str]:
+    """Return list of required workbench assets missing from a report HTML."""
+    return [
+        asset
+        for asset, pattern in REQUIRED_WORKBENCH_ASSETS
+        if not pattern.search(content)
+    ]
 
 
 def strip_tags(raw: str) -> str:
@@ -77,9 +116,19 @@ def extract_top_highlights(content: str, limit: int = 3) -> list[dict[str, str]]
             continue
         target_id = anchor_m.group(1).strip()
         title = strip_tags(anchor_m.group(2))
-        tag_m = re.search(r'<span\s+class="tag\s+([^"]+)"[^>]*>(.*?)</span>', li, re.S)
-        tag_cls = tag_m.group(1).strip() if tag_m else ""
-        tag_text = strip_tags(tag_m.group(2)) if tag_m else ""
+        tag_cls = ""
+        tag_text = ""
+        for cls_raw, inner in TAG_SPAN_FULL_RE.findall(li):
+            tokens = cls_raw.split()
+            if "tag" not in tokens:
+                continue
+            for status_cls in ("new", "up", "cont"):
+                if status_cls in tokens:
+                    tag_cls = status_cls
+                    tag_text = strip_tags(inner)
+                    break
+            if tag_cls:
+                break
         due_m = re.search(r'<span\s+class="due"[^>]*>(.*?)</span>', li, re.S)
         due = strip_tags(due_m.group(1)) if due_m else ""
         highlights.append(
@@ -104,6 +153,11 @@ def parse_report(path: Path, *, include_highlights: bool = False) -> dict[str, A
     weekday = WEEKDAYS[dt.weekday()]
 
     content = path.read_text(encoding="utf-8", errors="ignore")
+    missing_assets = find_missing_workbench_assets(content)
+    if missing_assets:
+        raise ValueError(
+            f"{path.name}: missing required workbench asset(s): {', '.join(missing_assets)}"
+        )
 
     title_m = re.search(r"<title>(.*?)</title>", content, re.S)
     desc_m = re.search(r'<meta\s+name="description"\s+content="(.*?)"', content, re.S)
@@ -114,13 +168,14 @@ def parse_report(path: Path, *, include_highlights: bool = False) -> dict[str, A
     for sid in ("candidates", "hot", "trend", "cycle"):
         sec_m = re.search(rf'<section\s+id="{sid}"[^>]*>(.*?)</section>', content, re.S)
         section_counts[sid] = (
-            len(re.findall(r'<article\s+class="card\b', sec_m.group(1))) if sec_m else 0
+            len(ARTICLE_CARD_OPEN_RE.findall(sec_m.group(1))) if sec_m else 0
         )
 
-    articles = re.findall(r'<article\s+class="card\b[^>]*>.*?</article>', content, re.S)
+    articles = ARTICLE_CARD_BLOCK_RE.findall(content)
     total = len(articles)
-    new_count = sum(1 for a in articles if re.search(r'<span\s+class="tag\s+new"', a))
-    up_count = sum(1 for a in articles if re.search(r'<span\s+class="tag\s+up"', a))
+    new_count = sum(1 for a in articles if _article_has_tag_class(a, "new"))
+    up_count = sum(1 for a in articles if _article_has_tag_class(a, "up"))
+    cont_count = sum(1 for a in articles if _article_has_tag_class(a, "cont"))
     fact_count = sum(1 for a in articles if FACT_CHECK_RE.search(strip_tags(a)))
 
     return {
@@ -139,23 +194,34 @@ def parse_report(path: Path, *, include_highlights: bool = False) -> dict[str, A
             "cycle": section_counts["cycle"],
             "new_count": new_count,
             "up_count": up_count,
+            "cont_count": cont_count,
             "fact_count": fact_count,
         },
         "top_highlights": extract_top_highlights(content, limit=3) if include_highlights else [],
     }
 
 
-def scan_reports() -> tuple[list[Path], list[dict[str, Any]]]:
-    """Scan all reports/travel_topics_*.html newest first."""
+def scan_reports() -> list[dict[str, Any]]:
+    """Scan all reports/travel_topics_*.html newest first (strictly read-only)."""
     paths = sorted(
         (p for p in REPORTS_DIR.glob("travel_topics_*.html") if REPORT_NAME_RE.search(p.name)),
         reverse=True,
     )
-    reports = [
-        parse_report(p, include_highlights=(i == 0))
-        for i, p in enumerate(paths)
-    ]
-    return paths, reports
+    reports: list[dict[str, Any]] = []
+    errors: list[str] = []
+    for i, path in enumerate(paths):
+        try:
+            reports.append(parse_report(path, include_highlights=(i == 0)))
+        except ValueError as exc:
+            errors.append(str(exc))
+    if errors:
+        detail = "\n  - ".join(errors)
+        raise ValueError(
+            "Cannot build index — report HTML must natively embed workbench assets "
+            "(build_index.py is strictly read-only on reports/travel_topics_*.html):\n"
+            f"  - {detail}"
+        )
+    return reports
 
 
 def write_manifest(reports: list[dict[str, Any]]) -> Path:
@@ -172,30 +238,6 @@ def write_manifest(reports: list[dict[str, Any]]) -> Path:
     )
     MANIFEST_PATH.write_text(js_body, encoding="utf-8")
     return MANIFEST_PATH
-
-
-def attach_workbench_hooks(paths: list[Path]) -> int:
-    """Idempotently attach workbench CSS & JS hooks to every report HTML.
-
-    Preserves 100% of every report's editorial HTML. Returns count of newly hooked files.
-    """
-    modified = 0
-    for path in paths:
-        original = path.read_text(encoding="utf-8")
-        if "assets/workbench.js" in original:
-            continue
-        if "</head>" not in original or "</body>" not in original:
-            continue
-
-        updated = original
-        if "assets/workbench.css" not in updated:
-            updated = updated.replace("</head>", f"{WORKBENCH_CSS_TAG}\n</head>", 1)
-        updated = updated.replace("</body>", f"{WORKBENCH_JS_TAGS}\n</body>", 1)
-
-        if updated != original:
-            path.write_text(updated, encoding="utf-8")
-            modified += 1
-    return modified
 
 
 def load_researched_topics() -> list[dict[str, str]]:
@@ -215,15 +257,17 @@ def load_researched_topics() -> list[dict[str, str]]:
 
 
 def load_watchlist(fallback_date: str) -> dict[str, Any]:
-    """Load ongoing watchlist items from reports/watchlist.json."""
+    """Load ongoing watchlist items from reports/watchlist.json (strict dict schema)."""
     if not WATCHLIST_PATH.exists():
         return {"updated": fallback_date, "items": []}
     raw = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
-    if isinstance(raw, list):
-        return {"updated": fallback_date, "items": raw}
+    if not isinstance(raw, dict) or not isinstance(raw.get("items"), list):
+        raise ValueError(
+            f"{WATCHLIST_PATH.relative_to(ROOT_DIR)}: invalid schema — expected JSON object with an 'items' list"
+        )
     return {
         "updated": raw.get("updated", fallback_date),
-        "items": raw.get("items", []),
+        "items": raw["items"],
     }
 
 
@@ -322,7 +366,7 @@ INDEX_TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@chictrip.tw 選題情報中心</title>
-<meta name="description" content="日韓與海外旅遊選題情報中心：彙整各期週報、歷史話題庫與待追蹤雷達，快速篩選本週題材與避免重複選題。">
+<meta name="description" content="面向台灣人的日本旅遊主力選題情報中心（併收台灣國旅與跨國高門檻話題）：彙整各期週報、歷史話題庫與待追蹤雷達，快速篩選本週題材與避免重複選題。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -331,7 +375,7 @@ INDEX_TEMPLATE = r"""<!doctype html>
   try {
     var raw = localStorage.getItem("mte_theme");
     if (raw) {
-      var t = raw.charAt(0) === '"' ? JSON.parse(raw) : raw;
+      var t = JSON.parse(raw);
       if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
     }
   } catch (e) {}
@@ -1417,7 +1461,7 @@ footer p { margin: 4px 0; }
           <a class="btn primary lg" href="{{LATEST_HREF}}">開啟互動選題工作台 →</a>
           <span class="hero-shortlist-badge" id="hero-shortlist-badge"></span>
         </div>
-        <span class="hero-hint">內建日本 7 子區篩選・精簡掃描模式・選題籃匯出 Markdown</span>
+        <span class="hero-hint">內建日本 7 子區篩選・大中小級別與隱性規則篩選・精簡掃描模式・選題籃匯出 Markdown</span>
       </div>
     </article>
   </section>
@@ -1609,7 +1653,7 @@ footer p { margin: 4px 0; }
     try {
       const raw = localStorage.getItem(THEME_KEY);
       if (!raw) return null;
-      const parsed = raw.charAt(0) === '"' ? JSON.parse(raw) : raw;
+      const parsed = JSON.parse(raw);
       return parsed === "dark" || parsed === "light" ? parsed : null;
     } catch {
       return null;
@@ -1901,7 +1945,7 @@ footer p { margin: 4px 0; }
       .filter((item) => {
         if (wlState.status !== "all" && item.status !== wlState.status) return false;
         if (terms.length) {
-          const hay = `${item.topic} ${item.region} ${item.check_question} ${item.expected_date} ${item.latest_note}`.toLowerCase();
+          const hay = `${item.topic} ${item.region} ${item.check_question} ${item.expected_date} ${item.check_after || ""} ${item.latest_note}`.toLowerCase();
           if (!terms.every((t) => hay.includes(t))) return false;
         }
         return true;
@@ -1922,7 +1966,11 @@ footer p { margin: 4px 0; }
         const srcLink = srcRep
           ? `<a href="${escapeHTML(srcRep.href)}">來源：${escapeHTML(item.source_report)} 週報 ↗</a>`
           : `<span>來源：${escapeHTML(item.source_report)}</span>`;
-        const copyPayload = `[${meta.label}] ${item.topic}（${item.region}）\n待確認：${item.check_question}\n預計時間：${item.expected_date}\n最新進度：${item.latest_note}`;
+        const checkAfterLine = item.check_after ? `\n下次查核：${item.check_after} 起` : "";
+        const checkAfterRow = item.check_after
+          ? `<dt>下次查核</dt><dd><span class="mini-pill strong">${highlightHTML(item.check_after, rawQ)} 起</span></dd>`
+          : "";
+        const copyPayload = `[${meta.label}] ${item.topic}（${item.region}）\n待確認：${item.check_question}\n預計時間：${item.expected_date}${checkAfterLine}\n最新進度：${item.latest_note}`;
         return `
           <article class="wl-card status-${escapeHTML(item.status)}">
             <div class="wl-top">
@@ -1938,6 +1986,7 @@ footer p { margin: 4px 0; }
               <dd>${highlightHTML(item.check_question, rawQ)}</dd>
               <dt>預計揭曉</dt>
               <dd><strong>${highlightHTML(item.expected_date, rawQ)}</strong></dd>
+              ${checkAfterRow}
               <dt>最新進度</dt>
               <dd class="muted">${highlightHTML(item.latest_note, rawQ)}</dd>
             </dl>
@@ -1977,23 +2026,25 @@ footer p { margin: 4px 0; }
 
 
 def main() -> None:
-    paths, reports = scan_reports()
-    if not reports:
-        raise SystemExit("No reports found in reports/travel_topics_*.html")
+    try:
+        reports = scan_reports()
+        if not reports:
+            raise SystemExit("No reports found in reports/travel_topics_*.html")
+        topics = load_researched_topics()
+        watchlist = load_watchlist(fallback_date=reports[0]["date"])
+    except ValueError as exc:
+        raise SystemExit(f"Error: {exc}") from None
 
     manifest_out = write_manifest(reports)
-    hooked = attach_workbench_hooks(paths)
-    topics = load_researched_topics()
-    watchlist = load_watchlist(fallback_date=reports[0]["date"])
     index_out = build_index_html(reports, topics, watchlist)
 
     latest = reports[0]
     lc = latest["counts"]
     print(
         f"{index_out.name}：{len(reports)} 期週報"
-        f"（最新 {latest['date']}：{lc['total']} 張卡／候選 {lc['candidates']}・熱門 {lc['hot']}・趨勢 {lc['trend']}・週期 {lc['cycle']}・NEW {lc['new_count']}），"
+        f"（最新 {latest['date']}：{lc['total']} 張卡／候選 {lc['candidates']}・熱門 {lc['hot']}・趨勢 {lc['trend']}・週期 {lc['cycle']}・NEW {lc['new_count']}・↑ {lc['up_count']}・延續 {lc['cont_count']}），"
         f"話題庫 {len(topics)} 題，追蹤 {len(watchlist['items'])} 項；"
-        f"{manifest_out.relative_to(ROOT_DIR)} 已更新；新掛載工作台 {hooked} 份報告"
+        f"{manifest_out.relative_to(ROOT_DIR)} 已更新"
     )
 
 

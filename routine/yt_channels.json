@@ -1,0 +1,186 @@
+{
+  "description": "面向台灣讀者的日本旅遊主力與跨區精選 YouTube 追蹤頻道清單（皆為實測驗證之 UC 頻道 ID，可直接供 yt.py uploads --from routine/yt_channels.json 批次掃描，節省 search 配額）",
+  "updated": "2026-12-07",
+  "items": [
+    {
+      "channel_id": "UC6ZHLoydvIPevb_A5M88L4A",
+      "handle": "@daddy.iam.9999",
+      "name": "我是老爸,我不要當爸!",
+      "focus": "日本・跨國旅遊與開箱"
+    },
+    {
+      "channel_id": "UC2Hw82qThyja9Y51K1YzhvQ",
+      "handle": "@yuniquecc",
+      "name": "瓶顆旅居日本中",
+      "focus": "日本在地生活與旅遊攻略"
+    },
+    {
+      "channel_id": "UC4pDkJ8bTshNWGWBJ-hTXJA",
+      "handle": "@sandybooku",
+      "name": "山步五時",
+      "focus": "日本自由行與步調路線"
+    },
+    {
+      "channel_id": "UCIWytKyUs4w49CjZKz8oTWQ",
+      "handle": "@joyjphub",
+      "name": "樂郵日本 JoyJPHub",
+      "focus": "日本最新情報與攻略"
+    },
+    {
+      "channel_id": "UCvWNmbI_Pr07S5LeLmaZhjw",
+      "handle": "@mayuki1717",
+      "name": "麻優姬 Mayuki 日本搞笑攻略",
+      "focus": "日本自由行實測與避坑"
+    },
+    {
+      "channel_id": "UC2RLsONIDUONQ8R_2xdZlRw",
+      "handle": "@carriejapan",
+      "name": "Carrie日本滑雪生活",
+      "focus": "日本滑雪・冬季雪場實況"
+    },
+    {
+      "channel_id": "UC4vFXkomSZPi1v0qwq4-OHQ",
+      "handle": "@jp-trip",
+      "name": "日旅攻略王",
+      "focus": "日本交通・制度・實用攻略"
+    },
+    {
+      "channel_id": "UCq_2MRFrdIS3-AHuY40oC-w",
+      "handle": "@christojapan",
+      "name": "Chris To Japan",
+      "focus": "日本深度旅遊與在地開箱"
+    },
+    {
+      "channel_id": "UCaea4kVPO4hTtus8t6PE3ig",
+      "handle": "@kokoni_okinawa",
+      "name": "玩轉沖繩 Kokoni_Okinawa",
+      "focus": "日本沖繩在地攻略"
+    },
+    {
+      "channel_id": "UCCA4JUV8aqHsx0vpvzvPdsw",
+      "handle": "@osaka_reunion_official",
+      "name": "大阪同學會",
+      "focus": "日本關西大阪京都實測"
+    },
+    {
+      "channel_id": "UCQYtPx8eAiibthaLFwSPIxg",
+      "handle": "@pdokamatser",
+      "name": "沖繩彭大旅遊萬事通",
+      "focus": "日本沖繩自駕與即時資訊"
+    },
+    {
+      "channel_id": "UC_XDTisOGFdyArpq8uIAjsA",
+      "handle": "@japansnowlover9770",
+      "name": "Japan Snow Lover 日本滑雪好友營",
+      "focus": "日本滑雪雪場實況"
+    },
+    {
+      "channel_id": "UCO5bHUOujw0SpAQJQRCGT5A",
+      "handle": "@iski3143",
+      "name": "iSKI滑雪俱樂部",
+      "focus": "日本滑雪與雪具防寒"
+    },
+    {
+      "channel_id": "UCFgeQsbI8QPJmAEyPIZjfhw",
+      "handle": "@woeiluenjp",
+      "name": "大倫老師 日本代購教學 日本批貨",
+      "focus": "日本購物・藥妝・免稅實務"
+    },
+    {
+      "channel_id": "UC-m2TygdGMQIGdY5t8pueDQ",
+      "handle": "@gogorentacar",
+      "name": "GO!GO!TOUR 帶你玩遍日本",
+      "focus": "日本自駕與區域行程"
+    },
+    {
+      "channel_id": "UCUy9poB55U4SCqM8AOVZ2VQ",
+      "handle": "@yukasvlog550",
+      "name": "Yuka旅日記",
+      "focus": "日本東京與近郊旅遊"
+    },
+    {
+      "channel_id": "UCtTa6tMTtcs-L1HnV7qL5_A",
+      "handle": "@travelwalkkari",
+      "name": "Travel Walk Kari",
+      "focus": "日本旅遊與步行探索"
+    },
+    {
+      "channel_id": "UCxIJ28_x2z2jQxOilgE5lYA",
+      "handle": "@wetour",
+      "name": "微途WeTour",
+      "focus": "日本・亞洲旅遊實測"
+    },
+    {
+      "channel_id": "UCNsidkYpIAQ4QaufptQBPHQ",
+      "handle": "@weathernews",
+      "name": "ウェザーニュース",
+      "focus": "日本氣象・寒流・降雪與天災快報"
+    },
+    {
+      "channel_id": "UCoQBJMzcwmXrRSHBFAlTsIw",
+      "handle": "@fnnnewsch",
+      "name": "FNNプライムオンライン",
+      "focus": "日本社會・交通・旅遊即時新聞"
+    },
+    {
+      "channel_id": "UCh_CLZDOw7oCtF6e89izGug",
+      "handle": "@rikio-otoku",
+      "name": "りきお@お得情報・スマホ・セール・福袋",
+      "focus": "日本福袋・超商優惠與消費快訊"
+    },
+    {
+      "channel_id": "UCdM6a4_8TQCR03ShAGU8CyQ",
+      "handle": "@newt_travel",
+      "name": "NEWT（ニュート）公式",
+      "focus": "日本旅遊官方情報與新景點"
+    },
+    {
+      "channel_id": "UCaT01FqK7SuPyqR8d2gvuiQ",
+      "handle": "@pokemeng",
+      "name": "寶可孟の理財大作戰",
+      "focus": "旅日刷卡・貴賓室・換匯回饋"
+    },
+    {
+      "channel_id": "UCOwrfd5I1P90Sgf8CzeYJ3g",
+      "handle": "@ethanbai",
+      "name": "小白Ethan",
+      "focus": "海外消費信用卡・旅日支付回饋"
+    },
+    {
+      "channel_id": "UCY7cmiiZdfLFw1w048_9aIQ",
+      "handle": "@threeagehalf",
+      "name": "三歲半 Three Age Half",
+      "focus": "台日旅遊與跨區自由行"
+    },
+    {
+      "channel_id": "UCtK9Qs5-NpeF4a1DZGWRqqQ",
+      "handle": "@sophiediary",
+      "name": "蘇菲日記",
+      "focus": "港澳・日韓快閃實拍"
+    },
+    {
+      "channel_id": "UCGgYj84YjUYKweIPHCNnzCQ",
+      "handle": "@rogerwu",
+      "name": "胡慧冲遊泰國",
+      "focus": "泰國曼谷最新現場情報"
+    },
+    {
+      "channel_id": "UCwwFS7lh0bGwZWqNrN9YJvg",
+      "handle": "@流浪曼谷60天",
+      "name": "流浪曼谷60天",
+      "focus": "泰國曼谷自由行實測"
+    },
+    {
+      "channel_id": "UCIFv6EIxYxVczlJ1ayHzqXg",
+      "handle": "@KFunCouple",
+      "name": "KFunCouple",
+      "focus": "韓國首爾・釜山旅遊實測"
+    },
+    {
+      "channel_id": "UC9DjIldTTSLw_vAqG686rqQ",
+      "handle": "@TaiwanWanderer",
+      "name": "Taiwan Wanderer 台灣亂流散步",
+      "focus": "台灣國旅與城市散步"
+    }
+  ]
+}

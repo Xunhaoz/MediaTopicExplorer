@@ -4,7 +4,7 @@
 瀏覽數取自 WordPress Popular Posts 外掛的公開 API（/wp-json/wordpress-popular-posts/v1/）。
 
   bubujp.py posts --since 2026-10-01 --search 紅葉 --max 100
-  bubujp.py popular --range last7days --max 500
+  bubujp.py popular --range last7days --max 100
   bubujp.py rising --min-views 100 --max 50
   bubujp.py terms categories
 """
@@ -15,6 +15,7 @@ from skillkit import (Http, Item, add_command, add_max, add_since_until, new_par
                       to_utc, until_utc)
 
 BASE = "https://www.bubu-jp.com/wp-json"
+WPP_MAX_LIMIT = 100  # WordPress Popular Posts REST API 單次 limit 上限（超過 100 會回 HTTP 400）
 http = Http(delay=0.5, timeout=60)
 
 
@@ -75,8 +76,9 @@ def fetch_popular(rng, max_items, *, days=None, fresh=False, category=None):
     extra = {}
     if days:
         rng, extra = "custom", {"time_unit": "day", "time_quantity": days}
+    clamped = min(WPP_MAX_LIMIT, max(1, int(max_items)))
     data = http.get(f"{BASE}/wordpress-popular-posts/v1/popular-posts", params={
-        "range": rng, "limit": max_items, "freshness": 1 if fresh else None,
+        "range": rng, "limit": clamped, "freshness": 1 if fresh else None,
         "taxonomy": "category" if category else None, "term_id": category,
         "_fields": "id,date_gmt,link,title,categories,tags,pageviews", **extra}).json()
     return [PopularPost(id=str(p["id"]), url=p["link"],
@@ -137,7 +139,7 @@ def cmd_popular(args):
 
 
 def cmd_rising(args):
-    limit = max(args.fetch_limit, args.max)
+    limit = min(WPP_MAX_LIMIT, max(args.fetch_limit, args.max))
     last7 = fetch_popular("last7days", limit, category=args.category)
     last30 = fetch_popular("last30days", limit, category=args.category)
     return compute_rising(last7, last30, min_views=args.min_views)[:args.max]
@@ -161,7 +163,7 @@ def main():
     p = add_command(sub, "popular", "瀏覽數排行（WordPress Popular Posts），依 pageviews 由高到低", cmd_popular)
     p.add_argument("--range", choices=["last24hours", "last7days", "last30days", "all"], default="last7days")
     p.add_argument("--days", type=int, help="改用自訂區間：最近 N 天（會覆蓋 --range）")
-    add_max(p, 100, "篇數上限")
+    add_max(p, WPP_MAX_LIMIT, f"篇數上限（WPP API 上限 {WPP_MAX_LIMIT}）")
     p.add_argument("--fresh", action="store_true", help="只列在統計區間內發布的文章")
     p.add_argument("--category", help="分類 ID，多個用逗號分隔；前面加 - 代表排除")
 
@@ -169,7 +171,8 @@ def main():
                     cmd_rising)
     p.add_argument("--min-views", type=int, default=100, help="7 日最低瀏覽數門檻（預設 100）")
     add_max(p, 50, "篇數上限")
-    p.add_argument("--fetch-limit", type=int, default=200, help="各排行抓取上限（預設 200）")
+    p.add_argument("--fetch-limit", type=int, default=WPP_MAX_LIMIT,
+                   help=f"各排行抓取上限（預設 {WPP_MAX_LIMIT}，WPP API 上限 {WPP_MAX_LIMIT}）")
     p.add_argument("--category", help="分類 ID，多個用逗號分隔；前面加 - 代表排除")
 
     p = add_command(sub, "terms", "分類或標籤清單", cmd_terms)

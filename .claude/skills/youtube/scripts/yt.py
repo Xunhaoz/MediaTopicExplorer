@@ -267,12 +267,6 @@ def _to_channel(ch):
     return Channel(**kwargs)
 
 
-def resolve_channel(ref):
-    """單筆頻道解析（保留向後相容）；批次查詢請用 resolve_channels。"""
-    channels, errors = resolve_channels([ref])
-    return channels[0] if channels else errors[0]
-
-
 def resolve_channels(channel_refs):
     """批次解析頻道：UC... ID 每 50 筆合併為 1 次 channels.list；@handle 逐筆查詢。"""
     ordered, uc_ids, seen_uc, handles, seen_handle = [], [], set(), [], set()

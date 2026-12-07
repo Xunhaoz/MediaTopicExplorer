@@ -595,6 +595,18 @@ class TestYouTube(unittest.TestCase):
         self.assertEqual([v.id for v in videos], ["vid00000001"])
         self.assertEqual(errors, [{"input": uc_empty, "error": "playlistNotFound"}])
 
+    def test_routine_yt_channels_manifest_loads_valid_uc_ids(self):
+        manifest = REPO_ROOT / "routine" / "yt_channels.json"
+        self.assertTrue(manifest.is_file())
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        items = data.get("items", [])
+        self.assertGreaterEqual(len(items), 20)
+        ids = yt.refs(SimpleNamespace(from_file=str(manifest)), [], "channel_id")
+        self.assertEqual(len(ids), len(items))
+        self.assertEqual(len(ids), len(set(ids)))
+        for cid in ids:
+            self.assertRegex(cid, r"^UC[\w-]{22}$")
+
 
 # =====================================================================
 # 4. bubujp.py 測試
@@ -626,7 +638,10 @@ class TestBubujp(unittest.TestCase):
         self.assertEqual(rising[2].acceleration, 1.0)
 
     def test_cmd_rising_end_to_end_mocked(self):
+        seen_limits: list[str] = []
+
         def handler(request: httpx.Request) -> httpx.Response:
+            seen_limits.append(request.url.params.get("limit", ""))
             if request.url.params.get("range") == "last7days":
                 return httpx.Response(200, json=[
                     {"id": 10, "link": "https://bubu/10", "title": {"rendered": "<b>Suica</b> 新政策"}, "pageviews": 1400, "categories": [1], "tags": []},
@@ -641,10 +656,29 @@ class TestBubujp(unittest.TestCase):
         with _mock_http(handler) as client, patch.object(bubujp, "http", client):
             rising = bubujp.cmd_rising(args)
 
+        self.assertEqual(seen_limits, ["100", "100"])
         self.assertEqual([r.id for r in rising], ["10", "11"])
         self.assertEqual(rising[0].title, "Suica 新政策")
         self.assertEqual(rising[0].acceleration, 3.0)
         self.assertEqual(rising[1].acceleration, 1.0)
+
+    def test_fetch_popular_clamps_limit_to_wpp_max_100(self):
+        seen_limits: list[str] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_limits.append(request.url.params.get("limit", ""))
+            if int(request.url.params.get("limit", "0")) > 100:
+                return httpx.Response(400, text="limit must be <= 100")
+            return httpx.Response(200, json=[
+                {"id": 1, "link": "https://bubu/1", "title": "東京攻略", "pageviews": 500, "categories": [], "tags": []},
+            ])
+
+        with _mock_http(handler) as client, patch.object(bubujp, "http", client):
+            posts = bubujp.fetch_popular("last7days", 500)
+
+        self.assertEqual(seen_limits, ["100"])
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(bubujp.WPP_MAX_LIMIT, 100)
 
 
 # =====================================================================
@@ -903,7 +937,7 @@ class TestBrave(unittest.TestCase):
 
         self.assertEqual(news_items[0].description, "最新 富國島 免簽規定")
         self.assertEqual(news_items[0].image_url, "https://imgs.search.brave.com/news-thumb.jpg")
-        self.assertEqual(news_items[0].thumbnail_url, "https://imgs.search.brave.com/news-thumb.jpg")
+        self.assertNotIn("thumbnail_url", news_items[0].dump())
         self.assertTrue(news_items[0].breaking)
 
     def test_freshness_uses_tpe_date_and_valid_country_normalized(self):
@@ -917,6 +951,33 @@ class TestBrave(unittest.TestCase):
 
         with self.assertRaises(SkillError):
             brave.freshness(SimpleNamespace(freshness="pw", since=date(2026, 11, 20), until=None))
+
+    def test_extract_thumbnail_prefers_original_and_decodes_brave_proxy(self):
+        # 1. original 存在時應優先於 imgs.search.brave.com 代理縮圖
+        r_with_orig = {
+            "thumbnail": {
+                "src": "https://imgs.search.brave.com/abc/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vbGQuaW1nL2EuanBn",
+                "original": "https://cdn.example.jp/full-hero.jpg",
+            }
+        }
+        self.assertEqual(brave._extract_thumbnail(r_with_orig), "https://cdn.example.jp/full-hero.jpg")
+
+        # 2. 只有 Brave /g:ce/ 代理網址（含每 16 字元斜線切分與 &amp; 實體）時應還原原圖網址
+        proxy_url = (
+            "https://imgs.search.brave.com/VNoZPVzICQ4qQ1WmEBGiUg8boGcWrpmov1XgUrEYOAs/"
+            "rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9jZi5j/cmVhdHJpcC5jb20v/b3JpZ2luYWwvYmxv/"
+            "Zy8xNTQzOS9ldGxi/aDF0bHY4Njk1cWgx/cGJiMGg1MDYybTV6/aWluZy5qcGc_ZD0x/"
+            "MzAweDcwMCZhbXA7/cT03NSZhbXA7Zj13/ZWJw"
+        )
+        decoded = brave._extract_thumbnail({"thumbnail": {"src": proxy_url}})
+        self.assertEqual(
+            decoded,
+            "https://cf.creatrip.com/original/blog/15439/etlbh1tlv8695qh1pbb0h5062m5ziing.jpg?d=1300x700&q=75&f=webp",
+        )
+
+        # 3. 異常 base64 應安全退回原字串不拋錯
+        bad_proxy = "https://imgs.search.brave.com/sig/rs:fit:200:200/g:ce/%%%invalid%%%"
+        self.assertEqual(brave._extract_thumbnail({"thumbnail": {"src": bad_proxy}}), bad_proxy)
 
 
 # =====================================================================

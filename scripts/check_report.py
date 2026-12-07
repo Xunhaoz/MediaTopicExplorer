@@ -49,6 +49,9 @@ NON_VISIBLE_TAGS = frozenset({"script", "style", "noscript", "template"})
 MIN_DESC_LENGTH = 20
 MAX_DESC_LENGTH = 300
 
+VALID_TIER_LABELS = frozenset({"大題", "中題", "小題"})
+MAX_HOOK_PLUS_COUNT = 2  # 主標（｜之前）最多允許 2 個「＋」，>=3 視為大雜燴拼卡
+
 SECTION_LABELS: dict[str, str] = {
     "candidates": "候選",
     "hot": "熱門",
@@ -352,27 +355,15 @@ def _extract_valid_date(text: str) -> tuple[str | None, bool]:
         return date_str, False
 
 
-def _is_local_index_href(href: str) -> bool:
-    """Return True if href is a local link pointing to index.html (not external http/https)."""
-    raw = href.strip()
-    if not raw:
+def _is_local_asset(raw: str, expected_name: str) -> bool:
+    """Return True if raw is a local relative asset path ending with expected_name."""
+    cleaned = raw.strip()
+    if not cleaned:
         return False
-    parsed = urllib.parse.urlsplit(raw)
+    parsed = urllib.parse.urlsplit(cleaned)
     if parsed.scheme or parsed.netloc:
         return False
-    path = parsed.path.rstrip("/")
-    return path == "index.html" or path.endswith("/index.html")
-
-
-def _is_local_manifest_src(src: str) -> bool:
-    """Return True if src is a local script path pointing to manifest.js (e.g. assets/manifest.js)."""
-    raw = src.strip()
-    if not raw:
-        return False
-    parsed = urllib.parse.urlsplit(raw)
-    if parsed.scheme or parsed.netloc:
-        return False
-    return Path(parsed.path).name.lower() == "manifest.js"
+    return Path(parsed.path).name.lower() == expected_name.lower()
 
 
 def _extract_meta_description(doc: Node) -> str | None:
@@ -506,57 +497,27 @@ def check_navigation_and_theme(
     doc: Node,
     warnings: list[Issue],
 ) -> dict[str, Any]:
-    static_back_links: list[str] = []
-    for a in doc.iter_elements("a"):
-        href = a.attrs.get("href", "")
-        if _is_local_index_href(href):
-            static_back_links.append(href.strip())
-
-    workbench_scripts: list[str] = []
     manifest_scripts: list[str] = []
-    workbench_index_href: str | None = None
+    workbench_scripts: list[str] = []
     for script in doc.iter_elements("script"):
         src = script.attrs.get("src", "").strip()
-        if src:
-            src_name = Path(urllib.parse.urlsplit(src).path).name.lower()
-            if "workbench" in src_name:
-                workbench_scripts.append(src)
-            if _is_local_manifest_src(src):
-                manifest_scripts.append(src)
-        elif "data-workbench" in script.attrs:
-            workbench_scripts.append("inline[data-workbench]")
-
-        body = script.text()
-        if "__INDEX_HREF__" in body:
-            m = re.search(r"""__INDEX_HREF__\s*=\s*["']([^"']+)["']""", body)
-            if m and _is_local_index_href(m.group(1)):
-                workbench_index_href = m.group(1).strip()
+        if not src:
+            continue
+        if _is_local_asset(src, "manifest.js"):
+            manifest_scripts.append(src)
+        if _is_local_asset(src, "workbench.js"):
+            workbench_scripts.append(src)
 
     workbench_css_links: list[str] = []
     for link in doc.iter_elements("link"):
         rel = link.attrs.get("rel", "").lower()
         href = link.attrs.get("href", "").strip()
-        if (
-            "stylesheet" in rel
-            and href
-            and "workbench" in Path(urllib.parse.urlsplit(href).path).name.lower()
-        ):
+        if "stylesheet" in rel and _is_local_asset(href, "workbench.css"):
             workbench_css_links.append(href)
-    for style in doc.iter_elements("style"):
-        if "data-workbench" in style.attrs:
-            workbench_css_links.append("inline[data-workbench]")
 
+    has_manifest_script = bool(manifest_scripts)
     has_workbench_script = bool(workbench_scripts)
     has_workbench_css = bool(workbench_css_links)
-    has_static_back_link = bool(static_back_links)
-    has_manifest_script = bool(manifest_scripts)
-    # workbench.js renders a back-to-index link using manifest.js / window.__INDEX_HREF__ (default ../index.html)
-    has_back_to_index = (
-        has_static_back_link
-        or has_manifest_script
-        or has_workbench_script
-        or (workbench_index_href is not None)
-    )
 
     style_text = "\n".join(s.text() for s in doc.iter_elements("style"))
     has_dark_theme_css = bool(
@@ -568,12 +529,12 @@ def check_navigation_and_theme(
         or has_workbench_css
     )
 
-    if not has_back_to_index:
+    if not has_manifest_script:
         warnings.append(
             Issue(
-                code="missing_back_link",
+                code="missing_manifest_script",
                 check="navigation",
-                message="Missing local back-to-index link (index.html), manifest.js, or shared workbench script.",
+                message="Missing local manifest script (assets/manifest.js) for hub back-link and issue navigation.",
             )
         )
 
@@ -583,17 +544,18 @@ def check_navigation_and_theme(
                 code="missing_workbench_script",
                 check="navigation",
                 message=(
-                    "Missing shared workbench script (workbench.js or <script data-workbench>) "
-                    "for interactive filters, shortlist drawer, and manual theme toggle."
+                    "Missing local workbench script (assets/workbench.js) "
+                    "for interactive filters, shortlist drawer, and theme toggle."
                 ),
             )
         )
-    elif not has_workbench_css:
+
+    if not has_workbench_css:
         warnings.append(
             Issue(
                 code="missing_workbench_css",
                 check="navigation",
-                message="Workbench script is loaded without a matching workbench.css or <style data-workbench>.",
+                message="Missing local workbench stylesheet (assets/workbench.css).",
             )
         )
 
@@ -607,15 +569,12 @@ def check_navigation_and_theme(
         )
 
     return {
-        "has_static_back_link": has_static_back_link,
-        "static_back_links": static_back_links,
         "has_manifest_script": has_manifest_script,
         "manifest_scripts": manifest_scripts,
         "has_workbench_script": has_workbench_script,
         "workbench_scripts": workbench_scripts,
         "has_workbench_css": has_workbench_css,
-        "workbench_index_href": workbench_index_href,
-        "has_back_to_index": has_back_to_index,
+        "workbench_css_links": workbench_css_links,
         "has_dark_theme_css": has_dark_theme_css,
     }
 
@@ -712,12 +671,11 @@ def _classify_card_status(card: Node) -> str:
         if not span.has_class("tag"):
             continue
         classes = span.classes
-        text = span.text().strip()
-        if "new" in classes or text == "NEW":
+        if "new" in classes:
             return "new"
-        if "up" in classes or text.startswith("↑"):
+        if "up" in classes:
             return "up"
-        if "cont" in classes or "延續" in text:
+        if "cont" in classes:
             return "cont"
     return "untagged"
 
@@ -749,6 +707,7 @@ def check_cards_and_sections(
     section_counts = {sec_id: 0 for sec_id in SECTION_LABELS}
     outside_known = 0
     status_counts = {"new": 0, "up": 0, "cont": 0, "untagged": 0}
+    untagged_card_ids: list[str] = []
     with_image = 0
     no_image_placeholder = 0
 
@@ -760,7 +719,10 @@ def check_cards_and_sections(
         else:
             outside_known += 1
 
-        status_counts[_classify_card_status(card)] += 1
+        status = _classify_card_status(card)
+        status_counts[status] += 1
+        if status == "untagged":
+            untagged_card_ids.append(card.id or "unknown")
 
         imgs = [img for img in card.iter_elements("img") if img.attrs.get("src", "").strip()]
         if imgs:
@@ -874,6 +836,19 @@ def check_cards_and_sections(
                         )
                     )
 
+    if untagged_card_ids:
+        warnings.append(
+            Issue(
+                code="missing_status_tag",
+                check="cards",
+                message=(
+                    f"{len(untagged_card_ids)} card(s) missing canonical status tag "
+                    f"(.tag.new / .tag.up / .tag.cont): {', '.join(untagged_card_ids)}"
+                ),
+                details={"card_ids": untagged_card_ids},
+            )
+        )
+
     if total_cards == 0:
         warnings.append(
             Issue(
@@ -888,6 +863,7 @@ def check_cards_and_sections(
         "sections": section_counts,
         "outside_known_sections": outside_known,
         "status_tags": status_counts,
+        "untagged_card_ids": untagged_card_ids,
         "images": {
             "with_image": with_image,
             "no_image_placeholder": no_image_placeholder,
@@ -997,11 +973,150 @@ def _keyword_in_text(keyword: str, visible_norm: str, visible_compact: str) -> b
     return kw_compact in visible_compact
 
 
+def check_editorial(
+    doc: Node,
+    warnings: list[Issue],
+) -> dict[str, Any]:
+    """Check editorial playbook tags (tier / rule) and anti-hodgepodge single-topic titles.
+
+    - Unconditionally requires exactly 1 valid tier tag (.tag.tier: 大題／中題／小題) and at least
+      1 rule tag (.tag.rule / .tag.rule-warn) on every <article class="card">.
+    - Anti-hodgepodge check flags cards whose main headline (before '｜') packs >=3 '＋' separators.
+    - Tracks naming_formula_count (｜/！) for reporting without warning on legacy headlines.
+    - Deliberately does NOT warn on Japan concentration or non-Japan absence (Japan-first positioning).
+    """
+    cards = [el for el in doc.iter_elements("article") if el.has_class("card")]
+    tier_counts: dict[str, int] = {"大題": 0, "中題": 0, "小題": 0}
+    card_info: list[dict[str, Any]] = []
+
+    for card in cards:
+        cid = card.id or "unknown"
+        h3 = card.find_first(tag="h3")
+        h3_text = " ".join(h3.text().split()) if h3 is not None else ""
+        hook = h3_text.split("｜", 1)[0]
+        hook_plus = hook.count("＋")
+        has_formula = ("｜" in h3_text) or ("！" in h3_text)
+
+        tiers: list[str] = []
+        pos_rules: list[str] = []
+        warn_rules: list[str] = []
+
+        for span in card.iter_elements("span"):
+            cls = span.classes
+            txt = span.text().strip()
+            if "tier" in cls:
+                tiers.append(txt)
+                if txt in tier_counts:
+                    tier_counts[txt] += 1
+            elif "rule-warn" in cls:
+                warn_rules.append(txt)
+            elif "rule" in cls:
+                pos_rules.append(txt)
+
+        card_info.append(
+            {
+                "id": cid,
+                "title": h3_text,
+                "hook_plus": hook_plus,
+                "has_formula": has_formula,
+                "tiers": tiers,
+                "rules": pos_rules,
+                "rule_warns": warn_rules,
+            }
+        )
+
+    missing_tier_ids: list[str] = []
+    invalid_tier_ids: list[str] = []
+    missing_rule_ids: list[str] = []
+    hodgepodge_cards: list[dict[str, Any]] = []
+
+    for info in card_info:
+        cid = info["id"]
+        valid_tiers = [t for t in info["tiers"] if t in VALID_TIER_LABELS]
+        if not valid_tiers:
+            missing_tier_ids.append(cid)
+            warnings.append(
+                Issue(
+                    code="missing_tier_tag",
+                    check="editorial",
+                    message=f"Card {cid} is missing a valid tier tag (大題／中題／小題).",
+                    details={"card_id": cid, "found_tiers": info["tiers"]},
+                )
+            )
+        elif len(valid_tiers) > 1 or len(info["tiers"]) != len(valid_tiers):
+            invalid_tier_ids.append(cid)
+            warnings.append(
+                Issue(
+                    code="invalid_tier_tag",
+                    check="editorial",
+                    message=(
+                        f"Card {cid} must have exactly 1 valid tier tag (大題／中題／小題), "
+                        f"found: {info['tiers']}."
+                    ),
+                    details={"card_id": cid, "found_tiers": info["tiers"]},
+                )
+            )
+
+        if not info["rules"] and not info["rule_warns"]:
+            missing_rule_ids.append(cid)
+            warnings.append(
+                Issue(
+                    code="missing_rule_tag",
+                    check="editorial",
+                    message=f"Card {cid} is missing editorial rule tags (.tag.rule / .tag.rule-warn).",
+                    details={"card_id": cid},
+                )
+            )
+
+        if info["hook_plus"] > MAX_HOOK_PLUS_COUNT:
+            entry = {
+                "card_id": cid,
+                "hook_plus_count": info["hook_plus"],
+                "title": info["title"],
+            }
+            hodgepodge_cards.append(entry)
+            warnings.append(
+                Issue(
+                    code="hodgepodge_title",
+                    check="editorial",
+                    message=(
+                        f"Card {cid} main headline packs {info['hook_plus']} '＋' separators "
+                        f"(possible multi-topic hodgepodge): {info['title'][:70]}"
+                    ),
+                    details=entry,
+                )
+            )
+
+    return {
+        "total_cards": len(cards),
+        "tiers": tier_counts,
+        "naming_formula_count": sum(1 for i in card_info if i["has_formula"]),
+        "missing_tier_ids": missing_tier_ids,
+        "invalid_tier_ids": invalid_tier_ids,
+        "missing_rule_ids": missing_rule_ids,
+        "hodgepodge_cards": hodgepodge_cards,
+    }
+
+
+def _parse_iso_date(raw: Any) -> datetime.date | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    s = raw.strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return None
+    try:
+        return datetime.date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
 def check_watchlist(
     doc: Node,
     watchlist_path: Path,
     errors: list[Issue],
     warnings: list[Issue],
+    *,
+    report_date: str | None = None,
 ) -> dict[str, Any]:
     if not watchlist_path.exists():
         errors.append(
@@ -1025,19 +1140,16 @@ def check_watchlist(
         )
         return {"file": str(watchlist_path), "error": str(exc)}
 
-    if isinstance(raw_data, list):
-        items = raw_data
-    elif isinstance(raw_data, dict):
-        items = raw_data.get("items") or raw_data.get("watchlist") or []
-    else:
+    if not isinstance(raw_data, dict) or not isinstance(raw_data.get("items"), list):
         errors.append(
             Issue(
                 code="watchlist_invalid_schema",
                 check="watchlist",
-                message="Watchlist JSON must be a list or an object with an 'items' list.",
+                message="Watchlist JSON must be an object with an 'items' list.",
             )
         )
         return {"file": str(watchlist_path), "error": "invalid_schema"}
+    items = raw_data["items"]
 
     body = doc.find_first(tag="body") or doc
     visible_text = body.text(exclude_tags=NON_VISIBLE_TAGS)
@@ -1046,7 +1158,10 @@ def check_watchlist(
 
     matched: list[dict[str, Any]] = []
     missing: list[dict[str, Any]] = []
+    deferred: list[dict[str, Any]] = []
     resolved_skipped = 0
+    deferred_skipped = 0
+    parsed_report_date = _parse_iso_date(report_date)
 
     for item in items:
         if not isinstance(item, dict):
@@ -1059,6 +1174,24 @@ def check_watchlist(
         item_id = str(item.get("id", "")).strip()
         topic = str(item.get("topic", "")).strip()
         expected_date = str(item.get("expected_date", "")).strip()
+        check_after_raw = str(item.get("check_after", "")).strip()
+        check_after_date = _parse_iso_date(check_after_raw)
+        if (
+            status == "watching"
+            and parsed_report_date is not None
+            and check_after_date is not None
+            and check_after_date > parsed_report_date
+        ):
+            deferred_skipped += 1
+            deferred.append(
+                {
+                    "id": item_id,
+                    "topic": topic,
+                    "check_after": check_after_raw,
+                }
+            )
+            continue
+
         explicit_kw = item.get("keywords") if isinstance(item.get("keywords"), list) else None
         keywords = extract_topic_keywords(topic, explicit_kw)
 
@@ -1099,8 +1232,10 @@ def check_watchlist(
         "total_items": len(items),
         "active_checked": len(matched) + len(missing),
         "resolved_skipped": resolved_skipped,
+        "deferred_skipped": deferred_skipped,
         "matched": matched,
         "missing": missing,
+        "deferred": deferred,
     }
 
 
@@ -1347,6 +1482,7 @@ def check_report(
             "navigation": None,
             "anchors": None,
             "cards": None,
+            "editorial": None,
             "watchlist": None,
             "image_check": None,
             "errors": [e.to_dict() for e in errors],
@@ -1360,10 +1496,18 @@ def check_report(
     navigation = check_navigation_and_theme(doc, warnings)
     anchors = check_anchors(doc, errors, warnings)
     cards = check_cards_and_sections(doc, metadata["title_date"], warnings)
+    editorial = check_editorial(doc, warnings)
 
     watchlist_result: dict[str, Any] | None = None
     if watchlist_path is not None:
-        watchlist_result = check_watchlist(doc, Path(watchlist_path), errors, warnings)
+        effective_date = metadata["title_date"] or metadata["filename_date"]
+        watchlist_result = check_watchlist(
+            doc,
+            Path(watchlist_path),
+            errors,
+            warnings,
+            report_date=effective_date,
+        )
 
     image_result: dict[str, Any] | None = None
     if check_images:
@@ -1390,6 +1534,7 @@ def check_report(
         "navigation": navigation,
         "anchors": anchors,
         "cards": cards,
+        "editorial": editorial,
         "watchlist": watchlist_result,
         "image_check": image_result,
         "errors": [e.to_dict() for e in errors],
@@ -1440,24 +1585,25 @@ def format_human_report(result: dict[str, Any]) -> str:
     # b) Navigation & Theme
     nav = result["navigation"]
     nav_st = _section_status("navigation", errs, warns)
-    if nav["has_static_back_link"]:
-        back_desc = f"OK (static: {', '.join(nav['static_back_links'])})"
-    elif nav["has_manifest_script"]:
-        back_desc = f"OK (via manifest: {', '.join(nav['manifest_scripts'])})"
-    elif nav["workbench_index_href"]:
-        back_desc = f"OK (via workbench __INDEX_HREF__={nav['workbench_index_href']})"
-    elif nav["has_workbench_script"]:
-        back_desc = "OK (via workbench.js default ../index.html)"
-    else:
-        back_desc = "MISSING"
+    man_desc = (
+        f"OK ({', '.join(nav['manifest_scripts'])})"
+        if nav["has_manifest_script"]
+        else "MISSING"
+    )
     wb_desc = (
         f"OK ({', '.join(nav['workbench_scripts'])})"
         if nav["has_workbench_script"]
         else "MISSING"
     )
+    css_desc = (
+        f"OK ({', '.join(nav['workbench_css_links'])})"
+        if nav["has_workbench_css"]
+        else "MISSING"
+    )
     lines.append(f"[{nav_st}] Navigation & Theme")
-    lines.append(f"       Back-to-index: {back_desc}")
+    lines.append(f"       Manifest JS  : {man_desc}")
     lines.append(f"       Workbench JS : {wb_desc}")
+    lines.append(f"       Workbench CSS: {css_desc}")
     lines.append(f"       Dark CSS     : {'OK' if nav['has_dark_theme_css'] else 'MISSING'}")
 
     # c) Anchors
@@ -1496,6 +1642,21 @@ def format_human_report(result: dict[str, Any]) -> str:
         else:
             lines.append("       Header .meta: MATCH")
 
+    # d2) Editorial guardrails
+    ed = result.get("editorial")
+    if ed is not None:
+        ed_st = _section_status("editorial", errs, warns)
+        lines.append(f"[{ed_st}] Editorial Guardrails")
+        t = ed["tiers"]
+        lines.append(
+            f"       Tiers: 大題 {t['大題']} · 中題 {t['中題']} · 小題 {t['小題']} "
+            f"(missing tier: {len(ed['missing_tier_ids'])}, missing rule: {len(ed['missing_rule_ids'])})"
+        )
+        lines.append(
+            f"       Titles: {ed['naming_formula_count']}/{ed['total_cards']} with ｜/！ formula | "
+            f"Hodgepodge (>=3 ＋ in headline): {len(ed['hodgepodge_cards'])}"
+        )
+
     # e) Watchlist
     wl = result["watchlist"]
     if wl is None:
@@ -1505,10 +1666,15 @@ def format_human_report(result: dict[str, Any]) -> str:
     else:
         wl_st = _section_status("watchlist", errs, warns)
         lines.append(f"[{wl_st}] Watchlist ({wl['file']})")
+        deferred_part = (
+            f", deferred skipped {wl['deferred_skipped']}"
+            if wl.get("deferred_skipped")
+            else ""
+        )
         lines.append(
             f"       Active checked: {wl['active_checked']} "
             f"(matched {len(wl['matched'])}, missing {len(wl['missing'])}, "
-            f"resolved skipped {wl['resolved_skipped']})"
+            f"resolved skipped {wl['resolved_skipped']}{deferred_part})"
         )
 
     # f) Image validation

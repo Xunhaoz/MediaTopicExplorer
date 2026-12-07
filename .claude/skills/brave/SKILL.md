@@ -45,10 +45,10 @@ web 的輸出：
 {"id", "url", "title", "description", "published_at", "image_url", "site", "site_name", "snippets"}
 ```
 
-news 的輸出多兩個欄位（同時保留 `thumbnail_url` 向後相容，值同 `image_url`）：
+news 的輸出多一個欄位：
 
 ```json
-{..., "breaking", "thumbnail_url"}
+{..., "breaking"}
 ```
 
 - `id` 就是網址；結果以網址去重。

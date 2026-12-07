@@ -108,13 +108,26 @@
         if (s.re.test(regionSource)) jpSubs.push(s.id);
       });
       if (!jpSubs.length || JP_SUBREGIONS[JP_SUBREGIONS.length - 1].re.test(regionSource)) {
-        if (!jpSubs.length) jpSubs.push("jp-national");
+        jpSubs.push("jp-national");
       }
     }
 
     let status = "cont";
     if (el.querySelector(".tag.new")) status = "new";
     else if (el.querySelector(".tag.up")) status = "up";
+
+    let tier = "";
+    let tierLabel = "";
+    const tierEl = el.querySelector(".tag.tier");
+    if (tierEl) {
+      tierLabel = tierEl.textContent.trim();
+      if (tierEl.classList.contains("tier-l")) tier = "l";
+      else if (tierEl.classList.contains("tier-m")) tier = "m";
+      else if (tierEl.classList.contains("tier-s")) tier = "s";
+    }
+
+    const rules = Array.from(el.querySelectorAll(".tag.rule")).map((t) => t.textContent.trim()).filter(Boolean);
+    const ruleWarns = Array.from(el.querySelectorAll(".tag.rule-warn")).map((t) => t.textContent.trim()).filter(Boolean);
 
     let level = "";
     if (el.querySelector(".lv-h")) level = "h";
@@ -124,7 +137,6 @@
     const timing = [];
     if (/本週/.test(allTags)) timing.push("this-week");
     if (/下週/.test(allTags)) timing.push("next-week");
-    if (/下月|12 月|春節|寒假|2027/.test(allTags)) timing.push("next-month");
 
     const factCheck = /已更正|誤傳|破解|其實是|先別|不是軌道/.test(fullText);
 
@@ -153,6 +165,10 @@
       markets,
       jpSubs,
       status,
+      tier,
+      tierLabel,
+      rules,
+      ruleWarns,
       level,
       timing,
       factCheck,
@@ -292,7 +308,12 @@
   function formatCardMarkdown(card, meta) {
     const lines = [`### ${card.title}`];
     if (meta?.format) lines.push(`- **預計形式**：${meta.format}`);
+    if (card.tierLabel) lines.push(`- **選題級別**：${card.tierLabel}`);
     if (card.destTag) lines.push(`- **類別與地區**：${card.destTag}`);
+    if (card.rules?.length || card.ruleWarns?.length) {
+      const mergedRules = [...(card.rules || []), ...(card.ruleWarns || [])].join(" / ");
+      lines.push(`- **隱性選題規則**：${mergedRules}`);
+    }
     if (card.bestTime) lines.push(`- **最佳發文**：${card.bestTime}`);
     if (card.insight) lines.push(`- **核心洞察**：${card.insight}`);
     if (card.angle) lines.push(`- **建議切角**：${card.angle}`);
@@ -673,6 +694,8 @@
       jpSub: "jp-all",
       status: "all",
       level: "all",
+      tier: "all",
+      rule: "all",
       timing: "all",
       factOnly: false,
       hideDismissed: false,
@@ -709,6 +732,7 @@
       <div class="wb-filter-row" id="wb-market-row"><span class="wb-filter-label">主力地區</span></div>
       <div class="wb-filter-row sub-row" id="wb-jpsub-row"><span class="wb-filter-label">日本子區</span></div>
       <div class="wb-filter-row" id="wb-status-row"><span class="wb-filter-label">狀態等級</span></div>
+      <div class="wb-filter-row" id="wb-editorial-row"><span class="wb-filter-label">選題規則</span></div>
     `;
 
     if (filterHost) {
@@ -779,6 +803,66 @@
       statusRow.appendChild(b);
     });
 
+    // Populate Editorial Tier & Implicit Rule Chips
+    const editorialRow = document.getElementById("wb-editorial-row");
+    if (editorialRow) {
+      const tierDefs = [
+        { val: "l", label: "大題" },
+        { val: "m", label: "中題" },
+        { val: "s", label: "小題" },
+      ];
+      tierDefs.forEach((td) => {
+        const cnt = cards.filter((c) => c.tier === td.val).length;
+        if (!cnt) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "wb-chip";
+        b.dataset.etype = "tier";
+        b.dataset.eval = td.val;
+        b.innerHTML = `${td.label} <span class="c">${cnt}</span>`;
+        b.addEventListener("click", () => {
+          state.tier = state.tier === td.val ? "all" : td.val;
+          renderFilters();
+        });
+        editorialRow.appendChild(b);
+      });
+
+      const ruleCounts = new Map();
+      cards.forEach((c) => {
+        c.rules.forEach((r) => ruleCounts.set(r, (ruleCounts.get(r) || 0) + 1));
+      });
+      Array.from(ruleCounts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([ruleText, cnt]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "wb-chip";
+          b.dataset.etype = "rule";
+          b.dataset.eval = ruleText;
+          b.innerHTML = `${ruleText} <span class="c">${cnt}</span>`;
+          b.addEventListener("click", () => {
+            state.rule = state.rule === ruleText ? "all" : ruleText;
+            renderFilters();
+          });
+          editorialRow.appendChild(b);
+        });
+
+      const warnCnt = cards.filter((c) => c.ruleWarns.length > 0).length;
+      if (warnCnt) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "wb-chip fact";
+        b.dataset.etype = "rule";
+        b.dataset.eval = "__warn__";
+        b.innerHTML = `⚠️ 避雷警訊 <span class="c">${warnCnt}</span>`;
+        b.addEventListener("click", () => {
+          state.rule = state.rule === "__warn__" ? "all" : "__warn__";
+          renderFilters();
+        });
+        editorialRow.appendChild(b);
+      }
+    }
+
     const searchInput = document.getElementById("wb-search-input");
     const searchClear = document.getElementById("wb-search-clear");
     searchInput.addEventListener("input", () => {
@@ -804,6 +888,8 @@
       state.jpSub = "jp-all";
       state.status = "all";
       state.level = "all";
+      state.tier = "all";
+      state.rule = "all";
       state.timing = "all";
       state.factOnly = false;
       state.hideDismissed = false;
@@ -840,6 +926,14 @@
         const on = t === "fact" ? state.factOnly : state[t] === v;
         b.classList.toggle("active", on);
       });
+      if (editorialRow) {
+        editorialRow.querySelectorAll(".wb-chip").forEach((b) => {
+          const t = b.dataset.etype;
+          const v = b.dataset.eval;
+          const on = t === "tier" ? state.tier === v : state.rule === v;
+          b.classList.toggle("active", on);
+        });
+      }
 
       let visible = 0;
       const terms = state.q ? state.q.split(/\s+/).filter(Boolean) : [];
@@ -849,6 +943,11 @@
         if (ok && state.market === "jp" && state.jpSub !== "jp-all" && !c.jpSubs.includes(state.jpSub)) ok = false;
         if (ok && state.status !== "all" && c.status !== state.status) ok = false;
         if (ok && state.level !== "all" && c.level !== state.level) ok = false;
+        if (ok && state.tier !== "all" && c.tier !== state.tier) ok = false;
+        if (ok && state.rule !== "all") {
+          if (state.rule === "__warn__") ok = c.ruleWarns.length > 0;
+          else ok = c.rules.includes(state.rule);
+        }
         if (ok && state.timing !== "all" && !c.timing.includes(state.timing)) ok = false;
         if (ok && state.factOnly && !c.factCheck) ok = false;
         if (ok && state.hideDismissed && dismissed.has(c.id)) ok = false;

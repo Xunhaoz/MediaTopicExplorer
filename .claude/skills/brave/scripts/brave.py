@@ -7,6 +7,8 @@
   brave.py web "京都 紅葉 2026" --max 40 --country JP --lang jp --since 2026-10-01
   brave.py news "京都 紅葉" --max 50 --freshness pw
 """
+import base64
+import html
 import os
 from datetime import date, datetime, timedelta, timezone
 
@@ -35,7 +37,6 @@ class Result(Item):
 
 class NewsResult(Result):
     breaking: bool
-    thumbnail_url: str | None
 
 
 # ---------- API ----------
@@ -81,13 +82,32 @@ def freshness(args, *, now=None):
     return f"{lo.isoformat()}to{hi.isoformat()}"
 
 
+def _decode_brave_proxy_url(url: str) -> str:
+    """若為 imgs.search.brave.com 的 /g:ce/<base64url> 代理縮圖，解碼還原高解析度原圖網址。"""
+    if "imgs.search.brave.com/" not in url or "/g:ce/" not in url:
+        return url
+    b64 = url.split("/g:ce/", 1)[1].replace("/", "").strip()
+    if not b64:
+        return url
+    try:
+        padded = b64 + "=" * ((4 - len(b64) % 4) % 4)
+        decoded = html.unescape(base64.urlsafe_b64decode(padded).decode("utf-8")).strip()
+        if decoded.startswith(("http://", "https://")):
+            return decoded
+    except Exception:
+        pass
+    return url
+
+
 def _extract_thumbnail(r):
     thumb = r.get("thumbnail")
+    raw = None
     if isinstance(thumb, dict):
-        return (thumb.get("src") or thumb.get("original") or "").strip() or None
-    if isinstance(thumb, str) and thumb.strip():
-        return thumb.strip()
-    return None
+        # 優先取 original 原圖；Brave 代理網址 imgs.search.brave.com 對圖片健檢常回 text/plain
+        raw = (thumb.get("original") or thumb.get("src") or "").strip() or None
+    elif isinstance(thumb, str) and thumb.strip():
+        raw = thumb.strip()
+    return _decode_brave_proxy_url(raw) if raw else None
 
 
 def search(endpoint, key, page_size, args, *, now=None):
@@ -148,10 +168,7 @@ def cmd_web(args):
 
 def cmd_news(args):
     rows, warnings = search("news/search", None, 50, args)
-    items = []
-    for r in rows:
-        fields = common(r, args)
-        items.append(NewsResult(**fields, breaking=bool(r.get("breaking")), thumbnail_url=fields["image_url"]))
+    items = [NewsResult(**common(r, args), breaking=bool(r.get("breaking"))) for r in rows]
     kept = [it for it in items if keep(it, args)][:args.max]
     return (kept, [], warnings) if warnings else kept
 
