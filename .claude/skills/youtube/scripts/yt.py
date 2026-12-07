@@ -1,7 +1,7 @@
 """YouTube Data API v3 唯讀查詢。
 
 授權（依序找第一個有的）：
-  1. 環境變數 YOUTUBE_API_KEY
+  1. 環境變數 YOUTUBE_API_KEY（以 X-Goog-Api-Key header 傳遞，相容雲端 proxy network secret）
   2. 環境變數 YOUTUBE_CREDENTIALS（服務帳戶 JSON 路徑）
   3. 專案根目錄的 youtube-service-account.json
   4. 都沒有：不帶憑證送出，交給雲端環境的 network secret 在 proxy 補上 X-Goog-Api-Key
@@ -72,7 +72,7 @@ class YouTubeError(Exception):
 
 class Auth:
     def __init__(self):
-        self.api_key = os.environ.get("YOUTUBE_API_KEY")
+        self.api_key = (os.environ.get("YOUTUBE_API_KEY") or "").strip() or None
         self.creds = None
         self.lock = threading.Lock()
         if self.api_key:
@@ -87,7 +87,7 @@ class Auth:
 
     def apply(self):
         if self.api_key:
-            return {"key": self.api_key}, {}
+            return {}, {"X-Goog-Api-Key": self.api_key}
         if not self.creds:
             return {}, {}
         with self.lock:
@@ -122,12 +122,17 @@ def api(endpoint, **params):
     auth = get_auth()
     auth_params, headers = auth.apply()
     resp = http.get(BASE + endpoint, params={**params, **auth_params}, headers=headers, check=False)
-    body = resp.json() if resp.content else {}
+    try:
+        body = resp.json() if resp.content else {}
+    except ValueError:
+        if not resp.is_error:
+            raise YouTubeError(resp.status_code, "invalidJson", resp.text[:200].strip()) from None
+        body = {}
     if resp.is_error:
-        err = body.get("error", {})
+        err = body.get("error", {}) if isinstance(body, dict) else {}
         reason = (err.get("errors") or [{}])[0].get("reason", "unknown")
-        message = err.get("message", "")
-        if resp.status_code == 403 and not (auth.api_key or auth.creds):
+        message = err.get("message") or resp.text[:200].strip()
+        if resp.status_code in (400, 403) and not (auth.api_key or auth.creds):
             message += "（沒有找到本機憑證，network secret 也沒有生效：請設定 YOUTUBE_API_KEY、YOUTUBE_CREDENTIALS，"\
                        "或在雲端環境替 www.googleapis.com 加上 X-Goog-Api-Key 的 network secret）"
         raise YouTubeError(resp.status_code, reason, message)
@@ -352,13 +357,24 @@ def list_uploads(ch, args):
     return videos[:args.max]
 
 
+def _fetch_uploads(ch, args):
+    try:
+        return list_uploads(ch, args)
+    except YouTubeError as e:
+        if e.reason in ("playlistNotFound", "channelNotFound"):
+            return {"input": ch.id, "error": e.reason}
+        raise
+
+
 @guard
 def cmd_uploads(args):
     channel_refs = refs(args, args.channels, "channel_id")
     if not channel_refs:
         raise SkillError("請給頻道 @handle、網址、UC ID，或用 --from 指定檔案")
     channels, errors = resolve_channels(channel_refs)
-    videos = [v for vs in http.map(lambda ch: list_uploads(ch, args), channels) for v in vs]
+    results = http.map(lambda ch: _fetch_uploads(ch, args), channels)
+    videos = [v for r in results if isinstance(r, list) for v in r]
+    errors.extend(r for r in results if isinstance(r, dict))
     return videos, errors
 
 

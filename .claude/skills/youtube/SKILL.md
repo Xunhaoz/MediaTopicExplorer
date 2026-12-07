@@ -11,7 +11,7 @@ uv run --project ${CLAUDE_SKILL_DIR}/.. ${CLAUDE_SKILL_DIR}/scripts/yt.py <指�
 
 - 輸出是一個 JSON：`{"source", "command", "fetched_at", "params", "items", "errors"}`，印到 stdout；進度印到 stderr。加 `--compact` 可輸出單行緊湊 JSON。整個指令失敗時（例如配額用完、憑證錯誤）退出碼為 1。
 - 日期參數 `YYYY-MM-DD` 一律是台灣時間，`--since`／`--until` 都包含當天。輸出的 `*_at` 是 UTC（`...Z`）。
-- 憑證依序找：環境變數 `YOUTUBE_API_KEY` → 環境變數 `YOUTUBE_CREDENTIALS`（服務帳戶 JSON 路徑）→ 專案根目錄的 `youtube-service-account.json`。都沒有時不帶憑證送出，由雲端環境的 network secret 補上（回 403 代表 secret 沒設好）。
+- 憑證依序找：環境變數 `YOUTUBE_API_KEY`（透過 `X-Goog-Api-Key` header 傳送，相容雲端 proxy network secret）→ 環境變數 `YOUTUBE_CREDENTIALS`（服務帳戶 JSON 路徑）→ 專案根目錄的 `youtube-service-account.json`。都沒有時不帶憑證送出，由雲端環境的 network secret 補上（回 400／403 代表 secret 沒設好）。
 - 影片 ID 的地方都可以給網址（`watch?v=`、`youtu.be/`、`/shorts/`、`/live/`）。
 
 ## search：關鍵字搜尋影片

@@ -535,6 +535,66 @@ class TestYouTube(unittest.TestCase):
         self.assertEqual(init_count, 1)
         self.assertEqual(len({id(inst) for inst in instances}), 1)
 
+    def test_api_key_sent_via_header_not_query_param(self):
+        captured: list[httpx.Request] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            captured.append(request)
+            return httpx.Response(200, json={"items": []})
+
+        with patch.dict(os.environ, {"YOUTUBE_API_KEY": "  proxy-secret-key  "}):
+            with _mock_http(handler) as client, patch.object(yt, "http", client):
+                yt.api("videos", part="snippet", id="dQw4w9WgXcQ")
+
+        self.assertEqual(len(captured), 1)
+        req = captured[0]
+        self.assertEqual(req.headers.get("X-Goog-Api-Key"), "proxy-secret-key")
+        self.assertNotIn("key", req.url.params)
+
+    def test_api_non_json_error_and_missing_auth_hint(self):
+        def handler_html(_request: httpx.Request) -> httpx.Response:
+            return httpx.Response(403, text="<html>Forbidden by proxy</html>")
+
+        with patch.dict(os.environ, {"YOUTUBE_API_KEY": "   ", "YOUTUBE_CREDENTIALS": ""}, clear=False):
+            with patch.object(yt, "DEFAULT_CREDENTIALS", Path("/nonexistent/youtube-sa.json")):
+                with _mock_http(handler_html) as client, patch.object(yt, "http", client):
+                    with self.assertRaises(yt.YouTubeError) as ctx:
+                        yt.api("videos", part="snippet", id="dQw4w9WgXcQ")
+
+        self.assertIn("403", str(ctx.exception))
+        self.assertIn("Forbidden by proxy", str(ctx.exception))
+        self.assertIn("X-Goog-Api-Key", str(ctx.exception))
+
+    def test_uploads_isolates_playlist_not_found(self):
+        uc_ok = "UC" + "1" * 22
+        uc_empty = "UC" + "2" * 22
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path.endswith("/channels"):
+                return httpx.Response(200, json={"items": [
+                    self._channel_item(uc_ok),
+                    self._channel_item(uc_empty),
+                ]})
+            if request.url.params.get("playlistId") == "UU" + uc_empty[2:]:
+                return httpx.Response(404, json={
+                    "error": {
+                        "message": "The playlist identified with the request's playlistId parameter cannot be found.",
+                        "errors": [{"reason": "playlistNotFound"}],
+                    }
+                })
+            return httpx.Response(200, json={"items": [{
+                "snippet": {"title": "東京冬旅", "publishedAt": "2026-12-01T00:00:00Z"},
+                "contentDetails": {"videoId": "vid00000001", "videoPublishedAt": "2026-12-01T00:00:00Z"},
+            }]})
+
+        args = SimpleNamespace(channels=[uc_ok, uc_empty], from_file=None, max=10, since=None, until=None)
+        with patch.dict(os.environ, {"YOUTUBE_API_KEY": "test-key"}):
+            with _mock_http(handler, concurrency=2) as client, patch.object(yt, "http", client):
+                videos, errors = yt.cmd_uploads(args)
+
+        self.assertEqual([v.id for v in videos], ["vid00000001"])
+        self.assertEqual(errors, [{"input": uc_empty, "error": "playlistNotFound"}])
+
 
 # =====================================================================
 # 4. bubujp.py 測試
